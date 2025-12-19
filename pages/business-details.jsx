@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useRouter } from 'next/router';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -7,6 +8,12 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 export default function BusinessDetailsPage() {
   const [hasGst, setHasGst] = useState('no');
+  const router = useRouter();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    router.push('/pricing');
+  };
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-4">
@@ -17,7 +24,7 @@ export default function BusinessDetailsPage() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <form className="grid gap-4">
+          <form onSubmit={handleSubmit} className="grid gap-4">
             <div className="grid gap-2">
               <Label htmlFor="business-name">Name of Business</Label>
               <Input id="business-name" placeholder="Enter your business name" />
@@ -57,7 +64,7 @@ export default function BusinessDetailsPage() {
               <Label htmlFor="email">Email <span className="text-muted-foreground">(Optional)</span></Label>
               <Input id="email" type="email" placeholder="Enter your email" />
             </div>
-            <Button size="lg" className="w-full shadow-lg mt-4">
+            <Button type="submit" size="lg" className="w-full shadow-lg mt-4">
               Submit
             </Button>
           </form>
