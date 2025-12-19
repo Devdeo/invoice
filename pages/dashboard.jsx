@@ -1,4 +1,5 @@
 
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { FilePlus2, History, Users, BarChart2, Settings, Archive, Mic } from 'lucide-react';
 
@@ -12,6 +13,8 @@ const dashboardActions = [
 ];
 
 export default function DashboardPage() {
+  const [isListening, setIsListening] = useState(false);
+
   return (
     <div className="relative min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-4 sm:p-6 md:p-8">
       <header className="py-4 mb-8">
@@ -35,10 +38,31 @@ export default function DashboardPage() {
       <Button
         size="icon"
         className="fixed bottom-8 right-8 h-16 w-16 rounded-full bg-purple-600 text-white shadow-2xl hover:bg-purple-700"
+        onClick={() => setIsListening(true)}
       >
         <Mic className="h-8 w-8" />
         <span className="sr-only">AI Assistant</span>
       </Button>
+
+      {isListening && (
+        <div 
+          className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50"
+          onClick={() => setIsListening(false)}
+        >
+          <div 
+            className="bg-white/50 p-8 rounded-2xl shadow-2xl flex flex-col items-center gap-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative flex items-center justify-center h-24 w-24">
+              <div className="absolute h-full w-full bg-purple-300 rounded-full animate-ping opacity-75"></div>
+              <div className="relative h-20 w-20 bg-purple-500 rounded-full flex items-center justify-center">
+                <Mic className="h-10 w-10 text-white" />
+              </div>
+            </div>
+            <p className="text-lg font-medium text-purple-900">Listening...</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
