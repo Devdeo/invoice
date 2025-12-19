@@ -1,8 +1,16 @@
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { useRouter } from 'next/router';
+
 
 export default function LoginPage() {
+  const router = useRouter();
+
+  const handleNext = () => {
+    router.push('/otp-verification');
+  }
+
   return (
     <div className="relative flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-8">
       <header className="absolute top-16 text-center">
@@ -20,7 +28,7 @@ export default function LoginPage() {
             className="text-center bg-white/50 backdrop-blur-sm"
             required
           />
-          <Button size="lg" className="w-full shadow-lg">
+          <Button size="lg" className="w-full shadow-lg" onClick={handleNext}>
             Next <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
         </div>
