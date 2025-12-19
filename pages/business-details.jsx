@@ -65,7 +65,7 @@ export default function BusinessDetailsPage() {
               <Input id="email" type="email" placeholder="Enter your email" />
             </div>
             <Button type="submit" size="lg" className="w-full shadow-lg mt-4">
-              Submit
+              Next
             </Button>
           </form>
         </CardContent>
