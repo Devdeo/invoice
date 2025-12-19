@@ -1,6 +1,6 @@
 
 import { Button } from '@/components/ui/button';
-import { FilePlus2, History, Users, BarChart2, Settings } from 'lucide-react';
+import { FilePlus2, History, Users, BarChart2, Settings, Upload } from 'lucide-react';
 
 const dashboardActions = [
   { label: 'Create New Invoice', icon: FilePlus2 },
@@ -8,6 +8,7 @@ const dashboardActions = [
   { label: 'Clients', icon: Users },
   { label: 'Analytics', icon: BarChart2 },
   { label: 'Settings', icon: Settings },
+  { label: 'Import', icon: Upload },
 ];
 
 export default function DashboardPage() {
