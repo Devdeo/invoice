@@ -1,6 +1,6 @@
 
 import { Button } from '@/components/ui/button';
-import { FilePlus2, History, Users, BarChart2, Settings, Archive } from 'lucide-react';
+import { FilePlus2, History, Users, BarChart2, Settings, Archive, Mic } from 'lucide-react';
 
 const dashboardActions = [
   { label: 'Create New Invoice', icon: FilePlus2 },
@@ -13,7 +13,7 @@ const dashboardActions = [
 
 export default function DashboardPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-4 sm:p-6 md:p-8">
+    <div className="relative min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-4 sm:p-6 md:p-8">
       <header className="py-4 mb-8">
         <h1 className="text-4xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
           Dashboard
@@ -32,6 +32,13 @@ export default function DashboardPage() {
           ))}
         </div>
       </main>
+      <Button
+        size="icon"
+        className="fixed bottom-8 right-8 h-16 w-16 rounded-full bg-purple-600 text-white shadow-2xl hover:bg-purple-700"
+      >
+        <Mic className="h-8 w-8" />
+        <span className="sr-only">AI Assistant</span>
+      </Button>
     </div>
   );
 }
