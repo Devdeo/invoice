@@ -2,6 +2,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Check, ArrowRight } from 'lucide-react';
+import { useRouter } from 'next/router';
 
 const pricingPlans = [
   {
@@ -41,6 +42,12 @@ const pricingPlans = [
 ];
 
 export default function PricingPage() {
+  const router = useRouter();
+
+  const handleNext = () => {
+    router.push('/dashboard');
+  };
+  
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-8">
       <div className="flex-grow flex flex-col items-center justify-center">
@@ -87,7 +94,7 @@ export default function PricingPage() {
         </div>
       </div>
       <div className="flex justify-end mt-8">
-        <Button size="lg" className="shadow-lg">
+        <Button size="lg" className="shadow-lg" onClick={handleNext}>
           Next <ArrowRight className="ml-2 h-4 w-4" />
         </Button>
       </div>
