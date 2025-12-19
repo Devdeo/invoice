@@ -12,7 +12,7 @@ export default function BusinessDetailsPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    router.push('/pricing');
+    router.push('/bank-details');
   };
 
   return (
