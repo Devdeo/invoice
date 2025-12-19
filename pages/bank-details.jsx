@@ -39,7 +39,7 @@ export default function BankDetailsPage() {
               <Input id="verify-account-number" type="password" placeholder="Re-enter your account number" />
             </div>
             <Button type="submit" size="lg" className="w-full shadow-lg mt-4">
-              Submit
+              Next
             </Button>
           </form>
         </CardContent>

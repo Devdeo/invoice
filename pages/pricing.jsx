@@ -44,7 +44,7 @@ const pricingPlans = [
 export default function PricingPage() {
   const router = useRouter();
 
-  const handleNext = () => {
+  const handleSelectPlan = () => {
     router.push('/dashboard');
   };
   
@@ -84,7 +84,7 @@ export default function PricingPage() {
                   </div>
                 </CardContent>
                 <CardFooter>
-                  <Button size="lg" className="w-full shadow-lg">
+                  <Button size="lg" className="w-full shadow-lg" onClick={handleSelectPlan}>
                     Select Plan
                   </Button>
                 </CardFooter>
@@ -92,11 +92,6 @@ export default function PricingPage() {
             </div>
           ))}
         </div>
-      </div>
-      <div className="flex justify-end mt-8">
-        <Button size="lg" className="shadow-lg" onClick={handleNext}>
-          Next <ArrowRight className="ml-2 h-4 w-4" />
-        </Button>
       </div>
     </div>
   );
