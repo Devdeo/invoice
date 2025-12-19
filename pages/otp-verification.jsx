@@ -4,9 +4,16 @@ import {
   InputOTPGroup,
   InputOTPSlot,
 } from "@/components/ui/input-otp"
+import { useRouter } from 'next/router';
 
 
 export default function OtpVerificationPage() {
+  const router = useRouter();
+
+  const handleVerify = () => {
+    router.push('/business-details');
+  }
+
   return (
     <div className="relative flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-8">
       <header className="absolute top-16 text-center">
@@ -31,7 +38,7 @@ export default function OtpVerificationPage() {
                 </InputOTPGroup>
             </InputOTP>
 
-            <Button size="lg" className="w-full shadow-lg">
+            <Button size="lg" className="w-full shadow-lg" onClick={handleVerify}>
               Verify
             </Button>
 
