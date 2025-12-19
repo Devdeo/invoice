@@ -65,14 +65,16 @@ export default function PricingPage() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="flex-grow">
-                  <ul className="space-y-3">
-                    {[...Array(plan.lines)].map((_, i) => (
-                      <li key={i} className="flex items-center">
-                        <Check className="h-5 w-5 text-green-500 mr-3" />
-                        <span className="text-muted-foreground">{`Feature line ${i + 1}`}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="h-48 overflow-y-auto">
+                    <ul className="space-y-3 pr-2">
+                      {[...Array(plan.lines)].map((_, i) => (
+                        <li key={i} className="flex items-center">
+                          <Check className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
+                          <span className="text-muted-foreground">{`Feature line ${i + 1}`}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </CardContent>
                 <CardFooter>
                   <Button size="lg" className="w-full shadow-lg">
