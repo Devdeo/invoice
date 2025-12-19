@@ -4,23 +4,26 @@ import { Input } from '@/components/ui/input';
 
 export default function LoginPage() {
   return (
-    <div className="relative flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 p-8">
-      <header className="absolute top-8 text-center">
-        <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-600 tracking-tight">
+    <div className="relative flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-8">
+      <header className="absolute top-16 text-center">
+        <h1 className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
           Dev software free invoicing
         </h1>
       </header>
-      
-      <main className="w-full max-w-sm">
-        <div className="grid gap-4">
-          <Input id="phone" type="tel" placeholder="+91 Enter your mobile number" className="text-center" required />
-        </div>
-      </main>
 
-      <div className="absolute bottom-8 right-8">
-        <Button size="lg" className="w-full">
-          Next <ArrowRight className="ml-2 h-4 w-4" />
-        </Button>
+      <div className="absolute bottom-8 w-full max-w-sm px-8">
+        <div className="grid gap-4">
+          <Input
+            id="phone"
+            type="tel"
+            placeholder="+91 Enter your mobile number"
+            className="text-center bg-white/50 backdrop-blur-sm"
+            required
+          />
+          <Button size="lg" className="w-full shadow-lg">
+            Next <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
+        </div>
       </div>
     </div>
   );
