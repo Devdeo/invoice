@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -5,6 +6,8 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 export default function BusinessDetailsPage() {
+  const [hasGst, setHasGst] = useState('no');
+
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-4">
       <Card className="w-full max-w-lg bg-white/50 backdrop-blur-sm">
@@ -21,7 +24,7 @@ export default function BusinessDetailsPage() {
             </div>
             <div className="grid gap-2">
               <Label>Do you have a GST number?</Label>
-              <RadioGroup defaultValue="no" className="flex items-center space-x-4">
+              <RadioGroup value={hasGst} onValueChange={setHasGst} className="flex items-center space-x-4">
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="yes" id="gst-yes" />
                   <Label htmlFor="gst-yes">Yes</Label>
@@ -32,6 +35,12 @@ export default function BusinessDetailsPage() {
                 </div>
               </RadioGroup>
             </div>
+            {hasGst === 'yes' && (
+              <div className="grid gap-2">
+                <Label htmlFor="gst-number">GST Number</Label>
+                <Input id="gst-number" placeholder="Enter your GSTIN" />
+              </div>
+            )}
             <div className="grid gap-2">
               <Label htmlFor="address">Address</Label>
               <Input id="address" placeholder="Enter your business address" />
