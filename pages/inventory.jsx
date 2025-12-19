@@ -1,0 +1,86 @@
+
+'use client';
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { PlusCircle } from 'lucide-react';
+
+export default function InventoryPage() {
+    const [products, setProducts] = useState([
+        { name: 'Sample Product', unit: 'pcs', price: '10.00' },
+    ]);
+    const [newProduct, setNewProduct] = useState({ name: '', unit: '', price: '' });
+
+    const handleAddProduct = () => {
+        if (newProduct.name && newProduct.unit && newProduct.price) {
+            setProducts([...products, newProduct]);
+            setNewProduct({ name: '', unit: '', price: '' });
+        }
+    };
+
+    const handleNewProductChange = (e) => {
+        setNewProduct({ ...newProduct, [e.target.name]: e.target.value });
+    };
+
+    return (
+        <div className="flex flex-col items-center min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-4 sm:p-6 md:p-8">
+            <Card className="w-full max-w-4xl bg-white/50 backdrop-blur-sm">
+                <CardHeader>
+                    <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
+                        Inventory Management
+                    </CardTitle>
+                </CardHeader>
+                <CardContent className="grid gap-8">
+                    <div>
+                        <h3 className="text-lg font-semibold mb-4 text-purple-800">Add New Product</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end p-4 rounded-lg border bg-white/30">
+                            <div className="grid gap-2 col-span-12 md:col-span-2">
+                                <Label htmlFor="product-name">Product Name</Label>
+                                <Input id="product-name" name="name" value={newProduct.name} onChange={handleNewProductChange} placeholder="Enter product name" />
+                            </div>
+                            <div className="grid gap-2 col-span-6 md:col-span-1">
+                                <Label htmlFor="unit">Unit</Label>
+                                <Input id="unit" name="unit" value={newProduct.unit} onChange={handleNewProductChange} placeholder="e.g., pcs, kg" />
+                            </div>
+                            <div className="grid gap-2 col-span-6 md:col-span-1">
+                                <Label htmlFor="price">Price/Unit</Label>
+                                <Input id="price" name="price" type="number" value={newProduct.price} onChange={handleNewProductChange} placeholder="0.00" />
+                            </div>
+                        </div>
+                        <Button onClick={handleAddProduct} className="mt-4">
+                            <PlusCircle className="mr-2 h-4 w-4" /> Add Product
+                        </Button>
+                    </div>
+
+                    <div>
+                        <h3 className="text-lg font-semibold mb-4 text-purple-800">Current Inventory</h3>
+                        <div className="border rounded-lg overflow-hidden bg-white/30">
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Product Name</TableHead>
+                                        <TableHead>Unit</TableHead>
+                                        <TableHead className="text-right">Price</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {products.map((product, index) => (
+                                        <TableRow key={index}>
+                                            <TableCell className="font-medium">{product.name}</TableCell>
+                                            <TableCell>{product.unit}</TableCell>
+                                            <TableCell className="text-right">${product.price}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </div>
+                    </div>
+
+                </CardContent>
+            </Card>
+        </div>
+    );
+}

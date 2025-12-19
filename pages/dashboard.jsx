@@ -7,7 +7,7 @@ import { useRouter } from 'next/router';
 const dashboardActions = [
   { label: 'Create New Invoice', icon: FilePlus2, path: '/create-invoice' },
   { label: 'My Invoices', icon: History },
-  { label: 'Inventory', icon: Archive },
+  { label: 'Inventory', icon: Archive, path: '/inventory' },
   { label: 'Clients', icon: Users },
   { label: 'Analytics', icon: BarChart2 },
   { label: 'Settings', icon: Settings },
