@@ -1,26 +1,21 @@
-import {Button} from '@/components/ui/button';
-import {Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle} from '@/components/ui/card';
-import {Input} from '@/components/ui/input';
-import {Label} from '@/components/ui/label';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 
 export default function LoginPage() {
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-100">
-      <Card className="w-full max-w-sm">
-        <CardHeader className="space-y-1 text-center">
-          <CardTitle className="text-2xl">Dev software free invoicing</CardTitle>
-          <CardDescription>Enter your mobile number to login</CardDescription>
-        </CardHeader>
-        <CardContent className="grid gap-4">
-          <div className="grid gap-2">
-            <Label htmlFor="phone">Mobile Number</Label>
-            <Input id="phone" type="tel" placeholder="+91 98765 43210" required />
-          </div>
-        </CardContent>
-        <CardFooter>
-          <Button className="w-full">Send OTP</Button>
-        </CardFooter>
-      </Card>
+    <div className="flex flex-col items-center justify-between min-h-screen bg-background p-8">
+      <header className="w-full text-center">
+        <h1 className="text-4xl font-bold text-primary tracking-tight">
+          Dev software free invoicing
+        </h1>
+      </header>
+      
+      <main className="w-full max-w-sm">
+        <div className="grid gap-4">
+          <Input id="phone" type="tel" placeholder="Enter your mobile number" className="text-center" required />
+          <Button className="w-full">Next</Button>
+        </div>
+      </main>
     </div>
   );
 }
