@@ -21,11 +21,8 @@ export default function AddClientPage() {
   const handleAddClient = () => {
     if (newClient.name) {
       const clientToAdd = { ...newClient, id: Date.now() };
-      console.log("Adding client:", clientToAdd);
       setRecentlyAdded([clientToAdd, ...recentlyAdded].slice(0, 3)); // Keep last 3
       setNewClient({ name: '', mobile: '', address: '', gstin: '' });
-      // In a real app, you'd add to state/DB and then navigate
-      // For now, we clear the form and show in recent list
     }
   };
 
