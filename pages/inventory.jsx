@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/componen
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { PlusCircle, Pencil, Trash2 } from 'lucide-react';
+import { PlusCircle, Pencil, Trash2, FileUp } from 'lucide-react';
 
 export default function InventoryPage() {
     const [products, setProducts] = useState([
@@ -54,9 +54,14 @@ export default function InventoryPage() {
                                 <Input id="price" name="price" type="number" value={newProduct.price} onChange={handleNewProductChange} placeholder="0.00" />
                             </div>
                         </div>
-                        <Button onClick={handleAddProduct} className="mt-4">
-                            <PlusCircle className="mr-2 h-4 w-4" /> Add Product
-                        </Button>
+                        <div className="flex items-center space-x-4 mt-4">
+                            <Button onClick={handleAddProduct}>
+                                <PlusCircle className="mr-2 h-4 w-4" /> Add Product
+                            </Button>
+                             <Button variant="outline">
+                                <FileUp className="mr-2 h-4 w-4" /> Add from Excel
+                            </Button>
+                        </div>
                     </div>
 
                     <div className="animate-fade-in-up">
