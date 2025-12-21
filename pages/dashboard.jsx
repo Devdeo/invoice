@@ -1,8 +1,16 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { FilePlus2, History, Users, BarChart2, Settings, Archive, Mic, FileText, Briefcase, CreditCard, ShoppingCart, Landmark, LifeBuoy, List } from 'lucide-react';
+import { FilePlus2, History, Users, BarChart2, Settings, Archive, Mic, FileText, Briefcase, CreditCard, ShoppingCart, Landmark, LifeBuoy, List, ChevronDown, PlusCircle } from 'lucide-react';
 import { useRouter } from 'next/router';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 const dashboardActions = [
   { label: 'Invoices', icon: FilePlus2, path: '/invoices' },
@@ -20,6 +28,22 @@ const dashboardActions = [
 export default function DashboardPage() {
   const [isListening, setIsListening] = useState(false);
   const router = useRouter();
+  const [businesses, setBusinesses] = useState([]);
+  const [currentBusiness, setCurrentBusiness] = useState(null);
+
+  useEffect(() => {
+    const storedBusinesses = JSON.parse(localStorage.getItem('businesses') || '[]');
+    const currentBusinessId = localStorage.getItem('currentBusinessId');
+    setBusinesses(storedBusinesses);
+    
+    if (currentBusinessId && storedBusinesses.length > 0) {
+      const activeBusiness = storedBusinesses.find(b => b.id === currentBusinessId);
+      setCurrentBusiness(activeBusiness || storedBusinesses[0]);
+    } else if (storedBusinesses.length > 0) {
+      setCurrentBusiness(storedBusinesses[0]);
+      localStorage.setItem('currentBusinessId', storedBusinesses[0].id);
+    }
+  }, []);
 
   const handleActionClick = (path) => {
     if (path) {
@@ -27,12 +51,54 @@ export default function DashboardPage() {
     }
   };
 
+  const handleBusinessSelect = (businessId) => {
+    const selected = businesses.find(b => b.id === businessId);
+    if(selected) {
+        setCurrentBusiness(selected);
+        localStorage.setItem('currentBusinessId', selected.id);
+    }
+  };
+
+  const handleAddNewBusiness = () => {
+    router.push('/business-details');
+  };
+
   return (
     <div className="relative min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
-      <header className="py-4 mb-8">
-        <h1 className="text-4xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
-          Dashboard
-        </h1>
+      <header className="py-4 mb-8 text-center">
+        {currentBusiness ? (
+            <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" className="flex flex-col items-center h-auto py-2">
+                        <div className="flex items-center">
+                            <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
+                                {currentBusiness.name}
+                            </h1>
+                            <ChevronDown className="h-6 w-6 ml-2 text-muted-foreground" />
+                        </div>
+                        <p className="text-muted-foreground">{currentBusiness.address}</p>
+                    </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-64">
+                    <DropdownMenuLabel>Select a Business</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    {businesses.map(business => (
+                        <DropdownMenuItem key={business.id} onSelect={() => handleBusinessSelect(business.id)}>
+                            {business.name}
+                        </DropdownMenuItem>
+                    ))}
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onSelect={handleAddNewBusiness}>
+                        <PlusCircle className="mr-2 h-4 w-4" />
+                        Add New Business
+                    </DropdownMenuItem>
+                </DropdownMenuContent>
+            </DropdownMenu>
+        ) : (
+             <h1 className="text-4xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
+                Dashboard
+            </h1>
+        )}
       </header>
       <main className="max-w-2xl mx-auto">
         <div className="grid grid-cols-1 gap-6">

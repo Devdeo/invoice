@@ -9,9 +9,16 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 export default function BusinessDetailsPage() {
   const [hasGst, setHasGst] = useState('no');
+  const [businessName, setBusinessName] = useState('');
+  const [address, setAddress] = useState('');
   const router = useRouter();
 
   useEffect(() => {
+    // Clear old single business data for migration
+    if (localStorage.getItem('businessName')) {
+        localStorage.removeItem('businessName');
+        localStorage.removeItem('businessAddress');
+    }
     const savedGstStatus = localStorage.getItem('hasGst');
     if (savedGstStatus) {
       setHasGst(savedGstStatus);
@@ -25,6 +32,22 @@ export default function BusinessDetailsPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const businesses = JSON.parse(localStorage.getItem('businesses') || '[]');
+    const newBusiness = {
+      id: `biz_${Date.now()}`,
+      name: businessName,
+      address: address,
+      // Storing other details from the form as well
+      hasGst: hasGst,
+      gstNumber: e.target['gst-number']?.value || '',
+      ownerName: e.target['owner-name'].value,
+      panNumber: e.target['pan-number'].value,
+      email: e.target['email'].value,
+    };
+    const updatedBusinesses = [...businesses, newBusiness];
+    localStorage.setItem('businesses', JSON.stringify(updatedBusinesses));
+    localStorage.setItem('currentBusinessId', newBusiness.id);
+
     router.push('/bank-details');
   };
 
@@ -40,7 +63,7 @@ export default function BusinessDetailsPage() {
           <form onSubmit={handleSubmit} className="grid gap-4">
             <div className="grid gap-2">
               <Label htmlFor="business-name">Name of Business</Label>
-              <Input id="business-name" placeholder="Enter your business name" />
+              <Input id="business-name" placeholder="Enter your business name" value={businessName} onChange={(e) => setBusinessName(e.target.value)} required />
             </div>
             <div className="grid gap-2">
               <Label>Do you have a GST number?</Label>
@@ -63,15 +86,15 @@ export default function BusinessDetailsPage() {
             )}
             <div className="grid gap-2">
               <Label htmlFor="address">Address</Label>
-              <Input id="address" placeholder="Enter your business address" />
+              <Input id="address" placeholder="Enter your business address" value={address} onChange={(e) => setAddress(e.target.value)} required />
             </div>
              <div className="grid gap-2">
               <Label htmlFor="owner-name">Owner Name</Label>
-              <Input id="owner-name" placeholder="Enter owner's name" />
+              <Input id="owner-name" placeholder="Enter owner's name" required />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="pan-number">PAN Number</Label>
-              <Input id="pan-number" placeholder="Enter your PAN" />
+              <Input id="pan-number" placeholder="Enter your PAN" required/>
             </div>
             <div className="grid gap-2">
               <Label htmlFor="email">Email <span className="text-muted-foreground">(Optional)</span></Label>
