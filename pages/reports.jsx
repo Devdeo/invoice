@@ -19,14 +19,14 @@ export default function ReportsPage() {
                 </CardHeader>
                 <CardContent className="grid gap-8">
                     <div className="animate-fade-in-down">
-                        <Label className="text-lg font-semibold text-purple-800">Select Report Type</Label>
+                        <Label className="text-lg font-semibold text-purple-800 dark:text-purple-300">Select Report Type</Label>
                         <RadioGroup value={reportType} onValueChange={setReportType} className="mt-4 grid grid-cols-2 gap-4">
                             <div>
                                 <RadioGroupItem value="daily" id="daily" className="sr-only" />
                                 <Label
                                     htmlFor="daily"
                                     className={`flex flex-col items-center justify-center rounded-md border-2 p-4 text-center cursor-pointer ${
-                                        reportType === 'daily' ? 'border-purple-500 bg-purple-50' : 'border-gray-200'
+                                        reportType === 'daily' ? 'border-purple-500 bg-purple-100 dark:bg-purple-900/50 text-purple-900 dark:text-purple-200' : 'border-gray-200 dark:border-zinc-700'
                                     }`}
                                 >
                                     <span className="text-lg font-semibold">Daily Sales</span>
@@ -37,7 +37,7 @@ export default function ReportsPage() {
                                 <Label
                                     htmlFor="monthly"
                                     className={`flex flex-col items-center justify-center rounded-md border-2 p-4 text-center cursor-pointer ${
-                                        reportType === 'monthly' ? 'border-purple-500 bg-purple-50' : 'border-gray-200'
+                                        reportType === 'monthly' ? 'border-purple-500 bg-purple-100 dark:bg-purple-900/50 text-purple-900 dark:text-purple-200' : 'border-gray-200 dark:border-zinc-700'
                                     }`}
                                 >
                                     <span className="text-lg font-semibold">Monthly Sales</span>
@@ -48,8 +48,8 @@ export default function ReportsPage() {
 
                     <div className="animate-fade-in-up">
                         {/* Placeholder for report content */}
-                        <div className="p-8 border rounded-lg bg-white/30 text-center">
-                            <h4 className="text-xl font-semibold capitalize text-purple-900">{reportType} Sales Report</h4>
+                        <div className="p-8 border rounded-lg bg-white/30 dark:bg-zinc-800/30 text-center">
+                            <h4 className="text-xl font-semibold capitalize text-purple-900 dark:text-purple-200">{reportType} Sales Report</h4>
                             <p className="text-muted-foreground mt-2">Report data will be displayed here.</p>
                         </div>
                     </div>
