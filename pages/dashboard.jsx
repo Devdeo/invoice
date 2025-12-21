@@ -22,7 +22,7 @@ const dashboardActions = [
   { label: 'GST Filing', icon: Landmark },
   { label: 'Analytics', icon: BarChart2 },
   { label: 'Settings', icon: Settings, path: '/settings' },
-  { label: 'Help / Support', icon: LifeBuoy },
+  { label: 'Help / Support', icon: LifeBuoy, path: '/help' },
 ];
 
 export default function DashboardPage() {
