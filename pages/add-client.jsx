@@ -22,7 +22,7 @@ export default function AddClientPage() {
   };
 
   const handleAddClient = () => {
-    if (newClient.name && newClient.mobile) {
+    if (newClient.name) {
       console.log("Adding client:", newClient);
       // In a real app, you'd add to state/DB and then navigate
       router.push('/client-list');
@@ -50,7 +50,7 @@ export default function AddClientPage() {
                   <Input id="client-name" name="name" value={newClient.name} onChange={handleInputChange} placeholder="Enter client's name" />
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="mobile-number">Mobile Number</Label>
+                  <Label htmlFor="mobile-number">Mobile Number <span className="text-muted-foreground">(Optional)</span></Label>
                   <Input id="mobile-number" name="mobile" type="tel" value={newClient.mobile} onChange={handleInputChange} placeholder="Enter mobile number" />
                 </div>
                 <div className="grid gap-2 md:col-span-2">
