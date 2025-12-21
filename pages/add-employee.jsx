@@ -7,6 +7,8 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { PlusCircle, ArrowLeft } from 'lucide-react';
 import { useRouter } from 'next/router';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+
 
 export default function AddEmployeePage() {
   const router = useRouter();
@@ -16,6 +18,8 @@ export default function AddEmployeePage() {
     role: 'billing',
     pin: '',
   });
+  const [recentlyAdded, setRecentlyAdded] = useState([]);
+
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -29,56 +33,90 @@ export default function AddEmployeePage() {
   const handleAddEmployee = () => {
     if (newEmployee.name && newEmployee.mobile && newEmployee.pin) {
       console.log("Adding employee:", newEmployee);
-      // Here you would typically handle the state update or API call
-      // For now, we'll just log and maybe navigate back
-      router.push('/employee-list');
+      const employeeToAdd = { ...newEmployee, id: Date.now() };
+      setRecentlyAdded([employeeToAdd, ...recentlyAdded].slice(0, 3));
+      setNewEmployee({ name: '', mobile: '', role: 'billing', pin: '' });
     }
   };
 
   return (
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
-       <Card className="w-full max-w-2xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
-        <CardHeader>
-            <div className="relative flex items-center justify-center">
-                 <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
-                    <ArrowLeft className="h-6 w-6" />
-                </Button>
-                <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
-                    Add New Employee
-                </CardTitle>
-            </div>
-        </CardHeader>
-        <CardContent>
-            <div className="p-6 rounded-lg border bg-white/30">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="grid gap-2">
-                  <Label htmlFor="employee-name">Employee Name</Label>
-                  <Input id="employee-name" name="name" value={newEmployee.name} onChange={handleInputChange} placeholder="Enter name" />
+       <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="lg:col-span-1">
+          <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
+            <CardHeader>
+                <div className="relative flex items-center justify-center">
+                    <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
+                        <ArrowLeft className="h-6 w-6" />
+                    </Button>
+                    <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
+                        Add New Employee
+                    </CardTitle>
                 </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="mobile-number">Mobile Number</Label>
-                  <Input id="mobile-number" name="mobile" type="tel" value={newEmployee.mobile} onChange={handleInputChange} placeholder="Enter mobile number" />
+            </CardHeader>
+            <CardContent>
+                <div className="p-6 rounded-lg border bg-white/30">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid gap-2">
+                      <Label htmlFor="employee-name">Employee Name</Label>
+                      <Input id="employee-name" name="name" value={newEmployee.name} onChange={handleInputChange} placeholder="Enter name" />
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="mobile-number">Mobile Number</Label>
+                      <Input id="mobile-number" name="mobile" type="tel" value={newEmployee.mobile} onChange={handleInputChange} placeholder="Enter mobile number" />
+                    </div>
+                    <div className="grid gap-2">
+                      <Label>Role</Label>
+                      <RadioGroup name="role" value={newEmployee.role} onValueChange={(v) => handleRadioChange('role', v)} className="flex items-center space-x-4 pt-2">
+                        <div className="flex items-center space-x-2"><RadioGroupItem value="billing" id="role-billing" /><Label htmlFor="role-billing">Billing</Label></div>
+                        <div className="flex items-center space-x-2"><RadioGroupItem value="helper" id="role-helper" /><Label htmlFor="role-helper">Helper</Label></div>
+                      </RadioGroup>
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="login-pin">Login PIN (4-digit)</Label>
+                      <Input id="login-pin" name="pin" type="password" value={newEmployee.pin} onChange={handleInputChange} placeholder="Enter PIN" maxLength="4"/>
+                    </div>
+                  </div>
+                  <div className="flex justify-end mt-6">
+                    <Button onClick={handleAddEmployee} size="lg">
+                        <PlusCircle className="mr-2 h-5 w-5" /> Add Employee
+                    </Button>
+                  </div>
                 </div>
-                <div className="grid gap-2">
-                  <Label>Role</Label>
-                  <RadioGroup name="role" value={newEmployee.role} onValueChange={(v) => handleRadioChange('role', v)} className="flex items-center space-x-4 pt-2">
-                    <div className="flex items-center space-x-2"><RadioGroupItem value="billing" id="role-billing" /><Label htmlFor="role-billing">Billing</Label></div>
-                    <div className="flex items-center space-x-2"><RadioGroupItem value="helper" id="role-helper" /><Label htmlFor="role-helper">Helper</Label></div>
-                  </RadioGroup>
+            </CardContent>
+          </Card>
+        </div>
+        <div className="lg:col-span-1">
+           <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm animate-fade-in-up">
+            <CardHeader>
+                <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Recently Added Employees</CardTitle>
+            </CardHeader>
+            <CardContent>
+                 <div className="border rounded-lg overflow-hidden bg-white/30">
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Name</TableHead>
+                                <TableHead>Mobile</TableHead>
+                                <TableHead>Role</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {recentlyAdded.map(employee => (
+                                <TableRow key={employee.id}>
+                                    <TableCell>{employee.name}</TableCell>
+                                    <TableCell>{employee.mobile}</TableCell>
+                                    <TableCell className="capitalize">{employee.role}</TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
                 </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="login-pin">Login PIN (4-digit)</Label>
-                  <Input id="login-pin" name="pin" type="password" value={newEmployee.pin} onChange={handleInputChange} placeholder="Enter PIN" maxLength="4"/>
-                </div>
-              </div>
-              <div className="flex justify-end mt-6">
-                <Button onClick={handleAddEmployee} size="lg">
-                    <PlusCircle className="mr-2 h-5 w-5" /> Add Employee
-                </Button>
-              </div>
-            </div>
-        </CardContent>
-      </Card>
+                {recentlyAdded.length === 0 && <p className="text-center text-muted-foreground p-4">Newly added employees will appear here.</p>}
+            </CardContent>
+          </Card>
+        </div>
+      </div>
     </div>
   );
 }
