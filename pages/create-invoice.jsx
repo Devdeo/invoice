@@ -8,11 +8,11 @@ import { PlusCircle, Trash2 } from 'lucide-react';
 
 export default function CreateInvoicePage() {
     const [items, setItems] = useState([
-        { itemName: '', itemCode: '', quantity: 1, price: '' },
+        { itemName: '', itemCode: '', quantity: 1, price: '', gst: '' },
       ]);
     
       const handleAddItem = () => {
-        setItems([...items, { itemName: '', itemCode: '', quantity: 1, price: '' }]);
+        setItems([...items, { itemName: '', itemCode: '', quantity: 1, price: '', gst: '' }]);
       };
     
       const handleRemoveItem = (index) => {
@@ -60,13 +60,17 @@ export default function CreateInvoicePage() {
                             <Label htmlFor={`item-code-${index}`}>Item Code</Label>
                             <Input id={`item-code-${index}`} name="itemCode" value={item.itemCode} onChange={(e) => handleItemChange(index, e)} placeholder="Code" />
                         </div>
-                        <div className="grid gap-2 col-span-6 md:col-span-2">
+                        <div className="grid gap-2 col-span-6 md:col-span-1">
                             <Label htmlFor={`quantity-${index}`}>Quantity</Label>
                             <Input id={`quantity-${index}`} name="quantity" type="number" value={item.quantity} onChange={(e) => handleItemChange(index, e)} placeholder="1" />
                         </div>
-                        <div className="grid gap-2 col-span-12 md:col-span-3">
+                        <div className="grid gap-2 col-span-6 md:col-span-2">
                             <Label htmlFor={`price-${index}`}>Price/Unit</Label>
                             <Input id={`price-${index}`} name="price" type="number" value={item.price} onChange={(e) => handleItemChange(index, e)} placeholder="0.00" />
+                        </div>
+                         <div className="grid gap-2 col-span-6 md:col-span-2">
+                            <Label htmlFor={`gst-${index}`}>GST %</Label>
+                            <Input id={`gst-${index}`} name="gst" type="number" value={item.gst} onChange={(e) => handleItemChange(index, e)} placeholder="0" />
                         </div>
                         <div className="col-span-12 md:col-span-1 flex justify-end">
                             <Button variant="ghost" size="icon" onClick={() => handleRemoveItem(index)} className="text-red-500 hover:bg-red-100">

@@ -9,14 +9,14 @@ import { PlusCircle, Pencil, Trash2, FileUp } from 'lucide-react';
 
 export default function InventoryPage() {
     const [products, setProducts] = useState([
-        { name: 'Sample Product', unit: 'pcs', price: '10.00' },
+        { name: 'Sample Product', unit: 'pcs', price: '10.00', gst: '5' },
     ]);
-    const [newProduct, setNewProduct] = useState({ name: '', unit: '', price: '' });
+    const [newProduct, setNewProduct] = useState({ name: '', unit: '', price: '', gst: '' });
 
     const handleAddProduct = () => {
         if (newProduct.name && newProduct.unit && newProduct.price) {
             setProducts([...products, newProduct]);
-            setNewProduct({ name: '', unit: '', price: '' });
+            setNewProduct({ name: '', unit: '', price: '', gst: '' });
         }
     };
 
@@ -40,18 +40,22 @@ export default function InventoryPage() {
                 <CardContent className="grid gap-8">
                     <div className="animate-fade-in-down">
                         <h3 className="text-lg font-semibold mb-4 text-purple-800">Add New Product</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end p-4 rounded-lg border bg-white/30">
-                            <div className="grid gap-2 col-span-12 md:col-span-2">
+                        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end p-4 rounded-lg border bg-white/30">
+                            <div className="grid gap-2 col-span-12 md:col-span-4">
                                 <Label htmlFor="product-name">Product Name</Label>
                                 <Input id="product-name" name="name" value={newProduct.name} onChange={handleNewProductChange} placeholder="Enter product name" />
                             </div>
-                            <div className="grid gap-2 col-span-6 md:col-span-1">
+                            <div className="grid gap-2 col-span-6 md:col-span-3">
                                 <Label htmlFor="unit">Unit</Label>
                                 <Input id="unit" name="unit" value={newProduct.unit} onChange={handleNewProductChange} placeholder="e.g., pcs, kg" />
                             </div>
-                            <div className="grid gap-2 col-span-6 md:col-span-1">
+                            <div className="grid gap-2 col-span-6 md:col-span-2">
                                 <Label htmlFor="price">Price/Unit</Label>
                                 <Input id="price" name="price" type="number" value={newProduct.price} onChange={handleNewProductChange} placeholder="0.00" />
+                            </div>
+                            <div className="grid gap-2 col-span-6 md:col-span-2">
+                                <Label htmlFor="gst">GST %</Label>
+                                <Input id="gst" name="gst" type="number" value={newProduct.gst} onChange={handleNewProductChange} placeholder="0" />
                             </div>
                         </div>
                         <div className="flex items-center space-x-4 mt-4">
@@ -73,6 +77,7 @@ export default function InventoryPage() {
                                         <TableHead>Product Name</TableHead>
                                         <TableHead>Unit</TableHead>
                                         <TableHead>Price</TableHead>
+                                        <TableHead>GST %</TableHead>
                                         <TableHead className="text-right">Actions</TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -82,6 +87,7 @@ export default function InventoryPage() {
                                             <TableCell className="font-medium">{product.name}</TableCell>
                                             <TableCell>{product.unit}</TableCell>
                                             <TableCell>${product.price}</TableCell>
+                                            <TableCell>{product.gst}%</TableCell>
                                             <TableCell className="text-right">
                                                 <Button variant="ghost" size="icon" className="text-blue-500 hover:bg-blue-100">
                                                     <Pencil className="h-4 w-4" />

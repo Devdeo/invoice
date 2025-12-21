@@ -22,6 +22,7 @@ export default function AddPurchasePage() {
     productName: '',
     quantity: '',
     purchasePrice: '',
+    gstAmount: '',
     date: '',
     paymentStatus: 'Pending',
   });
@@ -85,11 +86,15 @@ export default function AddPurchasePage() {
                     <Label htmlFor="purchase-price">Purchase Price</Label>
                     <Input id="purchase-price" name="purchasePrice" type="number" value={newPurchase.purchasePrice} onChange={handleInputChange} placeholder="0.00" />
                 </div>
+                 <div className="grid gap-2">
+                    <Label htmlFor="gst-amount">GST Amount</Label>
+                    <Input id="gst-amount" name="gstAmount" type="number" value={newPurchase.gstAmount} onChange={handleInputChange} placeholder="0.00" />
+                </div>
                 <div className="grid gap-2">
                     <Label htmlFor="date">Date</Label>
                     <Input id="date" name="date" type="date" value={newPurchase.date} onChange={handleInputChange} />
                 </div>
-                 <div className="grid gap-2">
+                 <div className="grid gap-2 md:col-span-2">
                     <Label>Payment Status</Label>
                     <RadioGroup name="paymentStatus" value={newPurchase.paymentStatus} onValueChange={(v) => handleRadioChange('paymentStatus', v)} className="flex items-center space-x-4 pt-2">
                         <div className="flex items-center space-x-2"><RadioGroupItem value="Paid" id="status-paid" /><Label htmlFor="status-paid">Paid</Label></div>
