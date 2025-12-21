@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -13,6 +13,12 @@ export default function InventoryPage() {
         { name: 'Sample Product', unit: 'pcs', price: '10.00', hsnCode: '9988' },
     ]);
     const [newProduct, setNewProduct] = useState({ name: '', unit: '', price: '', hsnCode: '' });
+    const [showGst, setShowGst] = useState(false);
+
+    useEffect(() => {
+        const gstStatus = localStorage.getItem('hasGst');
+        setShowGst(gstStatus === 'yes');
+    }, []);
 
     const handleAddProduct = () => {
         if (newProduct.name && newProduct.unit && newProduct.price) {
@@ -59,6 +65,7 @@ export default function InventoryPage() {
                                 <Label htmlFor="price">Price/Unit</Label>
                                 <Input id="price" name="price" type="number" value={newProduct.price} onChange={handleNewProductChange} placeholder="0.00" />
                             </div>
+                             {showGst && (
                              <div className="grid gap-2 md:col-span-2">
                                 <Label htmlFor="hsn-code">HSN Code</Label>
                                 <Select onValueChange={(v) => handleSelectChange('hsnCode', v)} value={newProduct.hsnCode}>
@@ -72,6 +79,7 @@ export default function InventoryPage() {
                                     </SelectContent>
                                 </Select>
                             </div>
+                            )}
                           </div>
                         </div>
                         <div className="flex items-center space-x-4 mt-4">
@@ -104,7 +112,7 @@ export default function InventoryPage() {
                                     <TableRow>
                                         <TableHead>Product Name</TableHead>
                                         <TableHead>Unit</TableHead>
-                                        <TableHead>HSN Code</TableHead>
+                                        {showGst && <TableHead>HSN Code</TableHead>}
                                         <TableHead>Price</TableHead>
                                         <TableHead className="text-right">Actions</TableHead>
                                     </TableRow>
@@ -114,7 +122,7 @@ export default function InventoryPage() {
                                         <TableRow key={index} className="animate-fade-in" style={{animationDelay: `${index * 100}ms`}}>
                                             <TableCell className="font-medium">{product.name}</TableCell>
                                             <TableCell>{product.unit}</TableCell>
-                                            <TableCell>{product.hsnCode}</TableCell>
+                                            {showGst && <TableCell>{product.hsnCode}</TableCell>}
                                             <TableCell>${product.price}</TableCell>
                                             <TableCell className="text-right">
                                                 <Button variant="ghost" size="icon" className="text-blue-500 hover:bg-blue-100 dark:hover:bg-blue-900/50">
@@ -128,7 +136,7 @@ export default function InventoryPage() {
                                     ))}
                                     {products.length === 0 && (
                                       <TableRow>
-                                          <TableCell colSpan="5" className="p-8 text-center text-muted-foreground">
+                                          <TableCell colSpan={showGst ? 5 : 4} className="p-8 text-center text-muted-foreground">
                                               No products in inventory.
                                           </TableCell>
                                       </TableRow>

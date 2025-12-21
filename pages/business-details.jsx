@@ -1,4 +1,5 @@
-import { useState } from 'react';
+'use client';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,6 +10,18 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 export default function BusinessDetailsPage() {
   const [hasGst, setHasGst] = useState('no');
   const router = useRouter();
+
+  useEffect(() => {
+    const savedGstStatus = localStorage.getItem('hasGst');
+    if (savedGstStatus) {
+      setHasGst(savedGstStatus);
+    }
+  }, []);
+
+  const handleGstChange = (value) => {
+    setHasGst(value);
+    localStorage.setItem('hasGst', value);
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -31,7 +44,7 @@ export default function BusinessDetailsPage() {
             </div>
             <div className="grid gap-2">
               <Label>Do you have a GST number?</Label>
-              <RadioGroup value={hasGst} onValueChange={setHasGst} className="flex items-center space-x-4">
+              <RadioGroup value={hasGst} onValueChange={handleGstChange} className="flex items-center space-x-4">
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="yes" id="gst-yes" />
                   <Label htmlFor="gst-yes">Yes</Label>

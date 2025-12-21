@@ -13,6 +13,13 @@ export default function AddClientPage() {
   const { fromInvoice } = router.query;
   const [newClient, setNewClient] = useState({ name: '', mobile: '', address: '', gstin: '' });
   const [recentlyAdded, setRecentlyAdded] = useState([]);
+  const [showGst, setShowGst] = useState(false);
+
+  useEffect(() => {
+    const gstStatus = localStorage.getItem('hasGst');
+    setShowGst(gstStatus === 'yes');
+  }, []);
+
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -69,10 +76,12 @@ export default function AddClientPage() {
                       <Label htmlFor="address">Address</Label>
                       <Input id="address" name="address" value={newClient.address} onChange={handleInputChange} placeholder="Enter address" />
                     </div>
+                    {showGst && (
                     <div className="grid gap-2">
                       <Label htmlFor="gstin">GSTIN <span className="text-muted-foreground">(Optional)</span></Label>
                       <Input id="gstin" name="gstin" value={newClient.gstin} onChange={handleInputChange} placeholder="Enter GSTIN" />
                     </div>
+                    )}
                   </div>
                   <div className="flex justify-end mt-6">
                     <Button onClick={handleAddClient} size="lg">

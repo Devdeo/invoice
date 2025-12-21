@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -26,6 +26,13 @@ export default function AddPurchasePage() {
     paymentStatus: 'Pending',
     hsnCode: '',
   });
+
+  const [showGst, setShowGst] = useState(false);
+
+  useEffect(() => {
+    const gstStatus = localStorage.getItem('hasGst');
+    setShowGst(gstStatus === 'yes');
+  }, []);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -70,7 +77,7 @@ export default function AddPurchasePage() {
                             <SelectValue placeholder="Select a supplier" />
                         </SelectTrigger>
                         <SelectContent>
-                            {suppliers.map(s => <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>)}
+                            {suppliers.map(s => <SelectItem key={s.id} value={String(s.id)}>{s.name}</SelectItem>)}
                         </SelectContent>
                     </Select>
                 </div>
@@ -86,6 +93,7 @@ export default function AddPurchasePage() {
                     <Label htmlFor="purchase-price">Purchase Price</Label>
                     <Input id="purchase-price" name="purchasePrice" type="number" value={newPurchase.purchasePrice} onChange={handleInputChange} placeholder="0.00" />
                 </div>
+                 {showGst && (
                  <div className="grid gap-2">
                     <Label htmlFor="hsn-code">HSN Code</Label>
                     <Select onValueChange={(v) => handleSelectChange('hsnCode', v)} value={newPurchase.hsnCode}>
@@ -99,6 +107,7 @@ export default function AddPurchasePage() {
                         </SelectContent>
                     </Select>
                 </div>
+                )}
                 <div className="grid gap-2">
                     <Label htmlFor="date">Date</Label>
                     <Input id="date" name="date" type="date" value={newPurchase.date} onChange={handleInputChange} />
