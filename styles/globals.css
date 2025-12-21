@@ -53,9 +53,25 @@
     @apply border-border;
   }
   body {
-    @apply bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200;
-    @apply text-foreground;
+    @apply bg-background text-foreground;
+  }
+
+  body.light-theme, :root {
+     @apply bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200;
+     background-size: 400% 400%;
+     animation: gradient-animation 15s ease infinite;
+  }
+
+  body.dark-theme, .dark {
+    @apply bg-gradient-to-br from-gray-900 via-purple-900 to-indigo-900;
     background-size: 400% 400%;
     animation: gradient-animation 15s ease infinite;
+  }
+
+}
+
+@layer components {
+  .bg-white\/50 {
+    @apply bg-white/50 dark:bg-zinc-900/50;
   }
 }

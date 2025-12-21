@@ -9,7 +9,7 @@ const dashboardActions = [
   { label: 'Inventory', icon: Archive, path: '/inventory' },
   { label: 'Clients', icon: Users },
   { label: 'Analytics', icon: BarChart2 },
-  { label: 'Settings', icon: Settings },
+  { label: 'Settings', icon: Settings, path: '/settings' },
 ];
 
 export default function DashboardPage() {
