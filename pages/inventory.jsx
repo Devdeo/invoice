@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/componen
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { PlusCircle } from 'lucide-react';
+import { PlusCircle, Pencil, Trash2 } from 'lucide-react';
 
 export default function InventoryPage() {
     const [products, setProducts] = useState([
@@ -22,6 +22,11 @@ export default function InventoryPage() {
 
     const handleNewProductChange = (e) => {
         setNewProduct({ ...newProduct, [e.target.name]: e.target.value });
+    };
+    
+    const handleRemoveProduct = (index) => {
+        const newProducts = products.filter((_, i) => i !== index);
+        setProducts(newProducts);
     };
 
     return (
@@ -62,7 +67,8 @@ export default function InventoryPage() {
                                     <TableRow>
                                         <TableHead>Product Name</TableHead>
                                         <TableHead>Unit</TableHead>
-                                        <TableHead className="text-right">Price</TableHead>
+                                        <TableHead>Price</TableHead>
+                                        <TableHead className="text-right">Actions</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
@@ -70,7 +76,15 @@ export default function InventoryPage() {
                                         <TableRow key={index} className="animate-fade-in" style={{animationDelay: `${index * 100}ms`}}>
                                             <TableCell className="font-medium">{product.name}</TableCell>
                                             <TableCell>{product.unit}</TableCell>
-                                            <TableCell className="text-right">${product.price}</TableCell>
+                                            <TableCell>${product.price}</TableCell>
+                                            <TableCell className="text-right">
+                                                <Button variant="ghost" size="icon" className="text-blue-500 hover:bg-blue-100">
+                                                    <Pencil className="h-4 w-4" />
+                                                </Button>
+                                                <Button variant="ghost" size="icon" onClick={() => handleRemoveProduct(index)} className="text-red-500 hover:bg-red-100">
+                                                    <Trash2 className="h-4 w-4" />
+                                                </Button>
+                                            </TableCell>
                                         </TableRow>
                                     ))}
                                 </TableBody>
