@@ -8,6 +8,7 @@ import { PlusCircle, Trash2 } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useRouter } from 'next/router';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 
 export default function CreateInvoicePage() {
@@ -15,6 +16,7 @@ export default function CreateInvoicePage() {
     const [items, setItems] = useState([
         { itemName: '', quantity: 1, price: '' },
       ]);
+    const [paymentStatus, setPaymentStatus] = useState('Pending');
     const [recentInvoices, setRecentInvoices] = useState([]);
     const [customers] = useState([
         { id: "1", name: 'Sample Customer 1'},
@@ -57,10 +59,11 @@ export default function CreateInvoicePage() {
             customerName: 'New Customer', // This would come from form state
             amount: items.reduce((total, item) => total + (item.quantity * item.price), 0),
             date: new Date().toISOString().split('T')[0],
-            status: 'Pending'
+            status: paymentStatus
         };
         setRecentInvoices([newInvoice, ...recentInvoices].slice(0, 3));
         setItems([{ itemName: '', quantity: 1, price: '' }]); // Reset items
+        setPaymentStatus('Pending'); // Reset status
       };
 
 
@@ -94,6 +97,13 @@ export default function CreateInvoicePage() {
                                     </SelectItem>
                                 </SelectContent>
                             </Select>
+                        </div>
+                        <div className="grid gap-2">
+                          <Label>Payment Status</Label>
+                          <RadioGroup value={paymentStatus} onValueChange={setPaymentStatus} className="flex items-center space-x-4 pt-2">
+                            <div className="flex items-center space-x-2"><RadioGroupItem value="Paid" id="status-paid" /><Label htmlFor="status-paid">Paid</Label></div>
+                            <div className="flex items-center space-x-2"><RadioGroupItem value="Pending" id="status-pending" /><Label htmlFor="status-pending">Pending</Label></div>
+                          </RadioGroup>
                         </div>
                     </div>
                     
