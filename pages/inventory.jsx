@@ -6,22 +6,27 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { PlusCircle, Pencil, Trash2, FileUp } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export default function InventoryPage() {
     const [products, setProducts] = useState([
-        { name: 'Sample Product', unit: 'pcs', price: '10.00', gst: '5' },
+        { name: 'Sample Product', unit: 'pcs', price: '10.00', hsnCode: '9988' },
     ]);
-    const [newProduct, setNewProduct] = useState({ name: '', unit: '', price: '', gst: '' });
+    const [newProduct, setNewProduct] = useState({ name: '', unit: '', price: '', hsnCode: '' });
 
     const handleAddProduct = () => {
         if (newProduct.name && newProduct.unit && newProduct.price) {
             setProducts([...products, newProduct]);
-            setNewProduct({ name: '', unit: '', price: '', gst: '' });
+            setNewProduct({ name: '', unit: '', price: '', hsnCode: '' });
         }
     };
 
     const handleNewProductChange = (e) => {
         setNewProduct({ ...newProduct, [e.target.name]: e.target.value });
+    };
+
+    const handleSelectChange = (name, value) => {
+      setNewProduct({ ...newProduct, [name]: value });
     };
     
     const handleRemoveProduct = (index) => {
@@ -45,7 +50,7 @@ export default function InventoryPage() {
                                 <Label htmlFor="product-name">Product Name</Label>
                                 <Input id="product-name" name="name" value={newProduct.name} onChange={handleNewProductChange} placeholder="Enter product name" />
                             </div>
-                            <div className="grid gap-2 col-span-6 md:col-span-3">
+                            <div className="grid gap-2 col-span-6 md:col-span-2">
                                 <Label htmlFor="unit">Unit</Label>
                                 <Input id="unit" name="unit" value={newProduct.unit} onChange={handleNewProductChange} placeholder="e.g., pcs, kg" />
                             </div>
@@ -53,9 +58,18 @@ export default function InventoryPage() {
                                 <Label htmlFor="price">Price/Unit</Label>
                                 <Input id="price" name="price" type="number" value={newProduct.price} onChange={handleNewProductChange} placeholder="0.00" />
                             </div>
-                            <div className="grid gap-2 col-span-6 md:col-span-2">
-                                <Label htmlFor="gst">GST %</Label>
-                                <Input id="gst" name="gst" type="number" value={newProduct.gst} onChange={handleNewProductChange} placeholder="0" />
+                            <div className="grid gap-2 col-span-6 md:col-span-3">
+                                <Label htmlFor="hsn-code">HSN Code</Label>
+                                <Select onValueChange={(v) => handleSelectChange('hsnCode', v)} value={newProduct.hsnCode}>
+                                    <SelectTrigger id="hsn-code">
+                                        <SelectValue placeholder="Select HSN" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="9988">9988 (5%)</SelectItem>
+                                        <SelectItem value="9977">9977 (12%)</SelectItem>
+                                        <SelectItem value="9966">9966 (18%)</SelectItem>
+                                    </SelectContent>
+                                </Select>
                             </div>
                         </div>
                         <div className="flex items-center space-x-4 mt-4">
@@ -76,8 +90,8 @@ export default function InventoryPage() {
                                     <TableRow>
                                         <TableHead>Product Name</TableHead>
                                         <TableHead>Unit</TableHead>
+                                        <TableHead>HSN Code</TableHead>
                                         <TableHead>Price</TableHead>
-                                        <TableHead>GST %</TableHead>
                                         <TableHead className="text-right">Actions</TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -86,8 +100,8 @@ export default function InventoryPage() {
                                         <TableRow key={index} className="animate-fade-in" style={{animationDelay: `${index * 100}ms`}}>
                                             <TableCell className="font-medium">{product.name}</TableCell>
                                             <TableCell>{product.unit}</TableCell>
+                                            <TableCell>{product.hsnCode}</TableCell>
                                             <TableCell>${product.price}</TableCell>
-                                            <TableCell>{product.gst}%</TableCell>
                                             <TableCell className="text-right">
                                                 <Button variant="ghost" size="icon" className="text-blue-500 hover:bg-blue-100">
                                                     <Pencil className="h-4 w-4" />

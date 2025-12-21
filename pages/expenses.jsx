@@ -17,7 +17,6 @@ export default function ExpensesPage() {
         name: '',
         date: '',
         amount: '',
-        gstAmount: '',
         paymentMode: 'Cash',
         notes: '',
     });
@@ -38,7 +37,7 @@ export default function ExpensesPage() {
     const handleAddExpense = () => {
         if (newExpense.name && newExpense.date && newExpense.amount) {
             setExpenses([...expenses, { ...newExpense, id: Date.now() }]);
-            setNewExpense({ name: '', date: '', amount: '', gstAmount: '', paymentMode: 'Cash', notes: '' });
+            setNewExpense({ name: '', date: '', amount: '', paymentMode: 'Cash', notes: '' });
         }
     };
     
@@ -80,10 +79,6 @@ export default function ExpensesPage() {
                                 <Label htmlFor="amount">Amount</Label>
                                 <Input id="amount" name="amount" type="number" value={newExpense.amount} onChange={handleInputChange} placeholder="0.00" />
                             </div>
-                             <div className="grid gap-2">
-                                <Label htmlFor="gst-amount">GST Amount</Label>
-                                <Input id="gst-amount" name="gstAmount" type="number" value={newExpense.gstAmount} onChange={handleInputChange} placeholder="0.00" />
-                            </div>
                             <div className="grid gap-2 md:col-span-2">
                                 <Label>Payment Mode</Label>
                                 <RadioGroup name="paymentMode" value={newExpense.paymentMode} onValueChange={(v) => handleRadioChange('paymentMode', v)} className="flex items-center space-x-4 pt-2">
@@ -116,7 +111,6 @@ export default function ExpensesPage() {
                                         <TableHead>Date</TableHead>
                                         <TableHead>Expense Name</TableHead>
                                         <TableHead>Amount</TableHead>
-                                        <TableHead>GST</TableHead>
                                         <TableHead>Payment Mode</TableHead>
                                         <TableHead className="text-right">Actions</TableHead>
                                     </TableRow>
@@ -128,7 +122,6 @@ export default function ExpensesPage() {
                                                 <TableCell>{new Date(expense.date).toLocaleDateString()}</TableCell>
                                                 <TableCell className="font-medium">{expense.name}</TableCell>
                                                 <TableCell>${parseFloat(expense.amount).toFixed(2)}</TableCell>
-                                                <TableCell>${parseFloat(expense.gstAmount || 0).toFixed(2)}</TableCell>
                                                 <TableCell>{expense.paymentMode}</TableCell>
                                                 <TableCell className="text-right">
                                                     <Button variant="ghost" size="icon" onClick={() => handleRemoveExpense(expense.id)} className="text-red-500 hover:bg-red-100">
@@ -139,7 +132,7 @@ export default function ExpensesPage() {
                                         ))
                                     ) : (
                                        <TableRow>
-                                            <TableCell colSpan="6" className="p-8 text-center text-muted-foreground">
+                                            <TableCell colSpan="5" className="p-8 text-center text-muted-foreground">
                                                 No expenses recorded yet.
                                             </TableCell>
                                         </TableRow>

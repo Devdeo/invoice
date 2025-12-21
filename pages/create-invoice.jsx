@@ -8,11 +8,11 @@ import { PlusCircle, Trash2 } from 'lucide-react';
 
 export default function CreateInvoicePage() {
     const [items, setItems] = useState([
-        { itemName: '', itemCode: '', quantity: 1, price: '', gst: '' },
+        { itemName: '', itemCode: '', quantity: 1, price: '' },
       ]);
     
       const handleAddItem = () => {
-        setItems([...items, { itemName: '', itemCode: '', quantity: 1, price: '', gst: '' }]);
+        setItems([...items, { itemName: '', itemCode: '', quantity: 1, price: '' }]);
       };
     
       const handleRemoveItem = (index) => {
@@ -52,15 +52,15 @@ export default function CreateInvoicePage() {
             <div className="grid gap-6">
                 {items.map((item, index) => (
                     <div key={index} className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end p-4 rounded-lg border bg-white/30 animate-fade-in-up" style={{animationDelay: `${index * 100}ms`}}>
-                        <div className="grid gap-2 col-span-12 md:col-span-4">
+                        <div className="grid gap-2 col-span-12 md:col-span-5">
                             <Label htmlFor={`item-name-${index}`}>Item Name</Label>
                             <Input id={`item-name-${index}`} name="itemName" value={item.itemName} onChange={(e) => handleItemChange(index, e)} placeholder="Item Name" />
                         </div>
-                        <div className="grid gap-2 col-span-6 md:col-span-2">
+                        <div className="grid gap-2 col-span-6 md:col-span-3">
                             <Label htmlFor={`item-code-${index}`}>Item Code</Label>
                             <Input id={`item-code-${index}`} name="itemCode" value={item.itemCode} onChange={(e) => handleItemChange(index, e)} placeholder="Code" />
                         </div>
-                        <div className="grid gap-2 col-span-6 md:col-span-1">
+                        <div className="grid gap-2 col-span-6 md:col-span-2">
                             <Label htmlFor={`quantity-${index}`}>Quantity</Label>
                             <Input id={`quantity-${index}`} name="quantity" type="number" value={item.quantity} onChange={(e) => handleItemChange(index, e)} placeholder="1" />
                         </div>
@@ -68,11 +68,7 @@ export default function CreateInvoicePage() {
                             <Label htmlFor={`price-${index}`}>Price/Unit</Label>
                             <Input id={`price-${index}`} name="price" type="number" value={item.price} onChange={(e) => handleItemChange(index, e)} placeholder="0.00" />
                         </div>
-                         <div className="grid gap-2 col-span-6 md:col-span-2">
-                            <Label htmlFor={`gst-${index}`}>GST %</Label>
-                            <Input id={`gst-${index}`} name="gst" type="number" value={item.gst} onChange={(e) => handleItemChange(index, e)} placeholder="0" />
-                        </div>
-                        <div className="col-span-12 md:col-span-1 flex justify-end">
+                        <div className="col-span-12 md:col-span-1 flex justify-end md:justify-center">
                             <Button variant="ghost" size="icon" onClick={() => handleRemoveItem(index)} className="text-red-500 hover:bg-red-100">
                                 <Trash2 className="h-5 w-5" />
                             </Button>

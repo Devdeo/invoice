@@ -22,7 +22,6 @@ export default function AddPurchasePage() {
     productName: '',
     quantity: '',
     purchasePrice: '',
-    gstAmount: '',
     date: '',
     paymentStatus: 'Pending',
   });
@@ -85,10 +84,6 @@ export default function AddPurchasePage() {
                 <div className="grid gap-2">
                     <Label htmlFor="purchase-price">Purchase Price</Label>
                     <Input id="purchase-price" name="purchasePrice" type="number" value={newPurchase.purchasePrice} onChange={handleInputChange} placeholder="0.00" />
-                </div>
-                 <div className="grid gap-2">
-                    <Label htmlFor="gst-amount">GST Amount</Label>
-                    <Input id="gst-amount" name="gstAmount" type="number" value={newPurchase.gstAmount} onChange={handleInputChange} placeholder="0.00" />
                 </div>
                 <div className="grid gap-2">
                     <Label htmlFor="date">Date</Label>
