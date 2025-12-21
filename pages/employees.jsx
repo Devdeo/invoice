@@ -58,28 +58,30 @@ export default function EmployeesPage() {
           
           <div className="animate-fade-in-down">
             <h3 className="text-xl font-semibold mb-4 text-purple-800 flex items-center"><UserPlus className="mr-2 h-6 w-6" />Add New Employee</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 p-6 rounded-lg border bg-white/30">
-              <div className="grid gap-2">
-                <Label htmlFor="employee-name">Employee Name</Label>
-                <Input id="employee-name" name="name" value={newEmployee.name} onChange={handleInputChange} placeholder="Enter name" />
+            <div className="p-6 rounded-lg border bg-white/30">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="grid gap-2">
+                  <Label htmlFor="employee-name">Employee Name</Label>
+                  <Input id="employee-name" name="name" value={newEmployee.name} onChange={handleInputChange} placeholder="Enter name" />
+                </div>
+                <div className="grid gap-2">
+                  <Label htmlFor="mobile-number">Mobile Number</Label>
+                  <Input id="mobile-number" name="mobile" type="tel" value={newEmployee.mobile} onChange={handleInputChange} placeholder="Enter mobile number" />
+                </div>
+                <div className="grid gap-2">
+                  <Label>Role</Label>
+                  <RadioGroup name="role" value={newEmployee.role} onValueChange={(v) => handleRadioChange('role', v)} className="flex items-center space-x-4 pt-2">
+                    <div className="flex items-center space-x-2"><RadioGroupItem value="billing" id="role-billing" /><Label htmlFor="role-billing">Billing</Label></div>
+                    <div className="flex items-center space-x-2"><RadioGroupItem value="helper" id="role-helper" /><Label htmlFor="role-helper">Helper</Label></div>
+                  </RadioGroup>
+                </div>
+                <div className="grid gap-2">
+                  <Label htmlFor="login-pin">Login PIN (4-digit)</Label>
+                  <Input id="login-pin" name="pin" type="password" value={newEmployee.pin} onChange={handleInputChange} placeholder="Enter PIN" maxLength="4"/>
+                </div>
               </div>
-              <div className="grid gap-2">
-                <Label htmlFor="mobile-number">Mobile Number</Label>
-                <Input id="mobile-number" name="mobile" type="tel" value={newEmployee.mobile} onChange={handleInputChange} placeholder="Enter mobile number" />
-              </div>
-               <div className="grid gap-2">
-                <Label>Role</Label>
-                <RadioGroup name="role" value={newEmployee.role} onValueChange={(v) => handleRadioChange('role', v)} className="flex items-center space-x-4 pt-2">
-                  <div className="flex items-center space-x-2"><RadioGroupItem value="billing" id="role-billing" /><Label htmlFor="role-billing">Billing</Label></div>
-                  <div className="flex items-center space-x-2"><RadioGroupItem value="helper" id="role-helper" /><Label htmlFor="role-helper">Helper</Label></div>
-                </RadioGroup>
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="login-pin">Login PIN (4-digit)</Label>
-                <Input id="login-pin" name="pin" type="password" value={newEmployee.pin} onChange={handleInputChange} placeholder="Enter PIN" maxLength="4"/>
-              </div>
-              <div className="md:col-span-2 lg:col-span-4 flex justify-end">
-                <Button onClick={handleAddEmployee} className="mt-4">
+              <div className="flex justify-end mt-4">
+                <Button onClick={handleAddEmployee}>
                     <PlusCircle className="mr-2 h-4 w-4" /> Add Employee
                 </Button>
               </div>
