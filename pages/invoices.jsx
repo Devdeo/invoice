@@ -1,22 +1,22 @@
 'use client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { FilePlus2, UserPlus } from 'lucide-react';
+import { FilePlus2, UserPlus, Users } from 'lucide-react';
 import { useRouter } from 'next/router';
 
 const invoiceActions = [
   { label: 'Create New Invoice', icon: FilePlus2, path: '/create-invoice' },
-  { label: 'Add Client', icon: UserPlus, path: '#' }, // Path can be updated when client page is made
+  { label: 'Add Client', icon: UserPlus, path: '/add-client' },
+  { label: 'Client List', icon: Users, path: '/client-list' },
 ];
 
 export default function InvoicesPage() {
   const router = useRouter();
 
   const handleActionClick = (path) => {
-    if (path && path !== '#') {
+    if (path) {
       router.push(path);
     }
-    // You can add logic for '#' path here, like opening a modal.
   };
 
   return (
