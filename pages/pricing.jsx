@@ -6,37 +6,58 @@ import { useRouter } from 'next/router';
 const pricingPlans = [
   {
     name: 'Free',
-    price: '$0',
+    price: '₹0 / Lifetime',
+    description: 'For pen-paper users & first-timers to build a habit.',
     features: [
-      '5 feature lines',
-      'Basic Support',
-      'Limited Access',
+      '1 Business',
+      'Unlimited invoices',
+      '1-2 basic invoice templates',
+      'GST auto-calculation',
+      'WhatsApp invoice share',
+      'Basic Inventory',
+      'Clients management',
+      'Basic analytics',
+      'View-only manual GST summary',
     ],
-    lines: 5,
+    limits: [
+        'Watermark on Invoice PDF',
+        'No GST Excel / WhatsApp export',
+        'No multiple businesses',
+        'No advanced analytics'
+    ]
   },
   {
-    name: 'Paid',
-    price: '$29',
+    name: 'Basic',
+    price: '₹999 / year',
+    priceMonthly: '₹199 / month',
+    description: 'Ideal for small GST shops to remove pain points.',
     features: [
-      '7 feature lines',
-      'Priority Support',
-      'Full Access',
-      'Advanced Analytics'
+      'Everything in Free',
+      'Watermark removed',
+      'Custom logo on invoice',
+      'Unlimited invoice templates',
+      'GST reports (GSTR-1 & 3B)',
+      'GST Excel export',
+      'Email/WhatsApp GST data to CA',
+      'Monthly/Yearly Reports',
     ],
-    lines: 7,
     popular: true,
   },
   {
-    name: 'High Paid',
-    price: '$99',
+    name: 'Pro',
+    price: '₹2,499 / year',
+    priceMonthly: '₹399 / month',
+    description: 'For serious businesses, multi-shop owners, and accountants.',
     features: [
-      '11 feature lines',
-      '24/7 Support',
-      'Full Access',
-      'Advanced Analytics',
-      'Dedicated Account Manager'
+        'Everything in Basic',
+        'Multiple businesses (up to 3)',
+        'Business switch feature',
+        'Expenses module',
+        'Purchase / Supplier module',
+        'ITC summary',
+        'Advanced analytics',
+        'Priority WhatsApp support',
     ],
-    lines: 11,
   },
 ];
 
@@ -48,10 +69,10 @@ export default function PricingPage() {
   };
   
   return (
-    <div className="flex flex-col min-h-screen p-8 animate-fade-in">
+    <div className="flex flex-col min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
       <div className="flex-grow flex flex-col items-center justify-center">
         <header className="mb-12 text-center animate-fade-in-down">
-          <h1 className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
+          <h1 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
             Choose Your Plan
           </h1>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
@@ -61,35 +82,40 @@ export default function PricingPage() {
         <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
           {pricingPlans.map((plan, index) => (
             <div key={plan.name} className="w-full animate-fade-in-up" style={{animationDelay: `${index * 150}ms`}}>
-              <Card className={`bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm border-2 ${plan.popular ? 'border-purple-500 shadow-purple-400/50' : 'border-transparent'} shadow-lg rounded-xl flex flex-col h-full`}>
+              <Card className={`bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm border-2 ${plan.popular ? 'border-purple-500 shadow-purple-500/20' : 'border-transparent'} shadow-xl rounded-2xl flex flex-col h-full`}>
                 {plan.popular && (
-                  <div className="bg-purple-600 text-white text-xs font-bold text-center py-1 rounded-t-lg">MOST POPULAR</div>
+                  <div className="bg-purple-600 text-white text-xs font-bold text-center py-1 rounded-t-xl tracking-wider">MOST POPULAR</div>
                 )}
-                <CardHeader className="items-center">
-                  <CardTitle className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800">
+                <CardHeader className="items-center text-center">
+                  <CardTitle className="text-2xl font-bold text-purple-800 dark:text-purple-300">
                     {plan.name}
                   </CardTitle>
+                   <p className="text-muted-foreground text-sm h-10">{plan.description}</p>
                 </CardHeader>
-                <CardContent className="flex-grow">
-                  <div className="h-48 overflow-y-auto">
-                    <ul className="space-y-3 pr-2">
-                      {[...Array(plan.lines)].slice(0, 6).map((_, i) => (
-                        <li key={i} className="flex items-center">
-                          <Check className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                          <span className="text-muted-foreground">{plan.features[i] || `Feature line ${i + 1}`}</span>
-                        </li>
-                      ))}
-                       {plan.lines > 6 && (
-                        <li className="flex items-center">
-                          <Check className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                          <span className="text-muted-foreground">...and more</span>
-                        </li>
-                       )}
-                    </ul>
-                  </div>
+                <CardContent className="flex-grow flex flex-col justify-between">
+                    <div>
+                        <div className="text-center mb-6">
+                            <p className="text-4xl font-extrabold">{plan.price}</p>
+                            {plan.priceMonthly && <p className="text-muted-foreground">{plan.priceMonthly}</p>}
+                        </div>
+                        <ul className="space-y-3">
+                        {plan.features.map((feature, i) => (
+                            <li key={i} className="flex items-start">
+                            <Check className="h-5 w-5 text-green-500 mr-3 flex-shrink-0 mt-1" />
+                            <span>{feature}</span>
+                            </li>
+                        ))}
+                        {plan.limits && plan.limits.map((limit, i) => (
+                             <li key={i} className="flex items-start">
+                                <span className="h-5 w-5 text-red-500 mr-3 flex-shrink-0 mt-1 font-bold">×</span>
+                                <span className="text-muted-foreground">{limit}</span>
+                            </li>
+                        ))}
+                        </ul>
+                    </div>
                 </CardContent>
-                <CardFooter>
-                  <Button size="lg" className="w-full shadow-lg" onClick={handleSelectPlan}>
+                <CardFooter className="flex flex-col">
+                  <Button size="lg" className="w-full shadow-lg mt-4" onClick={handleSelectPlan}>
                     Select Plan
                   </Button>
                 </CardFooter>
