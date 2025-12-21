@@ -5,7 +5,7 @@ import { FilePlus2, History, Users, BarChart2, Settings, Archive, Mic, FileText,
 import { useRouter } from 'next/router';
 
 const dashboardActions = [
-  { label: 'Create New Invoice', icon: FilePlus2, path: '/invoices' },
+  { label: 'Invoices', icon: FilePlus2, path: '/invoices' },
   { label: 'Inventory', icon: Archive, path: '/inventory' },
   { label: 'Reports', icon: FileText, path: '/reports' },
   { label: 'Employees / Staff', icon: Briefcase, path: '/employees' },
