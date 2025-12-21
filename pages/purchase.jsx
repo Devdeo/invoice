@@ -8,10 +8,10 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 
 
 const purchaseActions = [
-  { label: 'Add New Supplier', icon: UserPlus, path: '/add-supplier' },
-  { label: 'Supplier List', icon: List, path: '/supplier-list' },
   { label: 'Add New Purchase', icon: ShoppingCart, path: '/add-purchase' },
   { label: 'Purchase History', icon: History, path: '/purchase-history' },
+  { label: 'Add New Supplier', icon: UserPlus, path: '/add-supplier' },
+  { label: 'Supplier List', icon: List, path: '/supplier-list' },
   { label: 'Activity Log', icon: FileText, path: '/purchase-activity-log' },
 ];
 
