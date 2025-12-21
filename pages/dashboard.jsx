@@ -1,6 +1,7 @@
+'use client';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { FilePlus2, History, Users, BarChart2, Settings, Archive, Mic } from 'lucide-react';
+import { FilePlus2, History, Users, BarChart2, Settings, Archive, Mic, FileText, Briefcase, CreditCard, ShoppingCart, Landmark } from 'lucide-react';
 import { useRouter } from 'next/router';
 
 const dashboardActions = [
@@ -8,6 +9,11 @@ const dashboardActions = [
   { label: 'My Invoices', icon: History },
   { label: 'Inventory', icon: Archive, path: '/inventory' },
   { label: 'Clients', icon: Users },
+  { label: 'Reports', icon: FileText },
+  { label: 'Employees / Staff', icon: Briefcase },
+  { label: 'Expenses', icon: CreditCard },
+  { label: 'Purchase / Supplier', icon: ShoppingCart },
+  { label: 'GST Filing', icon: Landmark },
   { label: 'Analytics', icon: BarChart2 },
   { label: 'Settings', icon: Settings, path: '/settings' },
 ];
@@ -68,7 +74,7 @@ export default function DashboardPage() {
                 <Mic className="h-10 w-10 text-white" />
               </div>
             </div>
-            <p className="text-lg font-medium text-purple-900">Listening...</p>
+            <p className="text-lg font-medium text-purple-900 dark:text-purple-200">Listening...</p>
           </div>
         </div>
       )}
