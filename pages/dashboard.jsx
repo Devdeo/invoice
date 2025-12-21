@@ -10,7 +10,7 @@ const dashboardActions = [
   { label: 'Inventory', icon: Archive, path: '/inventory' },
   { label: 'Clients', icon: Users },
   { label: 'Reports', icon: FileText, path: '/reports' },
-  { label: 'Employees / Staff', icon: Briefcase },
+  { label: 'Employees / Staff', icon: Briefcase, path: '/employees' },
   { label: 'Expenses', icon: CreditCard },
   { label: 'Purchase / Supplier', icon: ShoppingCart },
   { label: 'GST Filing', icon: Landmark },
