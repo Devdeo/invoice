@@ -20,7 +20,7 @@ export default function GstFilingPage() {
         <h1 className="text-4xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
           GST Filing
         </h1>
-        <p className="text-muted-foreground mt-2">File your GST with your CA in just one click.</p>
+        <p className="text-muted-foreground mt-2">File your GST with our CA in just one click.</p>
       </header>
       
       <div className="w-full max-w-2xl grid gap-8">
@@ -58,13 +58,13 @@ export default function GstFilingPage() {
         
         <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm animate-fade-in-up" style={{ animationDelay: '150ms' }}>
           <CardHeader>
-            <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Share with your CA</CardTitle>
+            <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Chat with our CA</CardTitle>
             <CardDescription>Your GSTR-1 and GSTR-3B reports for the selected period will be generated and shared.</CardDescription>
           </CardHeader>
           <CardContent className="grid sm:grid-cols-2 gap-4">
             <Button size="lg" className="w-full">
               <MessageSquare className="h-5 w-5 mr-3"/>
-              <span>Share via WhatsApp</span>
+              <span>Chat via WhatsApp</span>
             </Button>
             <Button size="lg" variant="outline" className="w-full">
               <Mail className="h-5 w-5 mr-3"/>
