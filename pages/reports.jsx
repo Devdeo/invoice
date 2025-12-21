@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
-import { Download, Share2 } from 'lucide-react';
+import { Download, Share2, FileSpreadsheet } from 'lucide-react';
 
 export default function ReportsPage() {
     const [reportType, setReportType] = useState('daily');
@@ -58,6 +58,10 @@ export default function ReportsPage() {
                         <Button size="lg" className="w-full sm:w-auto">
                             <Download className="mr-2 h-5 w-5" />
                             Download PDF
+                        </Button>
+                         <Button size="lg" variant="outline" className="w-full sm:w-auto">
+                           <FileSpreadsheet className="mr-2 h-5 w-5" />
+                            Export as Excel
                         </Button>
                         <Button size="lg" variant="outline" className="w-full sm:w-auto">
                            <Share2 className="mr-2 h-5 w-5" />
