@@ -1,0 +1,79 @@
+'use client';
+import { useState, useEffect } from 'react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Trash2, ArrowLeft } from 'lucide-react';
+import { useRouter } from 'next/router';
+
+export default function PurchaseHistoryPage() {
+  const router = useRouter();
+  const [purchases, setPurchases] = useState([]);
+  
+  useEffect(() => {
+    // Generate data on client to avoid hydration issues
+    setPurchases([
+        { id: 1, productName: 'Sample Product', quantity: 10, purchasePrice: 5.00, date: new Date().toISOString().split('T')[0], paymentStatus: 'Paid' }
+    ]);
+  }, []);
+
+  const handleRemovePurchase = (id) => {
+    setPurchases(purchases.filter(p => p.id !== id));
+  };
+
+  return (
+    <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
+      <Card className="w-full max-w-4xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
+        <CardHeader>
+           <div className="relative flex items-center justify-center">
+                <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
+                    <ArrowLeft className="h-6 w-6" />
+                </Button>
+                <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
+                    Purchase History
+                </CardTitle>
+            </div>
+        </CardHeader>
+        <CardContent>
+            <div className="border rounded-lg overflow-hidden bg-white/30">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Product</TableHead>
+                    <TableHead>Date</TableHead>
+                    <TableHead>Price</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead className="text-right">Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {purchases.map((p) => (
+                    <TableRow key={p.id}>
+                        <TableCell>{p.productName} (x{p.quantity})</TableCell>
+                        <TableCell>{new Date(p.date).toLocaleDateString()}</TableCell>
+                        <TableCell>${(parseFloat(p.purchasePrice) * p.quantity).toFixed(2)}</TableCell>
+                        <TableCell>
+                            <span className={`px-2 py-1 rounded-full text-xs ${p.paymentStatus === 'Paid' ? 'bg-green-200 text-green-800' : 'bg-yellow-200 text-yellow-800'}`}>
+                                {p.paymentStatus}
+                            </span>
+                        </TableCell>
+                        <TableCell className="text-right">
+                            <Button variant="ghost" size="icon" onClick={() => handleRemovePurchase(p.id)} className="text-red-500 hover:bg-red-100">
+                                <Trash2 className="h-4 w-4" />
+                            </Button>
+                        </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+               {purchases.length === 0 && (
+                 <div className="p-8 text-center text-muted-foreground">
+                    No purchase history yet.
+                 </div>
+                )}
+            </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

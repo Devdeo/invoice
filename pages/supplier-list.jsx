@@ -1,0 +1,71 @@
+'use client';
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Pencil, Trash2, ArrowLeft } from 'lucide-react';
+import { useRouter } from 'next/router';
+
+export default function SupplierListPage() {
+  const router = useRouter();
+  const [suppliers, setSuppliers] = useState([
+    { id: 1, name: 'Supplier A', mobile: '1234567890', address: '123 Main St' }
+  ]);
+  
+  const handleRemoveSupplier = (id) => {
+    setSuppliers(suppliers.filter(sup => sup.id !== id));
+  };
+
+  return (
+    <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
+      <Card className="w-full max-w-4xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
+        <CardHeader>
+           <div className="relative flex items-center justify-center">
+                <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
+                    <ArrowLeft className="h-6 w-6" />
+                </Button>
+                <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
+                    Supplier List
+                </CardTitle>
+            </div>
+        </CardHeader>
+        <CardContent>
+            <div className="border rounded-lg overflow-hidden bg-white/30">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Name</TableHead>
+                    <TableHead>Mobile</TableHead>
+                    <TableHead>Address</TableHead>
+                    <TableHead className="text-right">Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {suppliers.map((supplier) => (
+                    <TableRow key={supplier.id}>
+                      <TableCell className="font-medium">{supplier.name}</TableCell>
+                      <TableCell>{supplier.mobile}</TableCell>
+                      <TableCell>{supplier.address}</TableCell>
+                      <TableCell className="text-right">
+                        <Button variant="ghost" size="icon" className="text-blue-500 hover:bg-blue-100">
+                          <Pencil className="h-4 w-4" />
+                        </Button>
+                        <Button variant="ghost" size="icon" onClick={() => handleRemoveSupplier(supplier.id)} className="text-red-500 hover:bg-red-100">
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </TableCell>
+                  </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+               {suppliers.length === 0 && (
+                 <div className="p-8 text-center text-muted-foreground">
+                    No suppliers added yet.
+                 </div>
+                )}
+            </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
