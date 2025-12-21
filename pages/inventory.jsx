@@ -44,21 +44,22 @@ export default function InventoryPage() {
                 </CardHeader>
                 <CardContent className="grid gap-8">
                     <div className="animate-fade-in-down">
-                        <h3 className="text-lg font-semibold mb-4 text-purple-800">Add New Product</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end p-4 rounded-lg border bg-white/30">
-                            <div className="grid gap-2 col-span-12 md:col-span-4">
+                        <h3 className="text-lg font-semibold mb-4 text-purple-800 dark:text-purple-300">Add New Product</h3>
+                        <div className="p-4 rounded-lg border bg-white/30 dark:bg-zinc-800/30">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div className="grid gap-2 md:col-span-2">
                                 <Label htmlFor="product-name">Product Name</Label>
                                 <Input id="product-name" name="name" value={newProduct.name} onChange={handleNewProductChange} placeholder="Enter product name" />
                             </div>
-                            <div className="grid gap-2 col-span-6 md:col-span-2">
+                            <div className="grid gap-2">
                                 <Label htmlFor="unit">Unit</Label>
                                 <Input id="unit" name="unit" value={newProduct.unit} onChange={handleNewProductChange} placeholder="e.g., pcs, kg" />
                             </div>
-                            <div className="grid gap-2 col-span-6 md:col-span-2">
+                            <div className="grid gap-2">
                                 <Label htmlFor="price">Price/Unit</Label>
                                 <Input id="price" name="price" type="number" value={newProduct.price} onChange={handleNewProductChange} placeholder="0.00" />
                             </div>
-                            <div className="grid gap-2 col-span-6 md:col-span-3">
+                             <div className="grid gap-2 md:col-span-2">
                                 <Label htmlFor="hsn-code">HSN Code</Label>
                                 <Select onValueChange={(v) => handleSelectChange('hsnCode', v)} value={newProduct.hsnCode}>
                                     <SelectTrigger id="hsn-code">
@@ -71,6 +72,7 @@ export default function InventoryPage() {
                                     </SelectContent>
                                 </Select>
                             </div>
+                          </div>
                         </div>
                         <div className="flex items-center space-x-4 mt-4">
                             <Button onClick={handleAddProduct}>
@@ -83,8 +85,8 @@ export default function InventoryPage() {
                     </div>
 
                     <div className="animate-fade-in-up">
-                        <h3 className="text-lg font-semibold mb-4 text-purple-800">Current Inventory</h3>
-                        <div className="border rounded-lg overflow-hidden bg-white/30">
+                        <h3 className="text-lg font-semibold mb-4 text-purple-800 dark:text-purple-300">Current Inventory</h3>
+                        <div className="border rounded-lg overflow-hidden bg-white/30 dark:bg-zinc-800/30">
                             <Table>
                                 <TableHeader>
                                     <TableRow>
@@ -103,15 +105,22 @@ export default function InventoryPage() {
                                             <TableCell>{product.hsnCode}</TableCell>
                                             <TableCell>${product.price}</TableCell>
                                             <TableCell className="text-right">
-                                                <Button variant="ghost" size="icon" className="text-blue-500 hover:bg-blue-100">
+                                                <Button variant="ghost" size="icon" className="text-blue-500 hover:bg-blue-100 dark:hover:bg-blue-900/50">
                                                     <Pencil className="h-4 w-4" />
                                                 </Button>
-                                                <Button variant="ghost" size="icon" onClick={() => handleRemoveProduct(index)} className="text-red-500 hover:bg-red-100">
+                                                <Button variant="ghost" size="icon" onClick={() => handleRemoveProduct(index)} className="text-red-500 hover:bg-red-100 dark:hover:bg-red-900/50">
                                                     <Trash2 className="h-4 w-4" />
                                                 </Button>
                                             </TableCell>
                                         </TableRow>
                                     ))}
+                                    {products.length === 0 && (
+                                      <TableRow>
+                                          <TableCell colSpan="5" className="p-8 text-center text-muted-foreground">
+                                              No products in inventory.
+                                          </TableCell>
+                                      </TableRow>
+                                    )}
                                 </TableBody>
                             </Table>
                         </div>
