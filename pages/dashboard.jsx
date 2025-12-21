@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { FilePlus2, History, Users, BarChart2, Settings, Archive, Mic } from 'lucide-react';
