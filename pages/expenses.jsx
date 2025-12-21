@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
@@ -47,16 +47,19 @@ export default function ExpensesPage() {
 
     return (
         <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
-            <Card className="w-full max-w-4xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
-                <CardHeader>
-                    <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
+            <div className="w-full max-w-2xl mx-auto">
+                 <header className="py-4 mb-8">
+                    <h1 className="text-4xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
                         Manage Expenses
-                    </CardTitle>
-                </CardHeader>
-                <CardContent className="grid gap-8">
-                    <div className="animate-fade-in-down">
-                        <h3 className="text-lg font-semibold mb-4 text-purple-800 dark:text-purple-300">Add New Expense</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-4 rounded-lg border bg-white/30 dark:bg-zinc-800/30">
+                    </h1>
+                </header>
+
+                <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm mb-8 animate-fade-in-down">
+                    <CardHeader>
+                        <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Add New Expense</CardTitle>
+                    </CardHeader>
+                    <CardContent className="grid gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="grid gap-2">
                                 <Label htmlFor="expense-name">Expense Name</Label>
                                 <Select onValueChange={(v) => handleSelectChange('name', v)} value={newExpense.name}>
@@ -88,15 +91,19 @@ export default function ExpensesPage() {
                                 <Input id="notes" name="notes" value={newExpense.notes} onChange={handleInputChange} placeholder="Any additional details" />
                             </div>
                         </div>
-                        <div className="flex justify-end mt-4">
-                            <Button onClick={handleAddExpense}>
-                                <PlusCircle className="mr-2 h-4 w-4" /> Add Expense
-                            </Button>
-                        </div>
-                    </div>
+                    </CardContent>
+                    <CardFooter className="flex justify-end">
+                        <Button onClick={handleAddExpense}>
+                            <PlusCircle className="mr-2 h-4 w-4" /> Add Expense
+                        </Button>
+                    </CardFooter>
+                </Card>
 
-                    <div className="animate-fade-in-up">
-                        <h3 className="text-lg font-semibold mb-4 text-purple-800 dark:text-purple-300">Expense List</h3>
+                <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm animate-fade-in-up">
+                     <CardHeader>
+                        <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Expense List</CardTitle>
+                    </CardHeader>
+                    <CardContent>
                         <div className="border rounded-lg overflow-hidden bg-white/30 dark:bg-zinc-800/30">
                             <Table>
                                 <TableHeader>
@@ -135,10 +142,9 @@ export default function ExpensesPage() {
                                 </TableBody>
                             </Table>
                         </div>
-                    </div>
-
-                </CardContent>
-            </Card>
+                    </CardContent>
+                </Card>
+            </div>
         </div>
     );
 }
