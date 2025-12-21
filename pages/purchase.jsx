@@ -1,7 +1,7 @@
 'use client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { UserPlus, List, ShoppingCart, History } from 'lucide-react';
+import { UserPlus, List, ShoppingCart, History, FileText } from 'lucide-react';
 import { useRouter } from 'next/router';
 
 const purchaseActions = [
@@ -9,6 +9,7 @@ const purchaseActions = [
   { label: 'Supplier List', icon: List, path: '/supplier-list' },
   { label: 'Add New Purchase', icon: ShoppingCart, path: '/add-purchase' },
   { label: 'Purchase History', icon: History, path: '/purchase-history' },
+  { label: 'Activity Log', icon: FileText, path: '/purchase-activity-log' },
 ];
 
 export default function PurchasePage() {
