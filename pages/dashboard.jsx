@@ -19,7 +19,7 @@ const dashboardActions = [
   { label: 'Employees / Staff', icon: Briefcase, path: '/employees' },
   { label: 'Expenses', icon: CreditCard, path: '/expenses' },
   { label: 'Purchase / Supplier', icon: ShoppingCart, path: '/purchase' },
-  { label: 'GST Filing', icon: Landmark },
+  { label: 'GST Filing', icon: Landmark, path: '/gst-filing' },
   { label: 'Analytics', icon: BarChart2, path: '/analytics' },
   { label: 'Settings', icon: Settings, path: '/settings' },
   { label: 'Help / Support', icon: LifeBuoy, path: '/help' },
