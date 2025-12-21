@@ -11,7 +11,7 @@ const dashboardActions = [
   { label: 'Clients', icon: Users },
   { label: 'Reports', icon: FileText, path: '/reports' },
   { label: 'Employees / Staff', icon: Briefcase, path: '/employees' },
-  { label: 'Expenses', icon: CreditCard },
+  { label: 'Expenses', icon: CreditCard, path: '/expenses' },
   { label: 'Purchase / Supplier', icon: ShoppingCart },
   { label: 'GST Filing', icon: Landmark },
   { label: 'Analytics', icon: BarChart2 },
