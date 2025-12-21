@@ -69,14 +69,14 @@ export default function DashboardPage() {
         {currentBusiness ? (
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="flex flex-col items-center h-auto py-2">
-                        <div className="flex items-center">
-                            <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
+                    <Button variant="ghost" className="flex flex-col items-center h-auto py-2 max-w-full">
+                        <div className="flex items-center max-w-full">
+                            <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight truncate">
                                 {currentBusiness.name}
                             </h1>
-                            <ChevronDown className="h-6 w-6 ml-2 text-muted-foreground" />
+                            <ChevronDown className="h-6 w-6 ml-2 text-muted-foreground flex-shrink-0" />
                         </div>
-                        <p className="text-muted-foreground">{currentBusiness.address}</p>
+                        <p className="text-muted-foreground truncate max-w-full">{currentBusiness.address}</p>
                     </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-64">
