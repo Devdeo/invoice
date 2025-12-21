@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/componen
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { PlusCircle, Trash2 } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export default function CreateInvoicePage() {
     const [items, setItems] = useState([
@@ -38,12 +39,17 @@ export default function CreateInvoicePage() {
         <CardContent className="grid gap-8">
           <div className="grid md:grid-cols-2 gap-6">
             <div className="grid gap-2">
-              <Label htmlFor="customer-name">Customer Name</Label>
-              <Input id="customer-name" placeholder="Enter customer's name" />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="customer-address">Customer Address</Label>
-              <Input id="customer-address" placeholder="Enter customer's address" />
+                <Label htmlFor="customer">Customer</Label>
+                <Select>
+                    <SelectTrigger id="customer">
+                        <SelectValue placeholder="Select a customer" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {/* In a real app, you'd fetch customers */}
+                        <SelectItem value="1">Sample Customer 1</SelectItem>
+                        <SelectItem value="2">Sample Customer 2</SelectItem>
+                    </SelectContent>
+                </Select>
             </div>
           </div>
           

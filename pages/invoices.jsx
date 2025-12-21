@@ -1,7 +1,7 @@
 'use client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { FilePlus2, History } from 'lucide-react';
+import { FilePlus2, History, UserPlus } from 'lucide-react';
 import { useRouter } from 'next/router';
 
 const invoiceActions = [
@@ -23,7 +23,7 @@ export default function InvoicesPage() {
       <Card className="w-full max-w-2xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
         <CardHeader>
           <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
-            Invoices
+            Invoices & Clients
           </CardTitle>
         </CardHeader>
         <CardContent className="grid gap-6">
