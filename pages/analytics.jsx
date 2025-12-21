@@ -44,7 +44,7 @@ const analyticsData = {
     ],
     topCustomers: [
       { name: 'Customer X', spend: 40000 },
-      { name 'Customer Z', spend: 25000 },
+      { name: 'Customer Z', spend: 25000 },
       { name: 'Customer Y', spend: 18000 },
       { name: 'Customer P', spend: 15000 },
       { name: 'Customer Q', spend: 12500 },
