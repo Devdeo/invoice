@@ -12,14 +12,14 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-8">
-      <header className="absolute top-16 text-center">
+    <div className="relative flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-8 animate-fade-in">
+      <header className="absolute top-16 text-center animate-fade-in-down">
         <h1 className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
           Dev software free invoicing
         </h1>
       </header>
 
-      <div className="absolute bottom-8 w-full max-w-sm px-8">
+      <div className="absolute bottom-8 w-full max-w-sm px-8 animate-fade-in-up">
         <div className="grid gap-4">
           <Input
             id="phone"

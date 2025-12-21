@@ -67,11 +67,26 @@ module.exports = {
           "0%,70%,100%": { opacity: "1" },
           "20%,50%": { opacity: "0" },
         },
+        "fade-in": {
+          "from": { opacity: "0" },
+          "to": { opacity: "1" },
+        },
+        "fade-in-down": {
+            "from": { opacity: "0", transform: "translateY(-10px)" },
+            "to": { opacity: "1", transform: "translateY(0)" },
+        },
+        "fade-in-up": {
+            "from": { opacity: "0", transform: "translateY(10px)" },
+            "to": { opacity: "1", transform: "translateY(0)" },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         "caret-blink": "caret-blink 1.25s ease-out infinite",
+        "fade-in": "fade-in 0.5s ease-out forwards",
+        "fade-in-down": "fade-in-down 0.5s ease-out forwards",
+        "fade-in-up": "fade-in-up 0.5s ease-out forwards",
       },
     },
   },

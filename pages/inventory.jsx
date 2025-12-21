@@ -25,7 +25,7 @@ export default function InventoryPage() {
     };
 
     return (
-        <div className="flex flex-col items-center min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-4 sm:p-6 md:p-8">
+        <div className="flex flex-col items-center min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-4 sm:p-6 md:p-8 animate-fade-in">
             <Card className="w-full max-w-4xl bg-white/50 backdrop-blur-sm">
                 <CardHeader>
                     <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
@@ -33,7 +33,7 @@ export default function InventoryPage() {
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="grid gap-8">
-                    <div>
+                    <div className="animate-fade-in-down">
                         <h3 className="text-lg font-semibold mb-4 text-purple-800">Add New Product</h3>
                         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end p-4 rounded-lg border bg-white/30">
                             <div className="grid gap-2 col-span-12 md:col-span-2">
@@ -54,7 +54,7 @@ export default function InventoryPage() {
                         </Button>
                     </div>
 
-                    <div>
+                    <div className="animate-fade-in-up">
                         <h3 className="text-lg font-semibold mb-4 text-purple-800">Current Inventory</h3>
                         <div className="border rounded-lg overflow-hidden bg-white/30">
                             <Table>
@@ -67,7 +67,7 @@ export default function InventoryPage() {
                                 </TableHeader>
                                 <TableBody>
                                     {products.map((product, index) => (
-                                        <TableRow key={index}>
+                                        <TableRow key={index} className="animate-fade-in" style={{animationDelay: `${index * 100}ms`}}>
                                             <TableCell className="font-medium">{product.name}</TableCell>
                                             <TableCell>{product.unit}</TableCell>
                                             <TableCell className="text-right">${product.price}</TableCell>

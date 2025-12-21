@@ -48,9 +48,9 @@ export default function PricingPage() {
   };
   
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-8">
+    <div className="flex flex-col min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-8 animate-fade-in">
       <div className="flex-grow flex flex-col items-center justify-center">
-        <header className="mb-12 text-center">
+        <header className="mb-12 text-center animate-fade-in-down">
           <h1 className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
             Choose Your Plan
           </h1>
@@ -59,8 +59,8 @@ export default function PricingPage() {
           </p>
         </header>
         <div className="flex overflow-x-auto gap-8 w-full max-w-6xl py-4 px-4 snap-x snap-mandatory">
-          {pricingPlans.map((plan) => (
-            <div key={plan.name} className="flex-shrink-0 w-full md:w-1/3 snap-center">
+          {pricingPlans.map((plan, index) => (
+            <div key={plan.name} className="flex-shrink-0 w-full md:w-1/3 snap-center animate-fade-in-up" style={{animationDelay: `${index * 150}ms`}}>
               <Card className={`bg-white/50 backdrop-blur-sm border-2 ${plan.popular ? 'border-purple-500 shadow-purple-400/50' : 'border-transparent'} shadow-lg rounded-xl flex flex-col h-full`}>
                 {plan.popular && (
                   <div className="bg-purple-600 text-white text-xs font-bold text-center py-1 rounded-t-lg">MOST POPULAR</div>
@@ -73,12 +73,18 @@ export default function PricingPage() {
                 <CardContent className="flex-grow">
                   <div className="h-48 overflow-y-auto">
                     <ul className="space-y-3 pr-2">
-                      {[...Array(plan.lines)].map((_, i) => (
+                      {[...Array(plan.lines)].slice(0, 6).map((_, i) => (
                         <li key={i} className="flex items-center">
                           <Check className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                          <span className="text-muted-foreground">{`Feature line ${i + 1}`}</span>
+                          <span className="text-muted-foreground">{plan.features[i] || `Feature line ${i + 1}`}</span>
                         </li>
                       ))}
+                       {plan.lines > 6 && (
+                        <li className="flex items-center">
+                          <Check className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
+                          <span className="text-muted-foreground">...and more</span>
+                        </li>
+                       )}
                     </ul>
                   </div>
                 </CardContent>

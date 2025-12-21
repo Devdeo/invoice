@@ -28,7 +28,7 @@ export default function CreateInvoicePage() {
 
 
   return (
-    <div className="flex flex-col items-center min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-4 sm:p-6 md:p-8">
+    <div className="flex flex-col items-center min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-4 sm:p-6 md:p-8 animate-fade-in">
       <Card className="w-full max-w-4xl bg-white/50 backdrop-blur-sm">
         <CardHeader>
           <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
@@ -51,7 +51,7 @@ export default function CreateInvoicePage() {
             <h3 className="text-lg font-semibold mb-4 text-purple-800">Items</h3>
             <div className="grid gap-6">
                 {items.map((item, index) => (
-                    <div key={index} className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end p-4 rounded-lg border bg-white/30">
+                    <div key={index} className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end p-4 rounded-lg border bg-white/30 animate-fade-in-up" style={{animationDelay: `${index * 100}ms`}}>
                         <div className="grid gap-2 col-span-12 md:col-span-4">
                             <Label htmlFor={`item-name-${index}`}>Item Name</Label>
                             <Input id={`item-name-${index}`} name="itemName" value={item.itemName} onChange={(e) => handleItemChange(index, e)} placeholder="Item Name" />

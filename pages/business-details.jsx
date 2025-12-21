@@ -16,7 +16,7 @@ export default function BusinessDetailsPage() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-4">
+    <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-4 animate-fade-in-down">
       <Card className="w-full max-w-lg bg-white/50 backdrop-blur-sm">
         <CardHeader>
           <CardTitle className="text-2xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
@@ -43,7 +43,7 @@ export default function BusinessDetailsPage() {
               </RadioGroup>
             </div>
             {hasGst === 'yes' && (
-              <div className="grid gap-2">
+              <div className="grid gap-2 animate-fade-in">
                 <Label htmlFor="gst-number">GST Number</Label>
                 <Input id="gst-number" placeholder="Enter your GSTIN" />
               </div>

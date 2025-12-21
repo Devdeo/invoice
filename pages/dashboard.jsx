@@ -23,7 +23,7 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-4 sm:p-6 md:p-8">
+    <div className="relative min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-4 sm:p-6 md:p-8 animate-fade-in">
       <header className="py-4 mb-8">
         <h1 className="text-4xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
           Dashboard
@@ -31,11 +31,12 @@ export default function DashboardPage() {
       </header>
       <main className="max-w-2xl mx-auto">
         <div className="grid grid-cols-1 gap-6">
-          {dashboardActions.map((action) => (
+          {dashboardActions.map((action, index) => (
             <Button
               key={action.label}
               onClick={() => handleActionClick(action.path)}
-              className="w-full h-24 text-xl font-semibold shadow-lg rounded-lg bg-white/50 backdrop-blur-sm text-purple-700 hover:bg-white/70 hover:text-purple-900 border border-white/30 flex items-center justify-start px-8 space-x-6"
+              className="w-full h-24 text-xl font-semibold shadow-lg rounded-lg bg-white/50 backdrop-blur-sm text-purple-700 hover:bg-white/70 hover:text-purple-900 border border-white/30 flex items-center justify-start px-8 space-x-6 animate-fade-in-up"
+              style={{ animationDelay: `${index * 100}ms` }}
             >
               <action.icon className="h-8 w-8" />
               <span>{action.label}</span>
@@ -45,7 +46,7 @@ export default function DashboardPage() {
       </main>
       <Button
         size="icon"
-        className="fixed bottom-8 right-8 h-16 w-16 rounded-full bg-purple-600 text-white shadow-2xl hover:bg-purple-700"
+        className="fixed bottom-8 right-8 h-16 w-16 rounded-full bg-purple-600 text-white shadow-2xl hover:bg-purple-700 animate-fade-in" style={{animationDelay: '500ms'}}
         onClick={() => setIsListening(true)}
       >
         <Mic className="h-8 w-8" />
@@ -54,11 +55,11 @@ export default function DashboardPage() {
 
       {isListening && (
         <div 
-          className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50"
+          className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50 animate-fade-in"
           onClick={() => setIsListening(false)}
         >
           <div 
-            className="bg-white/50 p-8 rounded-2xl shadow-2xl flex flex-col items-center gap-4"
+            className="bg-white/50 p-8 rounded-2xl shadow-2xl flex flex-col items-center gap-4 animate-fade-in-up"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative flex items-center justify-center h-24 w-24">
