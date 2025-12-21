@@ -7,7 +7,7 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { PlusCircle, Trash2 } from 'lucide-react';
+import { PlusCircle, Trash2, Search, FileSpreadsheet } from 'lucide-react';
 
 const expenseTypes = ['Rent', 'Light bill', 'Tea', 'Petrol'];
 
@@ -104,6 +104,16 @@ export default function ExpensesPage() {
                         <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Expense List</CardTitle>
                     </CardHeader>
                     <CardContent>
+                        <div className="flex justify-between items-center mb-4">
+                            <div className="relative w-full max-w-sm">
+                                <Input placeholder="Search expenses..." className="pl-10" />
+                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                            </div>
+                            <Button variant="outline">
+                                <FileSpreadsheet className="mr-2 h-4 w-4" />
+                                Export as Excel
+                            </Button>
+                        </div>
                         <div className="border rounded-lg overflow-hidden bg-white/30 dark:bg-zinc-800/30">
                             <Table>
                                 <TableHeader>

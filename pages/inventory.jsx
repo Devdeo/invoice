@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/componen
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { PlusCircle, Pencil, Trash2, FileUp } from 'lucide-react';
+import { PlusCircle, Pencil, Trash2, FileUp, Search, FileSpreadsheet } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export default function InventoryPage() {
@@ -85,7 +85,19 @@ export default function InventoryPage() {
                     </div>
 
                     <div className="animate-fade-in-up">
-                        <h3 className="text-lg font-semibold mb-4 text-purple-800 dark:text-purple-300">Current Inventory</h3>
+                        <div className="flex justify-between items-center mb-4">
+                            <h3 className="text-lg font-semibold text-purple-800 dark:text-purple-300">Current Inventory</h3>
+                            <div className="flex items-center gap-4">
+                                <div className="relative w-full max-w-xs">
+                                    <Input placeholder="Search products..." className="pl-10" />
+                                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                                </div>
+                                <Button variant="outline">
+                                    <FileSpreadsheet className="mr-2 h-4 w-4" />
+                                    Export
+                                </Button>
+                            </div>
+                        </div>
                         <div className="border rounded-lg overflow-hidden bg-white/30 dark:bg-zinc-800/30">
                             <Table>
                                 <TableHeader>

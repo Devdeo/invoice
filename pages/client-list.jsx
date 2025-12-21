@@ -3,8 +3,9 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Pencil, Trash2, ArrowLeft } from 'lucide-react';
+import { Pencil, Trash2, ArrowLeft, Search, FileSpreadsheet } from 'lucide-react';
 import { useRouter } from 'next/router';
+import { Input } from '@/components/ui/input';
 
 export default function ClientListPage() {
   const router = useRouter();
@@ -30,6 +31,16 @@ export default function ClientListPage() {
             </div>
         </CardHeader>
         <CardContent>
+            <div className="flex justify-between items-center mb-4">
+                <div className="relative w-full max-w-sm">
+                    <Input placeholder="Search clients..." className="pl-10" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                </div>
+                <Button variant="outline">
+                    <FileSpreadsheet className="mr-2 h-4 w-4" />
+                    Export as Excel
+                </Button>
+            </div>
             <div className="border rounded-lg overflow-hidden bg-white/30">
               <Table>
                 <TableHeader>
