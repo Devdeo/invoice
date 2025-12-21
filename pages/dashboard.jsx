@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { FilePlus2, History, Users, BarChart2, Settings, Archive, Mic, FileText, Briefcase, CreditCard, ShoppingCart, Landmark, Share } from 'lucide-react';
+import { FilePlus2, History, Users, BarChart2, Settings, Archive, Mic, FileText, Briefcase, CreditCard, ShoppingCart, Landmark, LifeBuoy } from 'lucide-react';
 import { useRouter } from 'next/router';
 
 const dashboardActions = [
@@ -16,6 +16,7 @@ const dashboardActions = [
   { label: 'GST Filing', icon: Landmark },
   { label: 'Analytics', icon: BarChart2 },
   { label: 'Settings', icon: Settings, path: '/settings' },
+  { label: 'Help / Support', icon: LifeBuoy },
 ];
 
 export default function DashboardPage() {
