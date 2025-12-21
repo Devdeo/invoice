@@ -1,13 +1,15 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { PlusCircle, ArrowLeft } from 'lucide-react';
 import { useRouter } from 'next/router';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+
 
 export default function AddPurchasePage() {
   const router = useRouter();
@@ -27,6 +29,7 @@ export default function AddPurchasePage() {
     hsnCode: '',
   });
 
+  const [recentPurchases, setRecentPurchases] = useState([]);
   const [showGst, setShowGst] = useState(false);
 
   useEffect(() => {
@@ -53,91 +56,138 @@ export default function AddPurchasePage() {
   
   const handleAddPurchase = () => {
     if (newPurchase.productName && newPurchase.quantity && newPurchase.purchasePrice && newPurchase.date) {
-        console.log("Adding purchase:", newPurchase);
-        router.push('/purchase-history');
+        const purchaseToAdd = { ...newPurchase, id: Date.now() };
+        setRecentPurchases([purchaseToAdd, ...recentPurchases].slice(0, 3));
+        setNewPurchase({
+            supplierId: '',
+            productName: '',
+            quantity: '',
+            purchasePrice: '',
+            date: '',
+            paymentStatus: 'Pending',
+            hsnCode: '',
+        });
     }
   };
 
   return (
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
-       <Card className="w-full max-w-2xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
-        <CardHeader>
-            <div className="relative flex items-center justify-center">
-                 <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
-                    <ArrowLeft className="h-6 w-6" />
-                </Button>
-                <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
-                    Add New Purchase
-                </CardTitle>
-            </div>
-        </CardHeader>
-        <CardContent>
-            <div className="p-6 rounded-lg border bg-white/30">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="grid gap-2">
-                    <Label htmlFor="supplier">Supplier</Label>
-                    <Select onValueChange={(v) => handleSelectChange('supplierId', v)} value={newPurchase.supplierId}>
-                        <SelectTrigger id="supplier">
-                            <SelectValue placeholder="Select a supplier" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            {suppliers.map(s => <SelectItem key={s.id} value={String(s.id)}>{s.name}</SelectItem>)}
-                             <SelectItem value="add-new">
-                                <span className="flex items-center">
-                                    <PlusCircle className="mr-2 h-4 w-4" />
-                                    Add New Supplier
-                                </span>
-                            </SelectItem>
-                        </SelectContent>
-                    </Select>
+       <div className="w-full max-w-2xl grid gap-8">
+            <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
+            <CardHeader>
+                <div className="relative flex items-center justify-center">
+                    <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
+                        <ArrowLeft className="h-6 w-6" />
+                    </Button>
+                    <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
+                        Add New Purchase
+                    </CardTitle>
                 </div>
-                <div className="grid gap-2">
-                    <Label htmlFor="product-name">Product Name</Label>
-                    <Input id="product-name" name="productName" value={newPurchase.productName} onChange={handleInputChange} placeholder="Product" />
+            </CardHeader>
+            <CardContent>
+                <div className="p-6 rounded-lg border bg-white/30">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid gap-2">
+                        <Label htmlFor="supplier">Supplier</Label>
+                        <Select onValueChange={(v) => handleSelectChange('supplierId', v)} value={newPurchase.supplierId}>
+                            <SelectTrigger id="supplier">
+                                <SelectValue placeholder="Select a supplier" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {suppliers.map(s => <SelectItem key={s.id} value={String(s.id)}>{s.name}</SelectItem>)}
+                                <SelectItem value="add-new">
+                                    <span className="flex items-center">
+                                        <PlusCircle className="mr-2 h-4 w-4" />
+                                        Add New Supplier
+                                    </span>
+                                </SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                    <div className="grid gap-2">
+                        <Label htmlFor="product-name">Product Name</Label>
+                        <Input id="product-name" name="productName" value={newPurchase.productName} onChange={handleInputChange} placeholder="Product" />
+                    </div>
+                    <div className="grid gap-2">
+                        <Label htmlFor="quantity">Quantity</Label>
+                        <Input id="quantity" name="quantity" type="number" value={newPurchase.quantity} onChange={handleInputChange} placeholder="0" />
+                    </div>
+                    <div className="grid gap-2">
+                        <Label htmlFor="purchase-price">Purchase Price</Label>
+                        <Input id="purchase-price" name="purchasePrice" type="number" value={newPurchase.purchasePrice} onChange={handleInputChange} placeholder="0.00" />
+                    </div>
+                    {showGst && (
+                    <div className="grid gap-2">
+                        <Label htmlFor="hsn-code">HSN Code</Label>
+                        <Select onValueChange={(v) => handleSelectChange('hsnCode', v)} value={newPurchase.hsnCode}>
+                            <SelectTrigger id="hsn-code">
+                                <SelectValue placeholder="Select HSN" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="9988">9988 (5%)</SelectItem>
+                                <SelectItem value="9977">9977 (12%)</SelectItem>
+                                <SelectItem value="9966">9966 (18%)</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                    )}
+                    <div className="grid gap-2">
+                        <Label htmlFor="date">Date</Label>
+                        <Input id="date" name="date" type="date" value={newPurchase.date} onChange={handleInputChange} />
+                    </div>
+                    <div className="grid gap-2 md:col-span-2">
+                        <Label>Payment Status</Label>
+                        <RadioGroup name="paymentStatus" value={newPurchase.paymentStatus} onValueChange={(v) => handleRadioChange('paymentStatus', v)} className="flex items-center space-x-4 pt-2">
+                            <div className="flex items-center space-x-2"><RadioGroupItem value="Paid" id="status-paid" /><Label htmlFor="status-paid">Paid</Label></div>
+                            <div className="flex items-center space-x-2"><RadioGroupItem value="Pending" id="status-pending" /><Label htmlFor="status-pending">Pending</Label></div>
+                        </RadioGroup>
+                    </div>
                 </div>
-                <div className="grid gap-2">
-                    <Label htmlFor="quantity">Quantity</Label>
-                    <Input id="quantity" name="quantity" type="number" value={newPurchase.quantity} onChange={handleInputChange} placeholder="0" />
+                <div className="flex justify-end mt-6">
+                    <Button onClick={handleAddPurchase} size="lg">
+                        <PlusCircle className="mr-2 h-5 w-5" /> Add Purchase
+                    </Button>
                 </div>
-                <div className="grid gap-2">
-                    <Label htmlFor="purchase-price">Purchase Price</Label>
-                    <Input id="purchase-price" name="purchasePrice" type="number" value={newPurchase.purchasePrice} onChange={handleInputChange} placeholder="0.00" />
                 </div>
-                 {showGst && (
-                 <div className="grid gap-2">
-                    <Label htmlFor="hsn-code">HSN Code</Label>
-                    <Select onValueChange={(v) => handleSelectChange('hsnCode', v)} value={newPurchase.hsnCode}>
-                        <SelectTrigger id="hsn-code">
-                            <SelectValue placeholder="Select HSN" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="9988">9988 (5%)</SelectItem>
-                            <SelectItem value="9977">9977 (12%)</SelectItem>
-                            <SelectItem value="9966">9966 (18%)</SelectItem>
-                        </SelectContent>
-                    </Select>
-                </div>
-                )}
-                <div className="grid gap-2">
-                    <Label htmlFor="date">Date</Label>
-                    <Input id="date" name="date" type="date" value={newPurchase.date} onChange={handleInputChange} />
-                </div>
-                 <div className="grid gap-2 md:col-span-2">
-                    <Label>Payment Status</Label>
-                    <RadioGroup name="paymentStatus" value={newPurchase.paymentStatus} onValueChange={(v) => handleRadioChange('paymentStatus', v)} className="flex items-center space-x-4 pt-2">
-                        <div className="flex items-center space-x-2"><RadioGroupItem value="Paid" id="status-paid" /><Label htmlFor="status-paid">Paid</Label></div>
-                        <div className="flex items-center space-x-2"><RadioGroupItem value="Pending" id="status-pending" /><Label htmlFor="status-pending">Pending</Label></div>
-                    </RadioGroup>
-                </div>
-              </div>
-              <div className="flex justify-end mt-6">
-                <Button onClick={handleAddPurchase} size="lg">
-                    <PlusCircle className="mr-2 h-5 w-5" /> Add Purchase
-                </Button>
-              </div>
-            </div>
-        </CardContent>
-      </Card>
+            </CardContent>
+            </Card>
+
+            {recentPurchases.length > 0 && (
+                <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm animate-fade-in-up">
+                    <CardHeader>
+                        <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Recent Purchases</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="border rounded-lg overflow-hidden bg-white/30">
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead>Product</TableHead>
+                                    <TableHead>Quantity</TableHead>
+                                    <TableHead>Price</TableHead>
+                                    <TableHead>Status</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {recentPurchases.map(p => (
+                                    <TableRow key={p.id}>
+                                        <TableCell>{p.productName}</TableCell>
+                                        <TableCell>{p.quantity}</TableCell>
+                                        <TableCell>${parseFloat(p.purchasePrice).toFixed(2)}</TableCell>
+                                        <TableCell>
+                                            <span className={`px-2 py-1 rounded-full text-xs ${p.paymentStatus === 'Paid' ? 'bg-green-200 text-green-800' : 'bg-yellow-200 text-yellow-800'}`}>
+                                                {p.paymentStatus}
+                                            </span>
+                                        </TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                        </div>
+                    </CardContent>
+                </Card>
+            )}
+        </div>
     </div>
   );
 }
