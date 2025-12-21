@@ -9,6 +9,7 @@ import { useRouter } from 'next/router';
 
 export default function AddSupplierPage() {
   const router = useRouter();
+  const { fromPurchase } = router.query;
   const [newSupplier, setNewSupplier] = useState({
     name: '',
     mobile: '',
@@ -24,16 +25,29 @@ export default function AddSupplierPage() {
     if (newSupplier.name && newSupplier.mobile) {
       console.log("Adding supplier:", newSupplier);
       // Here you would typically handle the state update or API call
-      router.push('/supplier-list');
+      if (fromPurchase) {
+        router.push('/add-purchase');
+      } else {
+        router.push('/supplier-list');
+      }
     }
   };
+
+  const handleBack = () => {
+    if (fromPurchase) {
+      router.push('/add-purchase');
+    } else {
+      router.back();
+    }
+  };
+
 
   return (
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
        <Card className="w-full max-w-2xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
         <CardHeader>
             <div className="relative flex items-center justify-center">
-                 <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
+                 <Button variant="ghost" size="icon" className="absolute left-0" onClick={handleBack}>
                     <ArrowLeft className="h-6 w-6" />
                 </Button>
                 <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">

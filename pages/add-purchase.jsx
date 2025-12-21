@@ -40,6 +40,10 @@ export default function AddPurchasePage() {
   };
 
   const handleSelectChange = (name, value) => {
+     if (name === 'supplierId' && value === 'add-new') {
+        router.push('/add-supplier?fromPurchase=true');
+        return;
+    }
     setNewPurchase({ ...newPurchase, [name]: value });
   };
 
@@ -78,6 +82,12 @@ export default function AddPurchasePage() {
                         </SelectTrigger>
                         <SelectContent>
                             {suppliers.map(s => <SelectItem key={s.id} value={String(s.id)}>{s.name}</SelectItem>)}
+                             <SelectItem value="add-new">
+                                <span className="flex items-center">
+                                    <PlusCircle className="mr-2 h-4 w-4" />
+                                    Add New Supplier
+                                </span>
+                            </SelectItem>
                         </SelectContent>
                     </Select>
                 </div>
