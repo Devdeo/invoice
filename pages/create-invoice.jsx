@@ -9,11 +9,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 
 export default function CreateInvoicePage() {
     const [items, setItems] = useState([
-        { itemName: '', itemCode: '', quantity: 1, price: '' },
+        { itemName: '', quantity: 1, price: '' },
       ]);
     
       const handleAddItem = () => {
-        setItems([...items, { itemName: '', itemCode: '', quantity: 1, price: '' }]);
+        setItems([...items, { itemName: '', quantity: 1, price: '' }]);
       };
     
       const handleRemoveItem = (index) => {
@@ -58,13 +58,9 @@ export default function CreateInvoicePage() {
             <div className="grid gap-6">
                 {items.map((item, index) => (
                     <div key={index} className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end p-4 rounded-lg border bg-white/30 animate-fade-in-up" style={{animationDelay: `${index * 100}ms`}}>
-                        <div className="grid gap-2 col-span-12 md:col-span-5">
+                        <div className="grid gap-2 col-span-12 md:col-span-7">
                             <Label htmlFor={`item-name-${index}`}>Item Name</Label>
                             <Input id={`item-name-${index}`} name="itemName" value={item.itemName} onChange={(e) => handleItemChange(index, e)} placeholder="Item Name" />
-                        </div>
-                        <div className="grid gap-2 col-span-6 md:col-span-3">
-                            <Label htmlFor={`item-code-${index}`}>Item Code</Label>
-                            <Input id={`item-code-${index}`} name="itemCode" value={item.itemCode} onChange={(e) => handleItemChange(index, e)} placeholder="Code" />
                         </div>
                         <div className="grid gap-2 col-span-6 md:col-span-2">
                             <Label htmlFor={`quantity-${index}`}>Quantity</Label>
