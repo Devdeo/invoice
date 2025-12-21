@@ -58,9 +58,9 @@ export default function PricingPage() {
             Select the perfect plan that fits your business needs. You can always upgrade or downgrade later.
           </p>
         </header>
-        <div className="flex overflow-x-auto gap-8 w-full max-w-6xl py-4 px-4 snap-x snap-mandatory">
+        <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
           {pricingPlans.map((plan, index) => (
-            <div key={plan.name} className="flex-shrink-0 w-full md:w-1/3 snap-center animate-fade-in-up" style={{animationDelay: `${index * 150}ms`}}>
+            <div key={plan.name} className="w-full animate-fade-in-up" style={{animationDelay: `${index * 150}ms`}}>
               <Card className={`bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm border-2 ${plan.popular ? 'border-purple-500 shadow-purple-400/50' : 'border-transparent'} shadow-lg rounded-xl flex flex-col h-full`}>
                 {plan.popular && (
                   <div className="bg-purple-600 text-white text-xs font-bold text-center py-1 rounded-t-lg">MOST POPULAR</div>
