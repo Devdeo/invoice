@@ -35,7 +35,7 @@ export default function DashboardPage() {
             <Button
               key={action.label}
               onClick={() => handleActionClick(action.path)}
-              className="w-full h-24 text-xl font-semibold shadow-lg rounded-lg bg-white/50 backdrop-blur-sm text-purple-700 hover:bg-white/70 hover:text-purple-900 border border-white/30 flex items-center justify-start px-8 space-x-6 animate-fade-in-up"
+              className="w-full h-24 text-xl font-semibold shadow-lg rounded-lg bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm text-purple-700 hover:bg-white/70 hover:text-purple-900 border border-white/30 flex items-center justify-start px-8 space-x-6 animate-fade-in-up"
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <action.icon className="h-8 w-8" />
@@ -59,7 +59,7 @@ export default function DashboardPage() {
           onClick={() => setIsListening(false)}
         >
           <div 
-            className="bg-white/50 p-8 rounded-2xl shadow-2xl flex flex-col items-center gap-4 animate-fade-in-up"
+            className="bg-white/50 dark:bg-zinc-900/50 p-8 rounded-2xl shadow-2xl flex flex-col items-center gap-4 animate-fade-in-up"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative flex items-center justify-center h-24 w-24">

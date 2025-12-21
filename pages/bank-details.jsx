@@ -14,7 +14,7 @@ export default function BankDetailsPage() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-4 animate-fade-in-down">
-      <Card className="w-full max-w-lg bg-white/50 backdrop-blur-sm">
+      <Card className="w-full max-w-lg bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
         <CardHeader>
           <CardTitle className="text-2xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
             Bank Account Details

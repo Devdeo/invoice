@@ -25,7 +25,7 @@ export default function LoginPage() {
             id="phone"
             type="tel"
             placeholder="+91 Enter your mobile number"
-            className="text-center bg-white/50 backdrop-blur-sm"
+            className="text-center bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm"
             required
           />
           <Button size="lg" className="w-full shadow-lg" onClick={handleNext}>
