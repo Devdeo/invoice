@@ -24,6 +24,7 @@ export default function AddPurchasePage() {
     purchasePrice: '',
     date: '',
     paymentStatus: 'Pending',
+    hsnCode: '',
   });
 
   const handleInputChange = (e) => {
@@ -84,6 +85,19 @@ export default function AddPurchasePage() {
                 <div className="grid gap-2">
                     <Label htmlFor="purchase-price">Purchase Price</Label>
                     <Input id="purchase-price" name="purchasePrice" type="number" value={newPurchase.purchasePrice} onChange={handleInputChange} placeholder="0.00" />
+                </div>
+                 <div className="grid gap-2">
+                    <Label htmlFor="hsn-code">HSN Code</Label>
+                    <Select onValueChange={(v) => handleSelectChange('hsnCode', v)} value={newPurchase.hsnCode}>
+                        <SelectTrigger id="hsn-code">
+                            <SelectValue placeholder="Select HSN" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="9988">9988 (5%)</SelectItem>
+                            <SelectItem value="9977">9977 (12%)</SelectItem>
+                            <SelectItem value="9966">9966 (18%)</SelectItem>
+                        </SelectContent>
+                    </Select>
                 </div>
                 <div className="grid gap-2">
                     <Label htmlFor="date">Date</Label>
