@@ -9,7 +9,7 @@ export default function BankDetailsPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    router.push('/pricing');
+    router.push('/dashboard');
   };
 
   return (
