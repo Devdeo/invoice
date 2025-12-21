@@ -7,13 +7,19 @@ import { Label } from '@/components/ui/label';
 import { PlusCircle, Trash2 } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { useRouter } from 'next/router';
 
 
 export default function CreateInvoicePage() {
+    const router = useRouter();
     const [items, setItems] = useState([
         { itemName: '', quantity: 1, price: '' },
       ]);
     const [recentInvoices, setRecentInvoices] = useState([]);
+    const [customers] = useState([
+        { id: "1", name: 'Sample Customer 1'},
+        { id: "2", name: 'Sample Customer 2'},
+    ]);
 
     useEffect(() => {
         // Mock data, in a real app this would be fetched
@@ -21,6 +27,12 @@ export default function CreateInvoicePage() {
             { id: 'INV-001', customerName: 'Sample Customer', amount: 150.00, date: new Date().toISOString().split('T')[0], status: 'Paid' }
         ]);
     }, []);
+
+    const handleCustomerChange = (value) => {
+        if (value === 'add-new') {
+            router.push('/add-client?fromInvoice=true');
+        }
+    };
     
       const handleAddItem = () => {
         setItems([...items, { itemName: '', quantity: 1, price: '' }]);
@@ -66,14 +78,20 @@ export default function CreateInvoicePage() {
                     <div className="grid md:grid-cols-2 gap-6">
                         <div className="grid gap-2">
                             <Label htmlFor="customer">Customer</Label>
-                            <Select>
+                            <Select onValueChange={handleCustomerChange}>
                                 <SelectTrigger id="customer">
                                     <SelectValue placeholder="Select a customer" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    {/* In a real app, you'd fetch customers */}
-                                    <SelectItem value="1">Sample Customer 1</SelectItem>
-                                    <SelectItem value="2">Sample Customer 2</SelectItem>
+                                    {customers.map((customer) => (
+                                        <SelectItem key={customer.id} value={customer.id}>{customer.name}</SelectItem>
+                                    ))}
+                                    <SelectItem value="add-new">
+                                        <span className="flex items-center">
+                                            <PlusCircle className="mr-2 h-4 w-4" />
+                                            Add New Customer
+                                        </span>
+                                    </SelectItem>
                                 </SelectContent>
                             </Select>
                         </div>

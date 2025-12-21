@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -10,6 +10,7 @@ import { useRouter } from 'next/router';
 
 export default function AddClientPage() {
   const router = useRouter();
+  const { fromInvoice } = router.query;
   const [newClient, setNewClient] = useState({ name: '', mobile: '', address: '', gstin: '' });
   const [recentlyAdded, setRecentlyAdded] = useState([]);
 
@@ -23,8 +24,20 @@ export default function AddClientPage() {
       const clientToAdd = { ...newClient, id: Date.now() };
       setRecentlyAdded([clientToAdd, ...recentlyAdded].slice(0, 3)); // Keep last 3
       setNewClient({ name: '', mobile: '', address: '', gstin: '' });
+      if (fromInvoice) {
+        router.push('/create-invoice');
+      }
     }
   };
+
+  const handleBack = () => {
+    if (fromInvoice) {
+      router.push('/create-invoice');
+    } else {
+      router.back();
+    }
+  };
+
 
   return (
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
@@ -33,7 +46,7 @@ export default function AddClientPage() {
           <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
             <CardHeader>
                 <div className="relative flex items-center justify-center">
-                     <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
+                     <Button variant="ghost" size="icon" className="absolute left-0" onClick={handleBack}>
                         <ArrowLeft className="h-6 w-6" />
                     </Button>
                     <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
