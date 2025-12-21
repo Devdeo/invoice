@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -18,6 +18,25 @@ export default function EmployeesPage() {
     role: 'billing',
     pin: '',
   });
+  const [logEntries, setLogEntries] = useState([]);
+
+  useEffect(() => {
+    // Generate timestamps on the client-side to avoid hydration mismatch
+    setLogEntries([
+        {
+            timestamp: new Date().toLocaleString(),
+            employee: 'John Doe',
+            action: 'Created Invoice',
+            details: '#INV-00123',
+        },
+        {
+            timestamp: new Date(Date.now() - 3600000).toLocaleString(),
+            employee: 'Jane Smith',
+            action: 'Updated Inventory',
+            details: 'Product: Sample Product',
+        }
+    ]);
+  }, []);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -147,24 +166,21 @@ export default function EmployeesPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {/* Example Log Entry. This would be dynamically populated. */}
-                  <TableRow>
-                    <TableCell>{new Date().toLocaleString()}</TableCell>
-                    <TableCell>John Doe</TableCell>
-                    <TableCell>Created Invoice</TableCell>
-                    <TableCell>#INV-00123</TableCell>
-                  </TableRow>
-                   <TableRow>
-                    <TableCell>{new Date(Date.now() - 3600000).toLocaleString()}</TableCell>
-                    <TableCell>Jane Smith</TableCell>
-                    <TableCell>Updated Inventory</TableCell>
-                    <TableCell>Product: Sample Product</TableCell>
-                  </TableRow>
+                  {logEntries.map((log, index) => (
+                    <TableRow key={index}>
+                      <TableCell>{log.timestamp}</TableCell>
+                      <TableCell>{log.employee}</TableCell>
+                      <TableCell>{log.action}</TableCell>
+                      <TableCell>{log.details}</TableCell>
+                    </TableRow>
+                  ))}
                 </TableBody>
               </Table>
-               <div className="p-8 text-center text-muted-foreground">
-                  Employee activities, like creating an invoice, will appear here.
-               </div>
+              {logEntries.length === 0 && (
+                 <div className="p-8 text-center text-muted-foreground">
+                    Employee activities, like creating an invoice, will appear here.
+                 </div>
+              )}
             </div>
           </div>
 
