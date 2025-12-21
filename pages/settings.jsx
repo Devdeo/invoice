@@ -1,7 +1,7 @@
 'use client';
 import { useRouter } from 'next/router';
 import { Card, CardContent } from '@/components/ui/card';
-import { Building, FileText, Percent, User, Palette, ChevronRight, ArrowLeft } from 'lucide-react';
+import { Building, FileText, Percent, User, Palette, ChevronRight, ArrowLeft, CreditCard } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const settingsOptions = [
@@ -28,6 +28,12 @@ const settingsOptions = [
     description: 'Manage your account and security settings.',
     icon: User,
     path: '/settings/security',
+  },
+  {
+    title: 'Manage Subscriptions',
+    description: 'Upgrade your plan or manage your subscription.',
+    icon: CreditCard,
+    path: '/pricing',
   },
   {
     title: 'Theme',
