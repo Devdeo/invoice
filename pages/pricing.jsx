@@ -48,7 +48,7 @@ export default function PricingPage() {
   };
   
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-8 animate-fade-in">
+    <div className="flex flex-col min-h-screen p-8 animate-fade-in">
       <div className="flex-grow flex flex-col items-center justify-center">
         <header className="mb-12 text-center animate-fade-in-down">
           <h1 className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">

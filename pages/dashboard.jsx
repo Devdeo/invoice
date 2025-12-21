@@ -23,7 +23,7 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-4 sm:p-6 md:p-8 animate-fade-in">
+    <div className="relative min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
       <header className="py-4 mb-8">
         <h1 className="text-4xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
           Dashboard

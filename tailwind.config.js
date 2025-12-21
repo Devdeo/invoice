@@ -79,6 +79,11 @@ module.exports = {
             "from": { opacity: "0", transform: "translateY(10px)" },
             "to": { opacity: "1", transform: "translateY(0)" },
         },
+        "gradient-animation": {
+          "0%": { "background-position": "0% 50%" },
+          "50%": { "background-position": "100% 50%" },
+          "100%": { "background-position": "0% 50%" },
+        }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -87,6 +92,7 @@ module.exports = {
         "fade-in": "fade-in 0.5s ease-out forwards",
         "fade-in-down": "fade-in-down 0.5s ease-out forwards",
         "fade-in-up": "fade-in-up 0.5s ease-out forwards",
+        "gradient-animation": "gradient-animation 15s ease infinite",
       },
     },
   },

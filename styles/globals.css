@@ -53,6 +53,9 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200;
+    @apply text-foreground;
+    background-size: 400% 400%;
+    animation: gradient-animation 15s ease infinite;
   }
 }

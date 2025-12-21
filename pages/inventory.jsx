@@ -25,7 +25,7 @@ export default function InventoryPage() {
     };
 
     return (
-        <div className="flex flex-col items-center min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-4 sm:p-6 md:p-8 animate-fade-in">
+        <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
             <Card className="w-full max-w-4xl bg-white/50 backdrop-blur-sm">
                 <CardHeader>
                     <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">

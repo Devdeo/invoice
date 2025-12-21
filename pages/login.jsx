@@ -12,7 +12,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 p-8 animate-fade-in">
+    <div className="relative flex flex-col items-center justify-center min-h-screen p-8 animate-fade-in">
       <header className="absolute top-16 text-center animate-fade-in-down">
         <h1 className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
           Dev software free invoicing
