@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { FilePlus2, History, Users, BarChart2, Settings, Archive, Mic, FileText, Briefcase, CreditCard, ShoppingCart, Landmark } from 'lucide-react';
+import { FilePlus2, History, Users, BarChart2, Settings, Archive, Mic, FileText, Briefcase, CreditCard, ShoppingCart, Landmark, Share } from 'lucide-react';
 import { useRouter } from 'next/router';
 
 const dashboardActions = [
@@ -9,7 +9,7 @@ const dashboardActions = [
   { label: 'My Invoices', icon: History },
   { label: 'Inventory', icon: Archive, path: '/inventory' },
   { label: 'Clients', icon: Users },
-  { label: 'Reports', icon: FileText },
+  { label: 'Reports', icon: FileText, path: '/reports' },
   { label: 'Employees / Staff', icon: Briefcase },
   { label: 'Expenses', icon: CreditCard },
   { label: 'Purchase / Supplier', icon: ShoppingCart },
