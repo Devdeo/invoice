@@ -63,6 +63,7 @@ export default function AccountingJournalPage() {
                             <SelectItem value="all">All Time</SelectItem>
                             <SelectItem value="this-month">This Month</SelectItem>
                             <SelectItem value="last-month">Last Month</SelectItem>
+                            <SelectItem value="financial-year">This Financial Year</SelectItem>
                             <SelectItem value="custom">Custom Range</SelectItem>
                         </SelectContent>
                     </Select>
@@ -75,7 +76,7 @@ export default function AccountingJournalPage() {
                 </div>
                  <div className="flex w-full sm:w-auto items-center gap-2">
                     <div className="relative w-full sm:w-auto">
-                        <Input placeholder="Search entries..." className="pl-10" />
+                        <Input placeholder="Search entries..." className="pl-10 pr-4 py-2" />
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                     </div>
                     <Button variant="outline" className="flex-shrink-0">
