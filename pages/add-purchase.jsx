@@ -174,7 +174,7 @@ export default function AddPurchasePage() {
                                     <TableRow key={p.id}>
                                         <TableCell>{p.productName}</TableCell>
                                         <TableCell>{p.quantity}</TableCell>
-                                        <TableCell>${p.purchasePrice && parseFloat(p.purchasePrice).toFixed(2)}</TableCell>
+                                        <TableCell>₹{p.purchasePrice && parseFloat(p.purchasePrice).toFixed(2)}</TableCell>
                                         <TableCell>
                                             <span className={`px-2 py-1 rounded-full text-xs ${p.paymentStatus === 'Paid' ? 'bg-green-200 text-green-800' : 'bg-yellow-200 text-yellow-800'}`}>
                                                 {p.paymentStatus}
@@ -184,7 +184,11 @@ export default function AddPurchasePage() {
                                 ))}
                             </TableBody>
                         </Table>
-                         {recentPurchases.length === 0 && <p className="text-center text-muted-foreground p-4">Newly added purchases will appear here.</p>}
+                         {recentPurchases.length === 0 && (
+                             <div className="p-8 text-center text-muted-foreground">
+                                Newly added purchases will appear here.
+                             </div>
+                         )}
                         </div>
                     </CardContent>
                 </Card>
