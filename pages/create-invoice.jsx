@@ -103,6 +103,7 @@ export default function CreateInvoicePage() {
                         <div className="grid gap-2">
                           <Label>Payment Status</Label>
                           <RadioGroup value={paymentStatus} onValueChange={setPaymentStatus} className="flex items-center space-x-4 pt-2">
+                            <div className="flex items-center space-x-2"><RadioGroupItem value="Draft" id="status-draft" /><Label htmlFor="status-draft">Draft</Label></div>
                             <div className="flex items-center space-x-2"><RadioGroupItem value="Paid" id="status-paid" /><Label htmlFor="status-paid">Paid</Label></div>
                             <div className="flex items-center space-x-2"><RadioGroupItem value="Pending" id="status-pending" /><Label htmlFor="status-pending">Pending</Label></div>
                             <div className="flex items-center space-x-2"><RadioGroupItem value="Partially Paid" id="status-partially" /><Label htmlFor="status-partially">Partially Paid</Label></div>
@@ -149,7 +150,7 @@ export default function CreateInvoicePage() {
 
                     </CardContent>
                     <CardFooter className="flex justify-end">
-                    <Button size="lg" onClick={handleSaveInvoice}>Save Invoice</Button>
+                    <Button size="lg" onClick={handleSaveInvoice} className="shadow-lg shadow-primary/30">Save Invoice</Button>
                     </CardFooter>
                 </Card>
             </div>

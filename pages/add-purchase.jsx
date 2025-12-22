@@ -142,6 +142,7 @@ export default function AddPurchasePage() {
                         <div className="grid gap-2 md:col-span-2">
                             <Label>Payment Status</Label>
                             <RadioGroup name="paymentStatus" value={newPurchase.paymentStatus} onValueChange={(v) => handleRadioChange('paymentStatus', v)} className="flex items-center space-x-4 pt-2">
+                                <div className="flex items-center space-x-2"><RadioGroupItem value="Draft" id="status-draft" /><Label htmlFor="status-draft">Draft</Label></div>
                                 <div className="flex items-center space-x-2"><RadioGroupItem value="Paid" id="status-paid" /><Label htmlFor="status-paid">Paid</Label></div>
                                 <div className="flex items-center space-x-2"><RadioGroupItem value="Pending" id="status-pending" /><Label htmlFor="status-pending">Pending</Label></div>
                                 <div className="flex items-center space-x-2"><RadioGroupItem value="Partially Paid" id="status-partially" /><Label htmlFor="status-partially">Partially Paid</Label></div>
@@ -155,7 +156,7 @@ export default function AddPurchasePage() {
                         )}
                     </div>
                     <div className="flex justify-end mt-6">
-                        <Button onClick={handleAddPurchase} size="lg">
+                        <Button onClick={handleAddPurchase} size="lg" className="shadow-lg shadow-primary/30">
                             <PlusCircle className="mr-2 h-5 w-5" /> Add Purchase
                         </Button>
                     </div>
