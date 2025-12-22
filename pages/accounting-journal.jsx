@@ -11,6 +11,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useState } from 'react';
 
 const journalEntries = [
     { date: '2024-01-01', type: 'Invoice', from: 'Customer A', to: 'Sales', amount: 1000.00 },
@@ -22,6 +24,7 @@ const journalEntries = [
 
 export default function AccountingJournalPage() {
   const router = useRouter();
+  const [dateRange, setDateRange] = useState('all');
 
   return (
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
@@ -50,15 +53,36 @@ export default function AccountingJournalPage() {
             </div>
         </CardHeader>
         <CardContent>
-            <div className="flex justify-between items-center mb-4">
-                <div className="relative w-full max-w-sm">
-                    <Input placeholder="Search entries..." className="pl-10" />
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-4">
+                <div className="flex items-center gap-2 w-full sm:w-auto">
+                    <Select value={dateRange} onValueChange={setDateRange}>
+                        <SelectTrigger className="w-full sm:w-[180px]">
+                            <SelectValue placeholder="Select date range" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">All Time</SelectItem>
+                            <SelectItem value="this-month">This Month</SelectItem>
+                            <SelectItem value="last-month">Last Month</SelectItem>
+                            <SelectItem value="custom">Custom Range</SelectItem>
+                        </SelectContent>
+                    </Select>
+                     {dateRange === 'custom' && (
+                        <div className="flex items-center gap-2">
+                            <Input type="date" placeholder="From" className="w-full"/>
+                             <Input type="date" placeholder="To" className="w-full"/>
+                        </div>
+                    )}
                 </div>
-                <Button variant="outline">
-                    <FileSpreadsheet className="mr-2 h-4 w-4" />
-                    Export as Excel
-                </Button>
+                 <div className="flex w-full sm:w-auto items-center gap-2">
+                    <div className="relative w-full sm:w-auto">
+                        <Input placeholder="Search entries..." className="pl-10" />
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    </div>
+                    <Button variant="outline" className="flex-shrink-0">
+                        <FileSpreadsheet className="mr-2 h-4 w-4" />
+                        Export
+                    </Button>
+                </div>
             </div>
             <div className="border rounded-lg overflow-hidden bg-white/30">
               <Table>

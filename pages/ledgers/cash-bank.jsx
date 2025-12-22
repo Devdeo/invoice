@@ -1,5 +1,5 @@
 'use client';
-import React from 'react';
+import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -27,6 +27,7 @@ export default function CashBankLedgerPage() {
   const router = useRouter();
   const [selectedAccount, setSelectedAccount] = React.useState(accounts[0]);
   const ledgerEntries = cashBankLedgerData[selectedAccount] || [];
+  const [dateRange, setDateRange] = useState('all');
 
   return (
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
@@ -56,7 +57,7 @@ export default function CashBankLedgerPage() {
                     </TabsList>
                     <TabsContent value="cash-bank" className="mt-6">
                         <div className="grid gap-4">
-                            <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+                            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                                 <Select value={selectedAccount} onValueChange={setSelectedAccount}>
                                     <SelectTrigger className="w-full sm:w-[280px]">
                                         <SelectValue placeholder="Select an account" />
@@ -65,16 +66,37 @@ export default function CashBankLedgerPage() {
                                         {accounts.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
                                     </SelectContent>
                                 </Select>
-                                <div className="flex w-full sm:w-auto items-center gap-2">
-                                    <div className="relative w-full sm:w-auto">
-                                        <Input placeholder="Search..." className="pl-10" />
-                                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                                    </div>
-                                    <Button variant="outline" className="flex-shrink-0">
-                                        <FileSpreadsheet className="mr-2 h-4 w-4" />
-                                        Export
-                                    </Button>
+                               <div className="flex items-center gap-2 w-full sm:w-auto">
+                                    <Select value={dateRange} onValueChange={setDateRange}>
+                                        <SelectTrigger className="w-full sm:w-[180px]">
+                                            <SelectValue placeholder="Select date range" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="all">All Time</SelectItem>
+                                            <SelectItem value="this-month">This Month</SelectItem>
+                                            <SelectItem value="last-month">Last Month</SelectItem>
+                                            <SelectItem value="custom">Custom Range</SelectItem>
+                                        </SelectContent>
+                                    </Select>
                                 </div>
+                            </div>
+
+                             {dateRange === 'custom' && (
+                                <div className="flex items-center gap-2 animate-fade-in">
+                                    <Input type="date" placeholder="From" className="w-full"/>
+                                    <Input type="date" placeholder="To" className="w-full"/>
+                                </div>
+                            )}
+
+                            <div className="flex w-full sm:w-auto items-center gap-2">
+                                <div className="relative w-full">
+                                    <Input placeholder="Search..." className="pl-10" />
+                                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                                </div>
+                                <Button variant="outline" className="flex-shrink-0">
+                                    <FileSpreadsheet className="mr-2 h-4 w-4" />
+                                    Export
+                                </Button>
                             </div>
                             <div className="border rounded-lg overflow-hidden bg-white/30">
                                 <Table>
