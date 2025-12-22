@@ -28,6 +28,7 @@ export default function AddPurchasePage() {
     paymentStatus: 'Pending',
     hsnCode: '',
   });
+  const [partialAmount, setPartialAmount] = useState('');
 
   const [recentPurchases, setRecentPurchases] = useState([]);
   const [showGst, setShowGst] = useState(false);
@@ -56,7 +57,8 @@ export default function AddPurchasePage() {
   
   const handleAddPurchase = () => {
     if (newPurchase.productName && newPurchase.quantity && newPurchase.purchasePrice && newPurchase.date) {
-        const purchaseToAdd = { ...newPurchase, id: Date.now() };
+        const status = newPurchase.paymentStatus === 'Partially Paid' ? `Partially Paid (${partialAmount})` : newPurchase.paymentStatus;
+        const purchaseToAdd = { ...newPurchase, id: Date.now(), paymentStatus: status };
         setRecentPurchases([purchaseToAdd, ...recentPurchases].slice(0, 3));
         setNewPurchase({
             supplierId: '',
@@ -67,6 +69,7 @@ export default function AddPurchasePage() {
             paymentStatus: 'Pending',
             hsnCode: '',
         });
+        setPartialAmount('');
     }
   };
 
@@ -141,8 +144,15 @@ export default function AddPurchasePage() {
                             <RadioGroup name="paymentStatus" value={newPurchase.paymentStatus} onValueChange={(v) => handleRadioChange('paymentStatus', v)} className="flex items-center space-x-4 pt-2">
                                 <div className="flex items-center space-x-2"><RadioGroupItem value="Paid" id="status-paid" /><Label htmlFor="status-paid">Paid</Label></div>
                                 <div className="flex items-center space-x-2"><RadioGroupItem value="Pending" id="status-pending" /><Label htmlFor="status-pending">Pending</Label></div>
+                                <div className="flex items-center space-x-2"><RadioGroupItem value="Partially Paid" id="status-partially" /><Label htmlFor="status-partially">Partially Paid</Label></div>
                             </RadioGroup>
                         </div>
+                        {newPurchase.paymentStatus === 'Partially Paid' && (
+                            <div className="grid gap-2 animate-fade-in md:col-span-2">
+                                <Label htmlFor="partial-amount">Amount Paid</Label>
+                                <Input id="partial-amount" type="number" value={partialAmount} onChange={(e) => setPartialAmount(e.target.value)} placeholder="Enter amount paid" className="max-w-sm"/>
+                            </div>
+                        )}
                     </div>
                     <div className="flex justify-end mt-6">
                         <Button onClick={handleAddPurchase} size="lg">
