@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { ArrowLeft, Mail, MessageSquare } from 'lucide-react';
+import { ArrowLeft, Mail, MessageSquare, Sparkles } from 'lucide-react';
 import { useRouter } from 'next/router';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
@@ -72,6 +72,17 @@ export default function GstFilingPage() {
             </Button>
           </CardContent>
         </Card>
+
+        <Card className="bg-white/30 dark:bg-zinc-900/30 backdrop-blur-sm animate-fade-in-up border-dashed border-2 opacity-70" style={{ animationDelay: '300ms' }}>
+            <CardHeader>
+                <div className="flex items-center gap-4">
+                    <Sparkles className="h-6 w-6 text-purple-500"/>
+                    <CardTitle className="text-xl text-purple-700 dark:text-purple-400">Auto GST Filing (Coming Soon)</CardTitle>
+                </div>
+                <CardDescription>Our AI will automatically prepare and file your GST returns for you. This feature is under development.</CardDescription>
+            </CardHeader>
+        </Card>
+
       </div>
     </div>
   );
