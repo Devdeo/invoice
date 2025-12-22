@@ -3,10 +3,10 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Search, FileSpreadsheet } from 'lucide-react';
 import { useRouter } from 'next/router';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-
+import { Input } from '@/components/ui/input';
 
 const gstLedgerEntries = [
     { date: '2024-01-01', description: 'GST on Invoice #12', amount: -180.00, balance: -180.00 },
@@ -46,6 +46,16 @@ export default function GSTLedgerPage() {
                     </TabsList>
                     <TabsContent value="gst" className="mt-6">
                         <div className="grid gap-4">
+                             <div className="flex justify-end items-center gap-2 mb-4">
+                                <div className="relative w-full max-w-sm">
+                                    <Input placeholder="Search entries..." className="pl-10" />
+                                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                                </div>
+                                <Button variant="outline">
+                                    <FileSpreadsheet className="mr-2 h-4 w-4" />
+                                    Export as Excel
+                                </Button>
+                            </div>
                             <div className="border rounded-lg overflow-hidden bg-white/30">
                                 <Table>
                                     <TableHeader>

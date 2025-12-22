@@ -3,10 +3,11 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { ArrowLeft, Info } from 'lucide-react';
+import { ArrowLeft, Search, FileSpreadsheet } from 'lucide-react';
 import { useRouter } from 'next/router';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Input } from '@/components/ui/input';
 
 const customerLedgerData = {
     'Rahul Traders': [
@@ -54,15 +55,25 @@ export default function CustomerLedgerPage() {
                     </TabsList>
                     <TabsContent value="customer" className="mt-6">
                         <div className="grid gap-4">
-                            <div className="flex items-center gap-4">
+                            <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
                                 <Select value={selectedCustomer} onValueChange={setSelectedCustomer}>
-                                    <SelectTrigger className="w-[280px]">
+                                    <SelectTrigger className="w-full sm:w-[280px]">
                                         <SelectValue placeholder="Select a customer" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {customers.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
                                     </SelectContent>
                                 </Select>
+                                <div className="flex w-full sm:w-auto items-center gap-2">
+                                    <div className="relative w-full sm:w-auto">
+                                        <Input placeholder="Search..." className="pl-10" />
+                                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                                    </div>
+                                    <Button variant="outline" className="flex-shrink-0">
+                                        <FileSpreadsheet className="mr-2 h-4 w-4" />
+                                        Export
+                                    </Button>
+                                </div>
                             </div>
                             <div className="border rounded-lg overflow-hidden bg-white/30">
                                 <Table>
