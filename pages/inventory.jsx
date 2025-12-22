@@ -123,7 +123,7 @@ export default function InventoryPage() {
                                             <TableCell className="font-medium">{product.name}</TableCell>
                                             <TableCell>{product.unit}</TableCell>
                                             {showGst && <TableCell>{product.hsnCode}</TableCell>}
-                                            <TableCell>${product.price}</TableCell>
+                                            <TableCell>₹{product.price}</TableCell>
                                             <TableCell className="text-right">
                                                 <Button variant="ghost" size="icon" className="text-blue-500 hover:bg-blue-100 dark:hover:bg-blue-900/50">
                                                     <Pencil className="h-4 w-4" />
@@ -137,7 +137,7 @@ export default function InventoryPage() {
                                     {products.length === 0 && (
                                       <TableRow>
                                           <TableCell colSpan={showGst ? 5 : 4} className="p-8 text-center text-muted-foreground">
-                                              No products in inventory.
+                                              No products in inventory. Add your first product to see it here.
                                           </TableCell>
                                       </TableRow>
                                     )}

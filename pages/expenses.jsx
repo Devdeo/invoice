@@ -131,7 +131,7 @@ export default function ExpensesPage() {
                                             <TableRow key={expense.id} className="animate-fade-in" style={{animationDelay: `${expense.id % 10 * 100}ms`}}>
                                                 <TableCell>{new Date(expense.date).toLocaleDateString()}</TableCell>
                                                 <TableCell className="font-medium">{expense.name}</TableCell>
-                                                <TableCell>${parseFloat(expense.amount).toFixed(2)}</TableCell>
+                                                <TableCell>₹{parseFloat(expense.amount).toFixed(2)}</TableCell>
                                                 <TableCell>{expense.paymentMode}</TableCell>
                                                 <TableCell className="text-right">
                                                     <Button variant="ghost" size="icon" onClick={() => handleRemoveExpense(expense.id)} className="text-red-500 hover:bg-red-100">
@@ -143,7 +143,7 @@ export default function ExpensesPage() {
                                     ) : (
                                        <TableRow>
                                             <TableCell colSpan="5" className="p-8 text-center text-muted-foreground">
-                                                No expenses recorded yet.
+                                                No expenses recorded yet. Add one to see it here.
                                             </TableCell>
                                         </TableRow>
                                     )}

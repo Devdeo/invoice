@@ -77,12 +77,18 @@ export default function InvoicesPage() {
                                 <TableRow key={invoice.id}>
                                     <TableCell>{invoice.id}</TableCell>
                                     <TableCell>{invoice.customerName}</TableCell>
-                                    <TableCell>${invoice.amount.toFixed(2)}</TableCell>
+                                    <TableCell>₹{invoice.amount.toFixed(2)}</TableCell>
                                 </TableRow>
                             ))}
+                            {recentInvoices.length === 0 && (
+                                <TableRow>
+                                    <TableCell colSpan="3" className="p-8 text-center text-muted-foreground">
+                                        Your recent invoices will appear here.
+                                    </TableCell>
+                                </TableRow>
+                            )}
                         </TableBody>
                     </Table>
-                    {recentInvoices.length === 0 && <p className="text-center text-muted-foreground p-4">No recent invoices.</p>}
                 </CardContent>
             </Card>
 
@@ -105,9 +111,15 @@ export default function InvoicesPage() {
                                     <TableCell>{client.mobile}</TableCell>
                                 </TableRow>
                             ))}
+                            {recentClients.length === 0 && (
+                                <TableRow>
+                                    <TableCell colSpan="2" className="p-8 text-center text-muted-foreground">
+                                        Your recent clients will appear here.
+                                    </TableCell>
+                                </TableRow>
+                            )}
                         </TableBody>
                     </Table>
-                    {recentClients.length === 0 && <p className="text-center text-muted-foreground p-4">No recent clients.</p>}
                 </CardContent>
             </Card>
         </div>

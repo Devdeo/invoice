@@ -67,13 +67,15 @@ export default function SupplierListPage() {
                       </TableCell>
                   </TableRow>
                   ))}
+                  {suppliers.length === 0 && (
+                    <TableRow>
+                        <TableCell colSpan="4" className="p-8 text-center text-muted-foreground">
+                            No suppliers added yet. Add your first supplier to see them here.
+                        </TableCell>
+                    </TableRow>
+                  )}
                 </TableBody>
               </Table>
-               {suppliers.length === 0 && (
-                 <div className="p-8 text-center text-muted-foreground">
-                    No suppliers added yet.
-                 </div>
-                )}
             </div>
         </CardContent>
       </Card>

@@ -57,13 +57,15 @@ export default function PurchaseActivityLogPage() {
                       <TableCell>{log.details}</TableCell>
                     </TableRow>
                   ))}
+                  {logEntries.length === 0 && (
+                     <TableRow>
+                        <TableCell colSpan="3" className="p-8 text-center text-muted-foreground">
+                            Purchase and supplier activities will appear here.
+                        </TableCell>
+                    </TableRow>
+                  )}
                 </TableBody>
               </Table>
-              {logEntries.length === 0 && (
-                 <div className="p-8 text-center text-muted-foreground">
-                    Purchase and supplier activities will appear here.
-                 </div>
-              )}
             </div>
         </CardContent>
       </Card>

@@ -106,10 +106,16 @@ export default function AddSupplierPage() {
                                       <TableCell>{supplier.mobile}</TableCell>
                                   </TableRow>
                               ))}
+                              {recentlyAdded.length === 0 && (
+                                <TableRow>
+                                    <TableCell colSpan="2" className="p-8 text-center text-muted-foreground">
+                                        Newly added suppliers will appear here.
+                                    </TableCell>
+                                </TableRow>
+                              )}
                           </TableBody>
                       </Table>
                   </div>
-                  {recentlyAdded.length === 0 && <p className="text-center text-muted-foreground p-4">Newly added suppliers will appear here.</p>}
               </CardContent>
             </Card>
           </div>

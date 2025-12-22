@@ -139,7 +139,7 @@ export default function CreateInvoicePage() {
 
                     </CardContent>
                     <CardFooter className="flex justify-end">
-                    <Button size="lg" className="shadow-lg" onClick={handleSaveInvoice}>Save Invoice</Button>
+                    <Button size="lg" onClick={handleSaveInvoice}>Save Invoice</Button>
                     </CardFooter>
                 </Card>
             </div>
@@ -165,9 +165,9 @@ export default function CreateInvoicePage() {
                                             <TableRow key={invoice.id}>
                                                 <TableCell>{invoice.id}</TableCell>
                                                 <TableCell>{invoice.customerName}</TableCell>
-                                                <TableCell>${invoice.amount.toFixed(2)}</TableCell>
+                                                <TableCell>₹{invoice.amount.toFixed(2)}</TableCell>
                                                 <TableCell>
-                                                    <span className={`px-2 py-1 rounded-full text-xs ${invoice.status === 'Paid' ? 'bg-green-200 text-green-800' : 'bg-yellow-200 text-yellow-800'}`}>
+                                                    <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${invoice.status === 'Paid' ? 'bg-green-200 text-green-900 dark:bg-green-800/50 dark:text-green-200' : 'bg-yellow-200 text-yellow-900 dark:bg-yellow-800/50 dark:text-yellow-200'}`}>
                                                         {invoice.status}
                                                     </span>
                                                 </TableCell>

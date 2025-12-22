@@ -64,9 +64,9 @@ export default function MyInvoicesPage() {
                         <TableCell className="font-medium">{invoice.id}</TableCell>
                         <TableCell>{invoice.customerName}</TableCell>
                         <TableCell>{new Date(invoice.date).toLocaleDateString()}</TableCell>
-                        <TableCell>${invoice.amount.toFixed(2)}</TableCell>
+                        <TableCell>₹{invoice.amount.toFixed(2)}</TableCell>
                         <TableCell>
-                            <span className={`px-2 py-1 rounded-full text-xs ${invoice.status === 'Paid' ? 'bg-green-200 text-green-800' : 'bg-yellow-200 text-yellow-800'}`}>
+                            <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${invoice.status === 'Paid' ? 'bg-green-200 text-green-900 dark:bg-green-800/50 dark:text-green-200' : 'bg-yellow-200 text-yellow-900 dark:bg-yellow-800/50 dark:text-yellow-200'}`}>
                                 {invoice.status}
                             </span>
                         </TableCell>
@@ -77,13 +77,15 @@ export default function MyInvoicesPage() {
                         </TableCell>
                     </TableRow>
                   ))}
+                  {invoices.length === 0 && (
+                     <TableRow>
+                        <TableCell colSpan="6" className="p-8 text-center text-muted-foreground">
+                            No invoices created yet. Create your first one to see it here.
+                        </TableCell>
+                    </TableRow>
+                  )}
                 </TableBody>
               </Table>
-               {invoices.length === 0 && (
-                 <div className="p-8 text-center text-muted-foreground">
-                    No invoices created yet.
-                 </div>
-                )}
             </div>
         </CardContent>
       </Card>

@@ -78,12 +78,18 @@ export default function PurchasePage() {
                             {recentPurchases.map(p => (
                                 <TableRow key={p.id}>
                                     <TableCell>{p.productName} (x{p.quantity})</TableCell>
-                                    <TableCell>${p.amount.toFixed(2)}</TableCell>
+                                    <TableCell>₹{p.amount.toFixed(2)}</TableCell>
                                 </TableRow>
                             ))}
+                             {recentPurchases.length === 0 && (
+                                <TableRow>
+                                    <TableCell colSpan="2" className="p-8 text-center text-muted-foreground">
+                                        No recent purchases.
+                                    </TableCell>
+                                </TableRow>
+                             )}
                         </TableBody>
                     </Table>
-                    {recentPurchases.length === 0 && <p className="text-center text-muted-foreground p-4">No recent purchases.</p>}
                 </CardContent>
             </Card>
 
@@ -106,9 +112,15 @@ export default function PurchasePage() {
                                     <TableCell>{s.mobile}</TableCell>
                                 </TableRow>
                             ))}
+                            {recentSuppliers.length === 0 && (
+                                <TableRow>
+                                    <TableCell colSpan="2" className="p-8 text-center text-muted-foreground">
+                                        No recent suppliers.
+                                    </TableCell>
+                                </TableRow>
+                            )}
                         </TableBody>
                     </Table>
-                    {recentSuppliers.length === 0 && <p className="text-center text-muted-foreground p-4">No recent suppliers.</p>}
                 </CardContent>
             </Card>
         </div>

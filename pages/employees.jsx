@@ -102,7 +102,7 @@ export default function EmployeesPage() {
                             {recentSalaries.map(sal => (
                                 <TableRow key={sal.id}>
                                     <TableCell>{sal.name}</TableCell>
-                                    <TableCell>${sal.amount.toFixed(2)}</TableCell>
+                                    <TableCell>₹{sal.amount.toFixed(2)}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
@@ -127,7 +127,7 @@ export default function EmployeesPage() {
                                 <TableRow key={att.id}>
                                     <TableCell>{att.name}</TableCell>
                                      <TableCell>
-                                        <span className={`px-2 py-1 rounded-full text-xs ${att.status === 'Present' ? 'bg-green-200 text-green-800' : 'bg-red-200 text-red-800'}`}>
+                                        <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${att.status === 'Present' ? 'bg-green-200 text-green-900 dark:bg-green-800/50 dark:text-green-200' : 'bg-red-200 text-red-900 dark:bg-red-800/50 dark:text-red-200'}`}>
                                             {att.status}
                                         </span>
                                     </TableCell>

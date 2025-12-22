@@ -61,13 +61,15 @@ export default function ActivityLogPage() {
                       <TableCell>{log.details}</TableCell>
                     </TableRow>
                   ))}
+                   {logEntries.length === 0 && (
+                     <TableRow>
+                        <TableCell colSpan="4" className="p-8 text-center text-muted-foreground">
+                            Employee activities will appear here once they are recorded.
+                        </TableCell>
+                    </TableRow>
+                  )}
                 </TableBody>
               </Table>
-              {logEntries.length === 0 && (
-                 <div className="p-8 text-center text-muted-foreground">
-                    Employee activities will appear here.
-                 </div>
-              )}
             </div>
         </CardContent>
       </Card>

@@ -62,9 +62,9 @@ export default function PurchaseHistoryPage() {
                     <TableRow key={p.id}>
                         <TableCell>{p.productName} (x{p.quantity})</TableCell>
                         <TableCell>{new Date(p.date).toLocaleDateString()}</TableCell>
-                        <TableCell>${(parseFloat(p.purchasePrice) * p.quantity).toFixed(2)}</TableCell>
+                        <TableCell>₹{(parseFloat(p.purchasePrice) * p.quantity).toFixed(2)}</TableCell>
                         <TableCell>
-                            <span className={`px-2 py-1 rounded-full text-xs ${p.paymentStatus === 'Paid' ? 'bg-green-200 text-green-800' : 'bg-yellow-200 text-yellow-800'}`}>
+                            <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${p.paymentStatus === 'Paid' ? 'bg-green-200 text-green-900 dark:bg-green-800/50 dark:text-green-200' : 'bg-yellow-200 text-yellow-900 dark:bg-yellow-800/50 dark:text-yellow-200'}`}>
                                 {p.paymentStatus}
                             </span>
                         </TableCell>
@@ -75,13 +75,15 @@ export default function PurchaseHistoryPage() {
                         </TableCell>
                     </TableRow>
                   ))}
+                  {purchases.length === 0 && (
+                     <TableRow>
+                        <TableCell colSpan="5" className="p-8 text-center text-muted-foreground">
+                            No purchase history yet. Add a purchase to see it here.
+                        </TableCell>
+                    </TableRow>
+                  )}
                 </TableBody>
               </Table>
-               {purchases.length === 0 && (
-                 <div className="p-8 text-center text-muted-foreground">
-                    No purchase history yet.
-                 </div>
-                )}
             </div>
         </CardContent>
       </Card>

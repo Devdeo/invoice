@@ -69,13 +69,15 @@ export default function ClientListPage() {
                       </TableCell>
                   </TableRow>
                   ))}
+                  {clients.length === 0 && (
+                     <TableRow>
+                        <TableCell colSpan="5" className="p-8 text-center text-muted-foreground">
+                           No clients added yet. Add your first client to see them here.
+                        </TableCell>
+                    </TableRow>
+                  )}
                 </TableBody>
               </Table>
-               {clients.length === 0 && (
-                 <div className="p-8 text-center text-muted-foreground">
-                    No clients added yet.
-                 </div>
-                )}
             </div>
         </CardContent>
       </Card>

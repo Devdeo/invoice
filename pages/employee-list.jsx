@@ -75,13 +75,15 @@ export default function EmployeeListPage() {
                       </TableCell>
                   </TableRow>
                   ))}
+                  {employees.length === 0 && (
+                     <TableRow>
+                        <TableCell colSpan="6" className="p-8 text-center text-muted-foreground">
+                            No employees added yet. Add an employee to get started.
+                        </TableCell>
+                    </TableRow>
+                  )}
                 </TableBody>
               </Table>
-               {employees.length === 0 && (
-                 <div className="p-8 text-center text-muted-foreground">
-                    No employees added yet.
-                 </div>
-                )}
             </div>
         </CardContent>
       </Card>
