@@ -10,7 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { PlusCircle, Trash2, Search, FileSpreadsheet, ArrowLeft } from 'lucide-react';
 import { useRouter } from 'next/router';
 
-const expenseTypes = ['Rent', 'Light bill', 'Tea', 'Petrol'];
+const expenseTypes = ['Rent', 'Light bill', 'Tea', 'Petrol', 'Other'];
 
 export default function ExpensesPage() {
     const router = useRouter();
@@ -21,6 +21,7 @@ export default function ExpensesPage() {
         amount: '',
         paymentMode: 'Cash',
         notes: '',
+        customName: ''
     });
 
     const handleInputChange = (e) => {
@@ -37,9 +38,10 @@ export default function ExpensesPage() {
     };
 
     const handleAddExpense = () => {
-        if (newExpense.name && newExpense.date && newExpense.amount) {
-            setExpenses([...expenses, { ...newExpense, id: Date.now() }]);
-            setNewExpense({ name: '', date: '', amount: '', paymentMode: 'Cash', notes: '' });
+        const expenseName = newExpense.name === 'Other' ? newExpense.customName : newExpense.name;
+        if (expenseName && newExpense.date && newExpense.amount) {
+            setExpenses([...expenses, { ...newExpense, id: Date.now(), name: expenseName }]);
+            setNewExpense({ name: '', date: '', amount: '', paymentMode: 'Cash', notes: '', customName: '' });
         }
     };
     
@@ -78,6 +80,12 @@ export default function ExpensesPage() {
                                     </SelectContent>
                                 </Select>
                             </div>
+                            {newExpense.name === 'Other' && (
+                                <div className="grid gap-2 animate-fade-in">
+                                    <Label htmlFor="custom-expense-name">Custom Expense Name</Label>
+                                    <Input id="custom-expense-name" name="customName" value={newExpense.customName} onChange={handleInputChange} placeholder="Enter expense name" />
+                                </div>
+                            )}
                             <div className="grid gap-2">
                                 <Label htmlFor="date">Date</Label>
                                 <Input id="date" name="date" type="date" value={newExpense.date} onChange={handleInputChange} />
