@@ -3,12 +3,14 @@ import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { UserPlus, Users, FileText, ArrowLeft } from 'lucide-react';
+import { UserPlus, Users, FileText, ArrowLeft, Wallet, CalendarCheck } from 'lucide-react';
 import { useRouter } from 'next/router';
 
 const employeeActions = [
   { label: 'Add New Employee', icon: UserPlus, path: '/add-employee' },
   { label: 'Employee List', icon: Users, path: '/employee-list' },
+  { label: 'Salary Management', icon: Wallet, path: '/salary-management' },
+  { label: 'Attendance', icon: CalendarCheck, path: '/attendance' },
   { label: 'Activity Log', icon: FileText, path: '/activity-log' },
 ];
 

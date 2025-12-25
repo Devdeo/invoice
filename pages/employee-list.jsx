@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input';
 export default function EmployeeListPage() {
   const router = useRouter();
   const [employees, setEmployees] = useState([
-    { id: 1, name: 'John Doe', mobile: '1234567890', role: 'billing' }
+    { id: 1, name: 'John Doe', mobile: '1234567890', role: 'billing', salaryType: 'monthly', salaryAmount: 25000 }
   ]);
   
   const handleRemoveEmployee = (id) => {
@@ -19,7 +19,7 @@ export default function EmployeeListPage() {
 
   return (
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
-      <Card className="w-full max-w-4xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
+      <Card className="w-full max-w-6xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
         <CardHeader>
            <div className="relative flex items-center justify-center">
                 <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
@@ -48,8 +48,10 @@ export default function EmployeeListPage() {
                     <TableHead>Name</TableHead>
                     <TableHead>Mobile</TableHead>
                     <TableHead>Role</TableHead>
-                    <TableHead>Attendance</TableHead>
+                    <TableHead>Salary Type</TableHead>
                     <TableHead>Salary</TableHead>
+                    <TableHead>Attendance</TableHead>
+                    <TableHead>Pay Salary</TableHead>
                     <TableHead className="text-right">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -59,6 +61,8 @@ export default function EmployeeListPage() {
                       <TableCell className="font-medium">{employee.name}</TableCell>
                       <TableCell>{employee.mobile}</TableCell>
                       <TableCell className="capitalize">{employee.role}</TableCell>
+                      <TableCell className="capitalize">{employee.salaryType}</TableCell>
+                      <TableCell>₹{employee.salaryAmount.toLocaleString()}</TableCell>
                       <TableCell>
                         <Button variant="outline" size="sm">Mark</Button>
                       </TableCell>
@@ -77,7 +81,7 @@ export default function EmployeeListPage() {
                   ))}
                   {employees.length === 0 && (
                      <TableRow>
-                        <TableCell colSpan="6" className="p-8 text-center text-muted-foreground">
+                        <TableCell colSpan="8" className="p-8 text-center text-muted-foreground">
                             No employees added yet. Add an employee to get started.
                         </TableCell>
                     </TableRow>

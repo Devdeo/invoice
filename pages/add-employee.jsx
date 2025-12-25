@@ -8,6 +8,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { PlusCircle, ArrowLeft } from 'lucide-react';
 import { useRouter } from 'next/router';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 
 export default function AddEmployeePage() {
@@ -17,6 +18,8 @@ export default function AddEmployeePage() {
     mobile: '',
     role: 'billing',
     pin: '',
+    salaryType: 'monthly',
+    salaryAmount: '',
   });
   const [recentlyAdded, setRecentlyAdded] = useState([]);
 
@@ -30,12 +33,16 @@ export default function AddEmployeePage() {
     setNewEmployee({ ...newEmployee, [name]: value });
   };
 
+   const handleSelectChange = (name, value) => {
+    setNewEmployee({ ...newEmployee, [name]: value });
+  };
+
   const handleAddEmployee = () => {
     if (newEmployee.name && newEmployee.mobile && newEmployee.pin) {
       console.log("Adding employee:", newEmployee);
       const employeeToAdd = { ...newEmployee, id: Date.now() };
       setRecentlyAdded([employeeToAdd, ...recentlyAdded].slice(0, 3));
-      setNewEmployee({ name: '', mobile: '', role: 'billing', pin: '' });
+      setNewEmployee({ name: '', mobile: '', role: 'billing', pin: '', salaryType: 'monthly', salaryAmount: '' });
     }
   };
 
@@ -75,6 +82,22 @@ export default function AddEmployeePage() {
                     <div className="grid gap-2">
                       <Label htmlFor="login-pin">Login PIN (4-digit)</Label>
                       <Input id="login-pin" name="pin" type="password" value={newEmployee.pin} onChange={handleInputChange} placeholder="Enter PIN" maxLength="4"/>
+                    </div>
+                     <div className="grid gap-2">
+                        <Label htmlFor="salary-type">Salary Type</Label>
+                        <Select onValueChange={(v) => handleSelectChange('salaryType', v)} value={newEmployee.salaryType}>
+                            <SelectTrigger id="salary-type">
+                                <SelectValue placeholder="Select type" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="monthly">Monthly</SelectItem>
+                                <SelectItem value="daily">Daily</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                     <div className="grid gap-2">
+                      <Label htmlFor="salary-amount">Salary Amount</Label>
+                      <Input id="salary-amount" name="salaryAmount" type="number" value={newEmployee.salaryAmount} onChange={handleInputChange} placeholder="0.00" />
                     </div>
                   </div>
                   <div className="flex justify-end mt-6">
