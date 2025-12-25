@@ -18,8 +18,13 @@ export default function MyInvoicesPage() {
     ]);
   }, []);
 
-  const handleRemoveInvoice = (id) => {
+  const handleRemoveInvoice = (e, id) => {
+    e.stopPropagation(); // Prevent row click from firing
     setInvoices(invoices.filter(p => p.id !== id));
+  };
+
+  const handleViewInvoice = () => {
+    router.push('/invoice-template');
   };
 
   return (
@@ -60,7 +65,7 @@ export default function MyInvoicesPage() {
                 </TableHeader>
                 <TableBody>
                   {invoices.map((invoice) => (
-                    <TableRow key={invoice.id}>
+                    <TableRow key={invoice.id} onClick={handleViewInvoice} className="cursor-pointer">
                         <TableCell className="font-medium">{invoice.id}</TableCell>
                         <TableCell>{invoice.customerName}</TableCell>
                         <TableCell>{new Date(invoice.date).toLocaleDateString()}</TableCell>
@@ -71,7 +76,7 @@ export default function MyInvoicesPage() {
                             </span>
                         </TableCell>
                         <TableCell className="text-right">
-                            <Button variant="ghost" size="icon" onClick={() => handleRemoveInvoice(invoice.id)} className="text-red-500 hover:bg-red-100">
+                            <Button variant="ghost" size="icon" onClick={(e) => handleRemoveInvoice(e, invoice.id)} className="text-red-500 hover:bg-red-100">
                                 <Trash2 className="h-4 w-4" />
                             </Button>
                         </TableCell>
