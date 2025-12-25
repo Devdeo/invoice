@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -16,9 +16,15 @@ export default function AddSupplierPage() {
     name: '',
     mobile: '',
     address: '',
+    gstin: '',
   });
   const [recentlyAdded, setRecentlyAdded] = useState([]);
+  const [showGst, setShowGst] = useState(false);
 
+  useEffect(() => {
+    const gstStatus = localStorage.getItem('hasGst');
+    setShowGst(gstStatus === 'yes');
+  }, []);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -29,7 +35,7 @@ export default function AddSupplierPage() {
     if (newSupplier.name && newSupplier.mobile) {
       const supplierToAdd = { ...newSupplier, id: Date.now() };
       setRecentlyAdded([supplierToAdd, ...recentlyAdded].slice(0, 3));
-      setNewSupplier({ name: '', mobile: '', address: '' });
+      setNewSupplier({ name: '', mobile: '', address: '', gstin: '' });
       if (fromPurchase) {
         router.push('/add-purchase');
       }
@@ -75,6 +81,12 @@ export default function AddSupplierPage() {
                         <Label htmlFor="address">Address</Label>
                         <Input id="address" name="address" value={newSupplier.address} onChange={handleInputChange} placeholder="Enter address" />
                       </div>
+                       {showGst && (
+                        <div className="grid gap-2">
+                          <Label htmlFor="gstin">GSTIN <span className="text-muted-foreground">(Optional)</span></Label>
+                          <Input id="gstin" name="gstin" value={newSupplier.gstin} onChange={handleInputChange} placeholder="Enter GSTIN" />
+                        </div>
+                        )}
                     </div>
                     <div className="flex justify-end mt-6">
                       <Button onClick={handleAddSupplier} size="lg">
