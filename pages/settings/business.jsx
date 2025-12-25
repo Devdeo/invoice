@@ -11,7 +11,7 @@ export default function BusinessSettingsPage() {
     return (
         <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
             <header className="py-4 mb-8 text-center w-full max-w-2xl relative">
-                <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.push('/settings')}>
+                <Button variant="ghost" size="icon" className="absolute left-0 top-1/2 -translate-y-1/2" onClick={() => router.push('/settings')}>
                     <ArrowLeft className="h-6 w-6" />
                 </Button>
                 <h1 className="text-3xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
@@ -19,10 +19,10 @@ export default function BusinessSettingsPage() {
                 </h1>
             </header>
             <div className="w-full max-w-2xl">
-                <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
+                <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
                     <CardHeader>
                         <div className="flex items-center gap-4">
-                            <Building className="h-6 w-6 text-purple-600"/>
+                            <Building className="h-6 w-6 text-primary"/>
                             <div>
                                 <CardTitle className="text-xl">Business Profile</CardTitle>
                                 <CardDescription>Update your business profile and branding.</CardDescription>
@@ -52,9 +52,12 @@ export default function BusinessSettingsPage() {
                         </div>
                         <div className="grid gap-2">
                             <Label>Logo</Label>
-                            <Button variant="outline" className="w-full justify-start text-left font-normal">
-                                <Upload className="mr-2 h-4 w-4"/>
-                                Upload Logo
+                            <Button variant="outline" asChild className="w-full justify-start text-left font-normal">
+                                <label htmlFor="logo-upload" className="cursor-pointer">
+                                  <Upload className="mr-2 h-4 w-4"/>
+                                  Upload Logo
+                                  <input id="logo-upload" type="file" className="sr-only" />
+                                </label>
                             </Button>
                         </div>
                         <div className="border-t pt-6 grid gap-6">

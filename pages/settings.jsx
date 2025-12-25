@@ -49,7 +49,7 @@ export default function SettingsPage() {
   return (
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
         <header className="py-4 mb-8 text-center w-full max-w-2xl relative">
-            <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
+            <Button variant="ghost" size="icon" className="absolute left-0 top-1/2 -translate-y-1/2" onClick={() => router.back()}>
                 <ArrowLeft className="h-6 w-6" />
             </Button>
             <h1 className="text-4xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
@@ -63,12 +63,12 @@ export default function SettingsPage() {
              <Card 
                 key={option.title}
                 onClick={() => router.push(option.path)}
-                className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm hover:bg-white/70 dark:hover:bg-zinc-900/70 transition-all cursor-pointer animate-fade-in-up"
+                className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm hover:bg-white/70 dark:hover:bg-zinc-900/70 transition-all cursor-pointer rounded-xl shadow-lg animate-fade-in-up"
                 style={{animationDelay: `${index * 100}ms`}}
             >
                 <CardContent className="p-4 flex items-center justify-between">
                     <div className="flex items-center gap-4">
-                        <option.icon className="h-6 w-6 text-purple-600"/>
+                        <option.icon className="h-6 w-6 text-primary"/>
                         <div>
                             <h3 className="text-lg font-semibold">{option.title}</h3>
                             <p className="text-sm text-muted-foreground">{option.description}</p>

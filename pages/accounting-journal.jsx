@@ -1,4 +1,5 @@
 'use client';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -12,7 +13,6 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { useState } from 'react';
 
 const journalEntries = [
     { date: '2024-01-01', type: 'Invoice', from: 'Customer A', to: 'Sales', amount: 1000.00 },
@@ -28,7 +28,7 @@ export default function AccountingJournalPage() {
 
   return (
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
-      <Card className="w-full max-w-4xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
+      <Card className="w-full max-w-4xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
         <CardHeader>
            <div className="relative flex items-center justify-center">
                 <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
@@ -79,13 +79,13 @@ export default function AccountingJournalPage() {
                         <Input placeholder="Search entries..." className="pl-10 pr-4 py-2" />
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                     </div>
-                    <Button variant="outline" className="flex-shrink-0">
+                    <Button variant="outline">
                         <FileSpreadsheet className="mr-2 h-4 w-4" />
-                        Export
+                        Export as Excel
                     </Button>
                 </div>
             </div>
-            <div className="border rounded-lg overflow-hidden bg-white/30">
+            <div className="border rounded-lg overflow-hidden bg-white/30 dark:bg-zinc-800/30">
               <Table>
                 <TableHeader>
                   <TableRow>

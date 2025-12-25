@@ -29,7 +29,7 @@ export default function MyInvoicesPage() {
 
   return (
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
-      <Card className="w-full max-w-4xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
+      <Card className="w-full max-w-4xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
         <CardHeader>
            <div className="relative flex items-center justify-center">
                 <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
@@ -51,7 +51,7 @@ export default function MyInvoicesPage() {
                     Export as Excel
                 </Button>
             </div>
-            <div className="border rounded-lg overflow-hidden bg-white/30">
+            <div className="border rounded-lg overflow-hidden bg-white/30 dark:bg-zinc-800/30">
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -65,13 +65,13 @@ export default function MyInvoicesPage() {
                 </TableHeader>
                 <TableBody>
                   {invoices.map((invoice) => (
-                    <TableRow key={invoice.id} onClick={handleViewInvoice} className="cursor-pointer">
+                    <TableRow key={invoice.id} onClick={handleViewInvoice} className="cursor-pointer hover:bg-muted/50">
                         <TableCell className="font-medium">{invoice.id}</TableCell>
                         <TableCell>{invoice.customerName}</TableCell>
                         <TableCell>{new Date(invoice.date).toLocaleDateString()}</TableCell>
                         <TableCell>₹{invoice.amount.toFixed(2)}</TableCell>
                         <TableCell>
-                            <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${invoice.status === 'Paid' ? 'bg-green-200 text-green-900 dark:bg-green-800/50 dark:text-green-200' : 'bg-yellow-200 text-yellow-900 dark:bg-yellow-800/50 dark:text-yellow-200'}`}>
+                            <span className={`px-3 py-1 rounded-full text-xs font-bold ${invoice.status === 'Paid' ? 'bg-green-200 text-green-900 dark:bg-green-800/50 dark:text-green-200' : 'bg-yellow-200 text-yellow-900 dark:bg-yellow-800/50 dark:text-yellow-200'}`}>
                                 {invoice.status}
                             </span>
                         </TableCell>

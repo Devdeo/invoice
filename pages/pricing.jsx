@@ -82,12 +82,12 @@ export default function PricingPage() {
         <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
           {pricingPlans.map((plan, index) => (
             <div key={plan.name} className="w-full animate-fade-in-up" style={{animationDelay: `${index * 150}ms`}}>
-              <Card className={`bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm border-2 ${plan.popular ? 'border-purple-500 shadow-purple-500/20' : 'border-transparent'} shadow-xl rounded-2xl flex flex-col h-full`}>
+              <Card className={`bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm border-2 ${plan.popular ? 'border-primary shadow-primary/20' : 'border-transparent'} shadow-xl rounded-2xl flex flex-col h-full`}>
                 {plan.popular && (
-                  <div className="bg-purple-600 text-white text-xs font-bold text-center py-1 rounded-t-xl tracking-wider">MOST POPULAR</div>
+                  <div className="bg-primary text-primary-foreground text-xs font-bold text-center py-1 rounded-t-xl tracking-wider">MOST POPULAR</div>
                 )}
                 <CardHeader className="items-center text-center">
-                  <CardTitle className="text-2xl font-bold text-purple-800 dark:text-purple-300">
+                  <CardTitle className="text-2xl font-bold text-primary dark:text-primary-foreground">
                     {plan.name}
                   </CardTitle>
                    <p className="text-muted-foreground text-sm h-10">{plan.description}</p>
@@ -115,7 +115,7 @@ export default function PricingPage() {
                     </div>
                 </CardContent>
                 <CardFooter className="flex flex-col">
-                  <Button size="lg" className="w-full shadow-lg mt-4" onClick={handleSelectPlan}>
+                  <Button size="lg" className="w-full mt-4" variant={plan.popular ? 'default' : 'outline'} onClick={handleSelectPlan}>
                     Select Plan
                   </Button>
                 </CardFooter>

@@ -92,7 +92,7 @@ module.exports = {
         "fade-in": "fade-in 0.5s ease-out forwards",
         "fade-in-down": "fade-in-down 0.5s ease-out forwards",
         "fade-in-up": "fade-in-up 0.5s ease-out forwards",
-        "gradient-animation": "gradient-animation 15s ease infinite",
+        "gradient-animation": "gradient-animation 30s ease infinite",
       },
     },
   },

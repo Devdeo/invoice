@@ -14,7 +14,7 @@ export default function BankDetailsPage() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-4 animate-fade-in-down">
-      <Card className="w-full max-w-lg bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
+      <Card className="w-full max-w-lg bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
         <CardHeader>
           <CardTitle className="text-2xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
             Bank Account Details
@@ -38,7 +38,7 @@ export default function BankDetailsPage() {
               <Label htmlFor="verify-account-number">Verify Account Number</Label>
               <Input id="verify-account-number" type="password" placeholder="Re-enter your account number" />
             </div>
-            <Button type="submit" size="lg" className="w-full shadow-lg mt-4">
+            <Button type="submit" size="lg" className="w-full mt-4">
               Next
             </Button>
           </form>

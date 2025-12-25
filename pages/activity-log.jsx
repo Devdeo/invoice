@@ -30,7 +30,7 @@ export default function ActivityLogPage() {
 
   return (
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
-       <Card className="w-full max-w-4xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
+       <Card className="w-full max-w-4xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
         <CardHeader>
            <div className="relative flex items-center justify-center">
                 <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
@@ -42,7 +42,7 @@ export default function ActivityLogPage() {
             </div>
         </CardHeader>
         <CardContent>
-            <div className="border rounded-lg overflow-hidden bg-white/30">
+            <div className="border rounded-lg overflow-hidden bg-white/30 dark:bg-zinc-800/30">
               <Table>
                 <TableHeader>
                   <TableRow>

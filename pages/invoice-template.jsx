@@ -33,7 +33,7 @@ export default function InvoiceTemplatePage() {
   };
 
   return (
-    <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in bg-gray-100 dark:bg-gray-800">
+    <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in bg-muted/40 dark:bg-muted/20">
         <div className="w-full max-w-4xl flex justify-between items-center mb-6">
              <Button variant="ghost" size="icon" onClick={() => router.back()}>
                 <ArrowLeft className="h-6 w-6" />
@@ -53,7 +53,7 @@ export default function InvoiceTemplatePage() {
               <p className="text-sm text-muted-foreground">{invoice.business.address}</p>
             </div>
             <div className="text-right">
-              <h1 className="text-4xl font-bold text-purple-600 tracking-tight">INVOICE</h1>
+              <h1 className="text-4xl font-bold text-primary tracking-tight">INVOICE</h1>
               <p className="text-muted-foreground mt-1"># {invoice.id}</p>
             </div>
           </header>
@@ -73,7 +73,7 @@ export default function InvoiceTemplatePage() {
           <section className="mb-12">
             <div className="border rounded-lg overflow-hidden">
                 <Table>
-                    <TableHeader className="bg-gray-50 dark:bg-zinc-800">
+                    <TableHeader className="bg-muted/50">
                     <TableRow>
                         <TableHead className="w-[60%]">Description</TableHead>
                         <TableHead className="text-center">Quantity</TableHead>
@@ -108,7 +108,7 @@ export default function InvoiceTemplatePage() {
                  <div className="border-t my-2"></div>
                 <div className="flex justify-between font-bold text-lg">
                     <span>Total</span>
-                    <span className="font-mono">₹{invoice.total.toFixed(2)}</span>
+                    <span className="font-mono text-primary">₹{invoice.total.toFixed(2)}</span>
                 </div>
             </div>
           </section>
@@ -116,11 +116,10 @@ export default function InvoiceTemplatePage() {
           <footer className="text-center text-muted-foreground text-sm border-t pt-8">
             <p className="font-semibold mb-2">Terms & Conditions</p>
             <p>{invoice.terms}</p>
-            <p className="mt-4 font-bold text-lg text-purple-700">Thank you for your business!</p>
+            <p className="mt-4 font-bold text-lg text-primary">Thank you for your business!</p>
           </footer>
         </CardContent>
       </Card>
     </div>
   );
 }
-

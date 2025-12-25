@@ -14,7 +14,7 @@ export default function GstFilingPage() {
   return (
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
       <header className="py-4 mb-8 text-center w-full max-w-2xl relative">
-        <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
+        <Button variant="ghost" size="icon" className="absolute left-0 top-1/2 -translate-y-1/2" onClick={() => router.back()}>
           <ArrowLeft className="h-6 w-6" />
         </Button>
         <h1 className="text-4xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
@@ -24,7 +24,7 @@ export default function GstFilingPage() {
       </header>
       
       <div className="w-full max-w-2xl grid gap-8">
-        <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm animate-fade-in-up">
+        <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg animate-fade-in-up">
             <CardHeader>
                 <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Select Filing Period</CardTitle>
             </CardHeader>
@@ -35,7 +35,7 @@ export default function GstFilingPage() {
                         <Label
                             htmlFor="monthly"
                             className={`flex items-center justify-center rounded-md border-2 p-4 text-center cursor-pointer h-full ${
-                                filingPeriod === 'monthly' ? 'border-purple-500 bg-purple-100 dark:bg-purple-900/50 text-purple-900 dark:text-purple-200' : 'border-gray-200 dark:border-zinc-700'
+                                filingPeriod === 'monthly' ? 'border-primary bg-primary/10 text-primary-foreground' : 'border-border'
                             }`}
                         >
                             <span className="font-semibold">Monthly</span>
@@ -46,7 +46,7 @@ export default function GstFilingPage() {
                         <Label
                             htmlFor="quarterly"
                             className={`flex items-center justify-center rounded-md border-2 p-4 text-center cursor-pointer h-full ${
-                                filingPeriod === 'quarterly' ? 'border-purple-500 bg-purple-100 dark:bg-purple-900/50 text-purple-900 dark:text-purple-200' : 'border-gray-200 dark:border-zinc-700'
+                                filingPeriod === 'quarterly' ? 'border-primary bg-primary/10 text-primary-foreground' : 'border-border'
                             }`}
                         >
                             <span className="font-semibold">Quarterly</span>
@@ -56,7 +56,7 @@ export default function GstFilingPage() {
             </CardContent>
         </Card>
         
-        <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm animate-fade-in-up" style={{ animationDelay: '150ms' }}>
+        <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg animate-fade-in-up" style={{ animationDelay: '150ms' }}>
           <CardHeader>
             <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Chat with our CA</CardTitle>
             <CardDescription>Your GSTR-1 and GSTR-3B reports for the selected period will be generated and shared.</CardDescription>
@@ -73,7 +73,7 @@ export default function GstFilingPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white/30 dark:bg-zinc-900/30 backdrop-blur-sm animate-fade-in-up border-dashed border-2 opacity-70" style={{ animationDelay: '300ms' }}>
+        <Card className="bg-white/30 dark:bg-zinc-900/30 backdrop-blur-sm animate-fade-in-up border-dashed border-2 opacity-70 rounded-xl" style={{ animationDelay: '300ms' }}>
             <CardHeader>
                 <div className="flex items-center gap-4">
                     <Sparkles className="h-6 w-6 text-purple-500"/>

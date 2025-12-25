@@ -93,7 +93,7 @@ export default function CreateInvoicePage() {
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
         <div className="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div className="lg:col-span-2">
-                <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
+                <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
                     <CardHeader>
                     <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
                         Create New Invoice
@@ -122,7 +122,7 @@ export default function CreateInvoicePage() {
                         </div>
                         <div className="grid gap-2">
                           <Label>Payment Status</Label>
-                          <RadioGroup value={paymentStatus} onValueChange={setPaymentStatus} className="flex items-center space-x-4 pt-2">
+                          <RadioGroup value={paymentStatus} onValueChange={setPaymentStatus} className="flex items-center flex-wrap gap-4 pt-2">
                             <div className="flex items-center space-x-2"><RadioGroupItem value="Draft" id="status-draft" /><Label htmlFor="status-draft">Draft</Label></div>
                             <div className="flex items-center space-x-2"><RadioGroupItem value="Paid" id="status-paid" /><Label htmlFor="status-paid">Paid</Label></div>
                             <div className="flex items-center space-x-2"><RadioGroupItem value="Pending" id="status-pending" /><Label htmlFor="status-pending">Pending</Label></div>
@@ -139,15 +139,15 @@ export default function CreateInvoicePage() {
                     )}
                     
                     <div>
-                        <h3 className="text-lg font-semibold mb-4 text-purple-800">Items</h3>
+                        <h3 className="text-lg font-semibold mb-4 text-purple-800 dark:text-purple-300">Items</h3>
                         <div className="grid gap-6">
                             {items.map((item, index) => (
-                                <div key={index} className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end p-4 rounded-lg border bg-white/30 animate-fade-in-up" style={{animationDelay: `${index * 100}ms`}}>
+                                <div key={index} className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end p-4 rounded-lg border bg-white/30 dark:bg-zinc-800/30 animate-fade-in-up" style={{animationDelay: `${index * 100}ms`}}>
                                     <div className="grid gap-2 col-span-12 md:col-span-7">
                                         <Label htmlFor={`item-name-${index}`}>Item Name</Label>
                                         <Select onValueChange={(value) => handleItemSelect(index, value)} value={item.itemName}>
                                             <SelectTrigger id={`item-name-${index}`}>
-                                                <SelectValue placeholder="Select an item" />
+                                                <SelectValue placeholder="Select an item or service" />
                                             </SelectTrigger>
                                             <SelectContent>
                                                 {inventoryProducts.map(p => <SelectItem key={p.name} value={p.name}>{p.name}</SelectItem>)}
@@ -177,18 +177,18 @@ export default function CreateInvoicePage() {
 
                     </CardContent>
                     <CardFooter className="flex justify-end">
-                    <Button size="lg" onClick={handleSaveInvoice} className="shadow-lg shadow-primary/30">Save Invoice</Button>
+                    <Button size="lg" onClick={handleSaveInvoice}>Save Invoice</Button>
                     </CardFooter>
                 </Card>
             </div>
             {recentInvoices.length > 0 && (
                  <div className="lg:col-span-2">
-                    <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm animate-fade-in-up">
+                    <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg animate-fade-in-up">
                         <CardHeader>
                             <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Recent Invoices</CardTitle>
                         </CardHeader>
                         <CardContent>
-                             <div className="border rounded-lg overflow-hidden bg-white/30">
+                             <div className="border rounded-lg overflow-hidden bg-white/30 dark:bg-zinc-800/30">
                                 <Table>
                                     <TableHeader>
                                         <TableRow>
@@ -200,12 +200,12 @@ export default function CreateInvoicePage() {
                                     </TableHeader>
                                     <TableBody>
                                         {recentInvoices.map(invoice => (
-                                            <TableRow key={invoice.id} onClick={handleViewInvoice} className="cursor-pointer">
+                                            <TableRow key={invoice.id} onClick={handleViewInvoice} className="cursor-pointer hover:bg-muted/50">
                                                 <TableCell>{invoice.id}</TableCell>
                                                 <TableCell>{invoice.customerName}</TableCell>
                                                 <TableCell>₹{invoice.amount.toFixed(2)}</TableCell>
                                                 <TableCell>
-                                                    <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${invoice.status === 'Paid' ? 'bg-green-200 text-green-900 dark:bg-green-800/50 dark:text-green-200' : 'bg-yellow-200 text-yellow-900 dark:bg-yellow-800/50 dark:text-yellow-200'}`}>
+                                                    <span className={`px-3 py-1 rounded-full text-xs font-bold ${invoice.status === 'Paid' ? 'bg-green-200 text-green-900 dark:bg-green-800/50 dark:text-green-200' : 'bg-yellow-200 text-yellow-900 dark:bg-yellow-800/50 dark:text-yellow-200'}`}>
                                                         {invoice.status}
                                                     </span>
                                                 </TableCell>

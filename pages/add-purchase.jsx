@@ -77,7 +77,7 @@ export default function AddPurchasePage() {
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
        <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div className="lg:col-span-1">
-                <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
+                <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
                 <CardHeader>
                     <div className="relative flex items-center justify-center">
                         <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
@@ -89,7 +89,7 @@ export default function AddPurchasePage() {
                     </div>
                 </CardHeader>
                 <CardContent>
-                    <div className="p-6 rounded-lg border bg-white/30">
+                    <div className="p-6 rounded-lg border bg-white/30 dark:bg-zinc-800/30">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="grid gap-2">
                             <Label htmlFor="supplier">Supplier</Label>
@@ -141,7 +141,7 @@ export default function AddPurchasePage() {
                         </div>
                         <div className="grid gap-2 md:col-span-2">
                             <Label>Payment Status</Label>
-                            <RadioGroup name="paymentStatus" value={newPurchase.paymentStatus} onValueChange={(v) => handleRadioChange('paymentStatus', v)} className="flex items-center space-x-4 pt-2">
+                            <RadioGroup name="paymentStatus" value={newPurchase.paymentStatus} onValueChange={(v) => handleRadioChange('paymentStatus', v)} className="flex items-center flex-wrap gap-4 pt-2">
                                 <div className="flex items-center space-x-2"><RadioGroupItem value="Draft" id="status-draft" /><Label htmlFor="status-draft">Draft</Label></div>
                                 <div className="flex items-center space-x-2"><RadioGroupItem value="Paid" id="status-paid" /><Label htmlFor="status-paid">Paid</Label></div>
                                 <div className="flex items-center space-x-2"><RadioGroupItem value="Pending" id="status-pending" /><Label htmlFor="status-pending">Pending</Label></div>
@@ -156,7 +156,7 @@ export default function AddPurchasePage() {
                         )}
                     </div>
                     <div className="flex justify-end mt-6">
-                        <Button onClick={handleAddPurchase} size="lg" className="shadow-lg shadow-primary/30">
+                        <Button onClick={handleAddPurchase} size="lg">
                             <PlusCircle className="mr-2 h-5 w-5" /> Add Purchase
                         </Button>
                     </div>
@@ -165,12 +165,12 @@ export default function AddPurchasePage() {
                 </Card>
             </div>
             <div className="lg:col-span-1">
-                <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm animate-fade-in-up">
+                <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg animate-fade-in-up">
                     <CardHeader>
                         <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Recent Purchases</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <div className="border rounded-lg overflow-hidden bg-white/30">
+                        <div className="border rounded-lg overflow-hidden bg-white/30 dark:bg-zinc-800/30">
                         <Table>
                             <TableHeader>
                                 <TableRow>
@@ -187,7 +187,7 @@ export default function AddPurchasePage() {
                                         <TableCell>{p.quantity}</TableCell>
                                         <TableCell>₹{p.purchasePrice && parseFloat(p.purchasePrice).toFixed(2)}</TableCell>
                                         <TableCell>
-                                            <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${p.paymentStatus === 'Paid' ? 'bg-green-200 text-green-900 dark:bg-green-800/50 dark:text-green-200' : 'bg-yellow-200 text-yellow-900 dark:bg-yellow-800/50 dark:text-yellow-200'}`}>
+                                            <span className={`px-3 py-1 rounded-full text-xs font-semibold ${p.paymentStatus === 'Paid' ? 'bg-green-200 text-green-900 dark:bg-green-800/50 dark:text-green-200' : 'bg-yellow-200 text-yellow-900 dark:bg-yellow-800/50 dark:text-yellow-200'}`}>
                                                 {p.paymentStatus}
                                             </span>
                                         </TableCell>
@@ -196,7 +196,7 @@ export default function AddPurchasePage() {
                                  {recentPurchases.length === 0 && (
                                      <TableRow>
                                         <TableCell colSpan="4" className="p-8 text-center text-muted-foreground">
-                                            Newly added purchases will appear here.
+                                            No recent purchases. Add one to get started.
                                         </TableCell>
                                     </TableRow>
                                  )}

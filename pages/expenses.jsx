@@ -54,7 +54,7 @@ export default function ExpensesPage() {
                     </h1>
                 </header>
 
-                <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm mb-8 animate-fade-in-down">
+                <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg mb-8 animate-fade-in-down">
                     <CardHeader>
                         <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Add New Expense</CardTitle>
                     </CardHeader>
@@ -99,7 +99,7 @@ export default function ExpensesPage() {
                     </CardFooter>
                 </Card>
 
-                <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm animate-fade-in-up">
+                <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg animate-fade-in-up">
                      <CardHeader>
                         <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Expense List</CardTitle>
                     </CardHeader>
@@ -143,7 +143,7 @@ export default function ExpensesPage() {
                                     ) : (
                                        <TableRow>
                                             <TableCell colSpan="5" className="p-8 text-center text-muted-foreground">
-                                                No expenses recorded yet. Add one to see it here.
+                                                No expenses recorded yet. Add your first expense to track it.
                                             </TableCell>
                                         </TableRow>
                                     )}

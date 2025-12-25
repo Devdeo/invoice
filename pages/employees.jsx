@@ -40,7 +40,7 @@ export default function EmployeesPage() {
   return (
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
       <div className="w-full max-w-4xl grid gap-8">
-        <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
+        <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
           <CardHeader>
             <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
               Manage Employees / Staff
@@ -51,7 +51,8 @@ export default function EmployeesPage() {
               <Button
                 key={action.label}
                 onClick={() => handleActionClick(action.path)}
-                className="w-full h-24 text-lg font-semibold shadow-lg rounded-lg bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm text-purple-700 dark:text-purple-300 hover:bg-white/70 hover:text-purple-900 dark:hover:bg-zinc-900/80 dark:hover:text-purple-200 border border-white/30 flex items-center justify-start px-6 space-x-4 animate-fade-in-up"
+                variant="outline"
+                className="w-full h-24 text-lg font-semibold shadow-lg rounded-lg bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm text-purple-700 dark:text-purple-300 hover:bg-white/70 hover:text-purple-900 dark:hover:bg-zinc-900/80 dark:hover:text-purple-200 border-white/30 flex items-center justify-start px-6 space-x-4 animate-fade-in-up"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 <action.icon className="h-8 w-8" />
@@ -62,7 +63,7 @@ export default function EmployeesPage() {
         </Card>
 
         <div className="grid md:grid-cols-1 lg:grid-cols-3 gap-8">
-            <Card className="lg:col-span-1 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm animate-fade-in-up" style={{animationDelay: '200ms'}}>
+            <Card className="lg:col-span-1 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg animate-fade-in-up" style={{animationDelay: '200ms'}}>
                 <CardHeader>
                     <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Recently Added</CardTitle>
                 </CardHeader>
@@ -81,12 +82,19 @@ export default function EmployeesPage() {
                                     <TableCell className="capitalize">{emp.role}</TableCell>
                                 </TableRow>
                             ))}
+                             {recentEmployees.length === 0 && (
+                                <TableRow>
+                                    <TableCell colSpan="2" className="p-8 text-center text-muted-foreground">
+                                        No recent employees.
+                                    </TableCell>
+                                </TableRow>
+                             )}
                         </TableBody>
                     </Table>
                 </CardContent>
             </Card>
 
-            <Card className="lg:col-span-1 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm animate-fade-in-up" style={{animationDelay: '300ms'}}>
+            <Card className="lg:col-span-1 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg animate-fade-in-up" style={{animationDelay: '300ms'}}>
                 <CardHeader>
                     <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Recent Salaries</CardTitle>
                 </CardHeader>
@@ -105,12 +113,19 @@ export default function EmployeesPage() {
                                     <TableCell>₹{sal.amount.toFixed(2)}</TableCell>
                                 </TableRow>
                             ))}
+                             {recentSalaries.length === 0 && (
+                                <TableRow>
+                                    <TableCell colSpan="2" className="p-8 text-center text-muted-foreground">
+                                        No recent salaries paid.
+                                    </TableCell>
+                                </TableRow>
+                             )}
                         </TableBody>
                     </Table>
                 </CardContent>
             </Card>
 
-             <Card className="lg:col-span-1 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm animate-fade-in-up" style={{animationDelay: '400ms'}}>
+             <Card className="lg:col-span-1 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg animate-fade-in-up" style={{animationDelay: '400ms'}}>
                 <CardHeader>
                     <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Recent Attendance</CardTitle>
                 </CardHeader>
@@ -127,12 +142,19 @@ export default function EmployeesPage() {
                                 <TableRow key={att.id}>
                                     <TableCell>{att.name}</TableCell>
                                      <TableCell>
-                                        <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${att.status === 'Present' ? 'bg-green-200 text-green-900 dark:bg-green-800/50 dark:text-green-200' : 'bg-red-200 text-red-900 dark:bg-red-800/50 dark:text-red-200'}`}>
+                                        <span className={`px-3 py-1 rounded-full text-xs font-bold ${att.status === 'Present' ? 'bg-green-200 text-green-900 dark:bg-green-800/50 dark:text-green-200' : 'bg-red-200 text-red-900 dark:bg-red-800/50 dark:text-red-200'}`}>
                                             {att.status}
                                         </span>
                                     </TableCell>
                                 </TableRow>
                             ))}
+                             {recentAttendance.length === 0 && (
+                                <TableRow>
+                                    <TableCell colSpan="2" className="p-8 text-center text-muted-foreground">
+                                        No recent attendance.
+                                    </TableCell>
+                                </TableRow>
+                             )}
                         </TableBody>
                     </Table>
                 </CardContent>

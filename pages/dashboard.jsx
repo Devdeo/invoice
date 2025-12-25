@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { FilePlus2, History, Users, BarChart2, Settings, Archive, Mic, FileText, Briefcase, CreditCard, ShoppingCart, Landmark, LifeBuoy, List, ChevronDown, PlusCircle } from 'lucide-react';
+import { FilePlus2, Archive, FileText, Briefcase, CreditCard, ShoppingCart, Landmark, BarChart2, Settings, LifeBuoy, ChevronDown, PlusCircle, Mic } from 'lucide-react';
 import { useRouter } from 'next/router';
 import {
   DropdownMenu,
@@ -106,7 +106,8 @@ export default function DashboardPage() {
             <Button
               key={action.label}
               onClick={() => handleActionClick(action.path)}
-              className="w-full h-24 text-xl font-semibold shadow-lg rounded-lg bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm text-purple-700 dark:text-purple-300 hover:bg-white/70 hover:text-purple-900 dark:hover:bg-zinc-900/80 dark:hover:text-purple-200 border border-white/30 flex items-center justify-start px-8 space-x-6 animate-fade-in-up"
+              variant="outline"
+              className="w-full h-24 text-xl font-semibold shadow-lg rounded-lg bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm text-purple-700 dark:text-purple-300 hover:bg-white/70 hover:text-purple-900 dark:hover:bg-zinc-900/80 dark:hover:text-purple-200 border-white/30 flex items-center justify-start px-8 space-x-6 animate-fade-in-up"
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <action.icon className="h-8 w-8" />
@@ -117,7 +118,7 @@ export default function DashboardPage() {
       </main>
       <Button
         size="icon"
-        className="fixed bottom-8 right-8 h-16 w-16 rounded-full bg-purple-600 text-white shadow-2xl hover:bg-purple-700 animate-fade-in" style={{animationDelay: '500ms'}}
+        className="fixed bottom-8 right-8 h-16 w-16 rounded-full bg-primary text-primary-foreground shadow-2xl hover:bg-primary/90 animate-fade-in" style={{animationDelay: '500ms'}}
         onClick={() => setIsListening(true)}
       >
         <Mic className="h-8 w-8" />
@@ -130,16 +131,16 @@ export default function DashboardPage() {
           onClick={() => setIsListening(false)}
         >
           <div 
-            className="bg-white/50 dark:bg-zinc-900/50 p-8 rounded-2xl shadow-2xl flex flex-col items-center gap-4 animate-fade-in-up"
+            className="bg-background p-8 rounded-2xl shadow-2xl flex flex-col items-center gap-4 animate-fade-in-up"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative flex items-center justify-center h-24 w-24">
-              <div className="absolute h-full w-full bg-purple-300 rounded-full animate-ping opacity-75"></div>
-              <div className="relative h-20 w-20 bg-purple-500 rounded-full flex items-center justify-center">
-                <Mic className="h-10 w-10 text-white" />
+              <div className="absolute h-full w-full bg-primary/30 rounded-full animate-ping opacity-75"></div>
+              <div className="relative h-20 w-20 bg-primary rounded-full flex items-center justify-center">
+                <Mic className="h-10 w-10 text-primary-foreground" />
               </div>
             </div>
-            <p className="text-lg font-medium text-purple-900 dark:text-purple-200">Listening...</p>
+            <p className="text-lg font-medium">Listening...</p>
           </div>
         </div>
       )}

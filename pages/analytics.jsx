@@ -61,7 +61,7 @@ export default function AnalyticsPage() {
   return (
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
       <header className="py-4 mb-8 text-center w-full max-w-4xl relative">
-        <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
+        <Button variant="ghost" size="icon" className="absolute left-0 top-1/2 -translate-y-1/2" onClick={() => router.back()}>
           <ArrowLeft className="h-6 w-6" />
         </Button>
         <h1 className="text-4xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
@@ -70,14 +70,14 @@ export default function AnalyticsPage() {
       </header>
       
       <div className="w-full max-w-4xl grid gap-8">
-        <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
+        <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
             <CardContent className="p-4 flex items-center justify-center">
                  <RadioGroup value={timeframe} onValueChange={setTimeframe} className="grid grid-cols-2 gap-2 bg-muted p-1 rounded-lg">
                     <div>
                         <RadioGroupItem value="today" id="today" className="sr-only" />
                         <Label
                             htmlFor="today"
-                            className={`px-6 py-2 rounded-md cursor-pointer text-center text-sm font-semibold transition-colors ${
+                            className={`block w-full px-6 py-2 rounded-md cursor-pointer text-center text-sm font-semibold transition-colors ${
                                 timeframe === 'today' ? 'bg-primary text-primary-foreground shadow' : 'hover:bg-accent'
                             }`}
                         >
@@ -88,7 +88,7 @@ export default function AnalyticsPage() {
                         <RadioGroupItem value="month" id="month" className="sr-only" />
                         <Label
                             htmlFor="month"
-                            className={`px-6 py-2 rounded-md cursor-pointer text-center text-sm font-semibold transition-colors ${
+                            className={`block w-full px-6 py-2 rounded-md cursor-pointer text-center text-sm font-semibold transition-colors ${
                                 timeframe === 'month' ? 'bg-primary text-primary-foreground shadow' : 'hover:bg-accent'
                             }`}
                         >
@@ -100,7 +100,7 @@ export default function AnalyticsPage() {
         </Card>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
+          <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
             <CardHeader>
               <CardTitle className="text-muted-foreground">Total Sales</CardTitle>
             </CardHeader>
@@ -108,7 +108,7 @@ export default function AnalyticsPage() {
               <p className="text-4xl font-bold text-purple-700 dark:text-purple-400">₹{data.totalSales.toLocaleString()}</p>
             </CardContent>
           </Card>
-           <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
+           <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
             <CardHeader>
               <CardTitle className="text-muted-foreground">Invoice Count</CardTitle>
             </CardHeader>
@@ -116,7 +116,7 @@ export default function AnalyticsPage() {
               <p className="text-4xl font-bold">{data.invoiceCount}</p>
             </CardContent>
           </Card>
-          <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
+          <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
             <CardHeader>
               <CardTitle className="text-muted-foreground">Invoices Status</CardTitle>
             </CardHeader>
@@ -135,7 +135,7 @@ export default function AnalyticsPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-           <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
+           <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
             <CardHeader>
               <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Top 5 Products</CardTitle>
             </CardHeader>
@@ -145,7 +145,7 @@ export default function AnalyticsPage() {
               </ol>
             </CardContent>
           </Card>
-          <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
+          <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
             <CardHeader>
               <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Top 5 Customers</CardTitle>
             </CardHeader>
@@ -157,7 +157,7 @@ export default function AnalyticsPage() {
           </Card>
         </div>
         
-        <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
+        <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
             <CardHeader>
               <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Payment Methods</CardTitle>
             </CardHeader>

@@ -27,7 +27,7 @@ export default function HelpPage() {
   return (
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
        <header className="py-4 mb-8 text-center w-full max-w-2xl relative">
-            <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
+            <Button variant="ghost" size="icon" className="absolute left-0 top-1/2 -translate-y-1/2" onClick={() => router.back()}>
                 <ArrowLeft className="h-6 w-6" />
             </Button>
             <h1 className="text-4xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
@@ -37,7 +37,7 @@ export default function HelpPage() {
         </header>
 
       <div className="w-full max-w-2xl grid gap-8">
-        <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm animate-fade-in-up">
+        <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg animate-fade-in-up">
             <CardHeader>
                 <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Tutorials & Guides</CardTitle>
                 <CardDescription>Learn how to use the app effectively.</CardDescription>
@@ -53,7 +53,7 @@ export default function HelpPage() {
             </CardContent>
         </Card>
         
-        <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm animate-fade-in-up" style={{animationDelay: '150ms'}}>
+        <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg animate-fade-in-up" style={{animationDelay: '150ms'}}>
             <CardHeader>
                 <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Contact Support</CardTitle>
                 <CardDescription>Get in touch with our team.</CardDescription>
@@ -68,7 +68,7 @@ export default function HelpPage() {
             </CardContent>
         </Card>
 
-        <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm animate-fade-in-up" style={{animationDelay: '300ms'}}>
+        <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg animate-fade-in-up" style={{animationDelay: '300ms'}}>
             <CardHeader>
                 <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Feedback & Requests</CardTitle>
                 <CardDescription>Have a question or a great idea? Let us know.</CardDescription>

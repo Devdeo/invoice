@@ -19,7 +19,7 @@ export default function ReportsPage() {
 
     return (
         <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
-            <Card className="w-full max-w-2xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
+            <Card className="w-full max-w-2xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
                 <CardHeader>
                     <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
                         Reports
@@ -37,7 +37,7 @@ export default function ReportsPage() {
                                         <Label
                                             htmlFor="daily"
                                             className={`flex items-center justify-center rounded-md border-2 p-4 text-center cursor-pointer h-full ${
-                                                reportType === 'daily' ? 'border-purple-500 bg-purple-100 dark:bg-purple-900/50 text-purple-900 dark:text-purple-200' : 'border-gray-200 dark:border-zinc-700'
+                                                reportType === 'daily' ? 'border-primary bg-primary/10 text-primary-foreground' : 'border-border'
                                             }`}
                                         >
                                             <span className="font-semibold">Daily</span>
@@ -48,7 +48,7 @@ export default function ReportsPage() {
                                         <Label
                                             htmlFor="monthly"
                                             className={`flex items-center justify-center rounded-md border-2 p-4 text-center cursor-pointer h-full ${
-                                                reportType === 'monthly' ? 'border-purple-500 bg-purple-100 dark:bg-purple-900/50 text-purple-900 dark:text-purple-200' : 'border-gray-200 dark:border-zinc-700'
+                                                reportType === 'monthly' ? 'border-primary bg-primary/10 text-primary-foreground' : 'border-border'
                                             }`}
                                         >
                                             <span className="font-semibold">Monthly</span>
@@ -59,7 +59,7 @@ export default function ReportsPage() {
                                         <Label
                                             htmlFor="custom"
                                             className={`flex items-center justify-center rounded-md border-2 p-4 text-center cursor-pointer h-full ${
-                                                reportType === 'custom' ? 'border-purple-500 bg-purple-100 dark:bg-purple-900/50 text-purple-900 dark:text-purple-200' : 'border-gray-200 dark:border-zinc-700'
+                                                reportType === 'custom' ? 'border-primary bg-primary/10 text-primary-foreground' : 'border-border'
                                             }`}
                                         >
                                             <span className="font-semibold">Custom</span>
@@ -72,17 +72,17 @@ export default function ReportsPage() {
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 animate-fade-in">
                                     <div className="grid gap-2">
                                         <Label htmlFor="from-date">From</Label>
-                                        <Input id="from-date" name="from" type="date" value={customDates.from} onChange={handleDateChange} className="bg-white/50 dark:bg-zinc-800/50 placeholder:text-muted-foreground/80" />
+                                        <Input id="from-date" name="from" type="date" value={customDates.from} onChange={handleDateChange} />
                                     </div>
                                     <div className="grid gap-2">
                                         <Label htmlFor="to-date">To</Label>
-                                        <Input id="to-date" name="to" type="date" value={customDates.to} onChange={handleDateChange} className="bg-white/50 dark:bg-zinc-800/50 placeholder:text-muted-foreground/80" />
+                                        <Input id="to-date" name="to" type="date" value={customDates.to} onChange={handleDateChange} />
                                     </div>
                                 </div>
                             )}
                             
                             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                                <Button size="lg" className="w-full sm:w-auto shadow-lg shadow-primary/30">
+                                <Button size="lg" className="w-full sm:w-auto">
                                     <Download className="mr-2 h-5 w-5" />
                                     Download PDF
                                 </Button>
