@@ -1,0 +1,79 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    function isOwner(businessId) {
+      return get(/databases/$(database)/documents/businesses/$(businessId)).data.ownerUserId == request.auth.uid;
+    }
+
+    function isStaff(businessId) {
+      // In the future, this could check a 'staff' subcollection on the business document
+      // For now, we'll assume any authenticated user who isn't the owner might be staff
+      // A more robust implementation would require specific staff roles and permissions
+      return request.auth.uid != null && !isOwner(businessId);
+    }
+    
+    match /businesses/{businessId} {
+      allow read, write: if isOwner(businessId);
+    }
+    
+    match /inventory/{itemId} {
+      allow read: if isOwner(get(/databases/$(database)/documents/inventory/$(itemId)).data.businessId);
+      allow create, update: if isOwner(request.resource.data.businessId);
+    }
+    
+    match /suppliers/{supplierId} {
+      allow read, write: if isOwner(get(/databases/$(database)/documents/suppliers/$(supplierId)).data.businessId);
+      allow create: if isOwner(request.resource.data.businessId);
+    }
+    
+    match /clients/{clientId} {
+      allow read, write: if isOwner(get(/databases/$(database)/documents/clients/$(clientId)).data.businessId);
+      allow create: if isOwner(request.resource.data.businessId);
+    }
+    
+    match /purchases/{purchaseId} {
+      allow read: if isOwner(get(/databases/$(database)/documents/purchases/$(purchaseId)).data.businessId);
+      allow create: if isOwner(request.resource.data.businessId);
+      // Cancellation is a 'write' or 'update' operation
+      allow update: if isOwner(get(/databases/$(database)/documents/purchases/$(purchaseId)).data.businessId);
+    }
+    
+    match /invoices/{invoiceId} {
+      allow read: if isOwner(get(/databases/$(database)/documents/invoices/$(invoiceId)).data.businessId);
+      allow create: if isOwner(request.resource.data.businessId) || isStaff(request.resource.data.businessId);
+      // Cancellation and payment updates are 'update' operations
+      allow update: if isOwner(get(/databases/$(database)/documents/invoices/$(invoiceId)).data.businessId);
+      allow delete: if false; // Invoices should be cancelled, not deleted
+    }
+
+    match /expenses/{expenseId} {
+        allow read, write: if isOwner(get(/databases/$(database)/documents/expenses/$(expenseId)).data.businessId);
+        allow create: if isOwner(request.resource.data.businessId);
+    }
+
+    match /employees/{employeeId} {
+        allow read, write: if isOwner(get(/databases/$(database)/documents/employees/$(employeeId)).data.businessId);
+        allow create: if isOwner(request.resource.data.businessId);
+    }
+
+    match /attendance/{attendanceId} {
+        allow read, write: if isOwner(get(/databases/$(database)/documents/attendance/$(attendanceId)).data.businessId);
+        allow create: if isOwner(request.resource.data.businessId);
+    }
+
+    match /salaries/{salaryId} {
+        allow read, write: if isOwner(get(/databases/$(database)/documents/salaries/$(salaryId)).data.businessId);
+        allow create: if isOwner(request.resource.data.businessId);
+    }
+
+    // Transactions are append-only, created by server-side logic (or trusted clients)
+    // We deny client-side modification to maintain integrity
+    match /inventory_transactions/{transactionId} {
+        allow read: if isOwner(get(/databases/$(database)/documents/inventory_transactions/$(transactionId)).data.businessId);
+        allow create: if isOwner(request.resource.data.businessId) || isStaff(request.resource.data.businessId);
+        allow update, delete: if false;
+    }
+  }
+}

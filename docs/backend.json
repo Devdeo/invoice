@@ -1,0 +1,156 @@
+{
+  "entities": {
+    "business": {
+      "title": "Business",
+      "description": "Represents a user's business entity.",
+      "type": "object",
+      "properties": {
+        "ownerUserId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "name": { "type": "string" },
+        "address": { "type": "string" },
+        "gstNumber": { "type": "string" },
+        "logoUrl": { "type": "string", "format": "uri" }
+      },
+      "required": ["ownerUserId", "name"]
+    },
+    "inventoryItem": {
+      "title": "Inventory Item",
+      "description": "Master record for a product or service.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "name": { "type": "string" },
+        "unit": { "type": "string" },
+        "purchasePrice": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "gstRate": { "type": "number" },
+        "stockQty": { "type": "number" }
+      },
+      "required": ["businessId", "name", "salePrice", "stockQty"]
+    },
+    "inventoryTransaction": {
+      "title": "Inventory Transaction",
+      "description": "A log of every stock movement.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "itemId": { "type": "string" },
+        "type": { "type": "string", "enum": ["purchase", "sale", "revert", "adjust"] },
+        "qtyChange": { "type": "number" },
+        "relatedDocId": { "type": "string", "description": "ID of the invoice or purchase record." },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "itemId", "type", "qtyChange", "timestamp"]
+    },
+    "supplier": {
+      "title": "Supplier",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "name": { "type": "string" },
+        "mobile": { "type": "string" },
+        "address": { "type": "string" },
+        "gstin": { "type": "string" }
+      },
+      "required": ["businessId", "name"]
+    },
+    "client": {
+      "title": "Client",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "name": { "type": "string" },
+        "mobile": { "type": "string" },
+        "address": { "type": "string" },
+        "gstin": { "type": "string" }
+      },
+      "required": ["businessId", "name"]
+    },
+    "purchase": {
+      "title": "Purchase",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "supplierId": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Paid", "Pending", "Cancelled"] }
+      },
+      "required": ["businessId", "supplierId", "date", "totalAmount"]
+    },
+    "invoice": {
+      "title": "Invoice",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Paid", "Pending", "Partially Paid", "Cancelled"] },
+        "paymentRecords": { "type": "array" }
+      },
+      "required": ["businessId", "clientId", "date", "totalAmount"]
+    },
+    "expense": {
+      "title": "Expense",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "category": { "type": "string" },
+        "amount": { "type": "number" }
+      },
+      "required": ["businessId", "date", "category", "amount"]
+    },
+    "employee": {
+      "title": "Employee",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["billing", "helper", "admin"] },
+        "pin": { "type": "string" }
+      },
+      "required": ["businessId", "name", "role"]
+    },
+    "attendance": {
+      "title": "Attendance",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["present", "absent", "half"] }
+      },
+      "required": ["businessId", "employeeId", "date", "status"]
+    },
+    "salary": {
+      "title": "Salary Payment",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "month": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Paid", "Pending"] }
+      },
+      "required": ["businessId", "employeeId", "month", "amount", "status"]
+    }
+  },
+  "auth": {
+    "providers": ["phone"]
+  },
+  "firestore": {
+    "/businesses/{businessId}": { "schema": { "$ref": "#/entities/business" }, "description": "Stores business profiles." },
+    "/inventory/{itemId}": { "schema": { "$ref": "#/entities/inventoryItem" }, "description": "Master list of all inventory items." },
+    "/inventory_transactions/{transactionId}": { "schema": { "$ref": "#/entities/inventoryTransaction" }, "description": "Log of all stock movements." },
+    "/suppliers/{supplierId}": { "schema": { "$ref": "#/entities/supplier" }, "description": "List of all suppliers." },
+    "/clients/{clientId}": { "schema": { "$ref": "#/entities/client" }, "description": "List of all clients." },
+    "/purchases/{purchaseId}": { "schema": { "$ref": "#/entities/purchase" }, "description": "Records of purchases made." },
+    "/invoices/{invoiceId}": { "schema": { "$ref": "#/entities/invoice" }, "description": "Records of invoices issued." },
+    "/expenses/{expenseId}": { "schema": { "$ref": "#/entities/expense" }, "description": "Records of business expenses." },
+    "/employees/{employeeId}": { "schema": { "$ref": "#/entities/employee" }, "description": "List of all employees." },
+    "/attendance/{attendanceId}": { "schema": { "$ref": "#/entities/attendance" }, "description": "Daily attendance records." },
+    "/salaries/{salaryId}": { "schema": { "$ref": "#/entities/salary" }, "description": "Salary payment records." }
+  }
+}
