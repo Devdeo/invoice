@@ -81,13 +81,14 @@ export default function AddPurchasePage() {
             <div className="lg:col-span-1">
                 <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
                 <CardHeader>
-                    <div className="relative flex items-center justify-center">
-                        <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
+                    <div className="flex items-center justify-between">
+                        <Button variant="ghost" size="icon" className="mr-4" onClick={() => router.back()}>
                             <ArrowLeft className="h-6 w-6" />
                         </Button>
-                        <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
+                        <CardTitle className="text-3xl flex-grow text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
                             Add New Purchase
                         </CardTitle>
+                        <div className="w-10"></div>
                     </div>
                 </CardHeader>
                 <CardContent>

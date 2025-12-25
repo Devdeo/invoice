@@ -53,13 +53,14 @@ export default function ExpensesPage() {
         <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
             <div className="w-full max-w-2xl mx-auto">
                  <header className="py-4 mb-8">
-                    <div className="relative flex items-center justify-center">
-                        <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
+                    <div className="flex items-center justify-between">
+                        <Button variant="ghost" size="icon" className="mr-4" onClick={() => router.back()}>
                             <ArrowLeft className="h-6 w-6" />
                         </Button>
-                        <h1 className="text-4xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
+                        <h1 className="text-4xl font-bold text-center flex-grow text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
                             Manage Expenses
                         </h1>
+                        <div className="w-10"></div>
                     </div>
                 </header>
 

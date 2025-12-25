@@ -30,11 +30,11 @@ export default function AccountingJournalPage() {
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
       <Card className="w-full max-w-4xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
         <CardHeader>
-           <div className="relative flex items-center justify-center">
-                <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
+           <div className="flex items-center justify-between">
+                <Button variant="ghost" size="icon" className="mr-4" onClick={() => router.back()}>
                     <ArrowLeft className="h-6 w-6" />
                 </Button>
-                <div className="text-center">
+                <div className="flex-grow text-center">
                     <CardTitle className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
                         Accounting Journal
                     </CardTitle>
@@ -50,6 +50,7 @@ export default function AccountingJournalPage() {
                         </DropdownMenu>
                     </CardDescription>
                 </div>
+                <div className="w-10"></div>
             </div>
         </CardHeader>
         <CardContent>

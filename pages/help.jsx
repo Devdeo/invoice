@@ -26,14 +26,17 @@ export default function HelpPage() {
   
   return (
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
-       <header className="py-4 mb-8 text-center w-full max-w-2xl relative">
-            <Button variant="ghost" size="icon" className="absolute left-0 top-1/2 -translate-y-1/2" onClick={() => router.back()}>
+       <header className="w-full max-w-2xl py-4 mb-8 flex items-center justify-between">
+            <Button variant="ghost" size="icon" className="mr-4" onClick={() => router.back()}>
                 <ArrowLeft className="h-6 w-6" />
             </Button>
-            <h1 className="text-4xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
-                Help & Support
-            </h1>
-            <p className="text-muted-foreground mt-2">We're here to help you succeed.</p>
+            <div className="flex-grow text-center">
+                <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
+                    Help & Support
+                </h1>
+                <p className="text-muted-foreground mt-2">We're here to help you succeed.</p>
+            </div>
+            <div className="w-10"></div>
         </header>
 
       <div className="w-full max-w-2xl grid gap-8">
