@@ -23,6 +23,12 @@ export default function CreateInvoicePage() {
         { id: "1", name: 'Sample Customer 1'},
         { id: "2", name: 'Sample Customer 2'},
     ]);
+     const [inventoryProducts] = useState([
+        { name: 'Sample Product A', price: '150.00' },
+        { name: 'Sample Product B', price: '250.00' },
+        { name: 'Service C', price: '500.00' },
+    ]);
+
 
     useEffect(() => {
         // Mock data, in a real app this would be fetched
@@ -51,6 +57,16 @@ export default function CreateInvoicePage() {
         newItems[index][event.target.name] = event.target.value;
         setItems(newItems);
       };
+
+      const handleItemSelect = (index, value) => {
+        const selectedProduct = inventoryProducts.find(p => p.name === value);
+        const newItems = [...items];
+        newItems[index].itemName = value;
+        if (selectedProduct) {
+             newItems[index].price = selectedProduct.price;
+        }
+        setItems(newItems);
+      }
 
       const handleSaveInvoice = () => {
         // Logic to save the invoice
@@ -125,7 +141,14 @@ export default function CreateInvoicePage() {
                                 <div key={index} className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end p-4 rounded-lg border bg-white/30 animate-fade-in-up" style={{animationDelay: `${index * 100}ms`}}>
                                     <div className="grid gap-2 col-span-12 md:col-span-7">
                                         <Label htmlFor={`item-name-${index}`}>Item Name</Label>
-                                        <Input id={`item-name-${index}`} name="itemName" value={item.itemName} onChange={(e) => handleItemChange(index, e)} placeholder="Item Name" />
+                                        <Select onValueChange={(value) => handleItemSelect(index, value)} value={item.itemName}>
+                                            <SelectTrigger id={`item-name-${index}`}>
+                                                <SelectValue placeholder="Select an item" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                {inventoryProducts.map(p => <SelectItem key={p.name} value={p.name}>{p.name}</SelectItem>)}
+                                            </SelectContent>
+                                        </Select>
                                     </div>
                                     <div className="grid gap-2 col-span-6 md:col-span-2">
                                         <Label htmlFor={`quantity-${index}`}>Quantity</Label>
