@@ -24,6 +24,7 @@ export default function AddPurchasePage() {
     productName: '',
     quantity: '',
     purchasePrice: '',
+    salePrice: '',
     date: '',
     paymentStatus: 'Pending',
     hsnCode: '',
@@ -65,6 +66,7 @@ export default function AddPurchasePage() {
             productName: '',
             quantity: '',
             purchasePrice: '',
+            salePrice: '',
             date: '',
             paymentStatus: 'Pending',
             hsnCode: '',
@@ -91,7 +93,7 @@ export default function AddPurchasePage() {
                 <CardContent>
                     <div className="p-6 rounded-lg border bg-white/30 dark:bg-zinc-800/30">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="grid gap-2">
+                        <div className="grid gap-2 md:col-span-2">
                             <Label htmlFor="supplier">Supplier</Label>
                             <Select onValueChange={(v) => handleSelectChange('supplierId', v)} value={newPurchase.supplierId}>
                                 <SelectTrigger id="supplier">
@@ -108,7 +110,7 @@ export default function AddPurchasePage() {
                                 </SelectContent>
                             </Select>
                         </div>
-                        <div className="grid gap-2">
+                        <div className="grid gap-2 md:col-span-2">
                             <Label htmlFor="product-name">Product Name</Label>
                             <Input id="product-name" name="productName" value={newPurchase.productName} onChange={handleInputChange} placeholder="Product" />
                         </div>
@@ -119,6 +121,10 @@ export default function AddPurchasePage() {
                         <div className="grid gap-2">
                             <Label htmlFor="purchase-price">Purchase Price</Label>
                             <Input id="purchase-price" name="purchasePrice" type="number" value={newPurchase.purchasePrice} onChange={handleInputChange} placeholder="0.00" />
+                        </div>
+                        <div className="grid gap-2">
+                            <Label htmlFor="sale-price">Sale Price</Label>
+                            <Input id="sale-price" name="salePrice" type="number" value={newPurchase.salePrice} onChange={handleInputChange} placeholder="0.00" />
                         </div>
                         {showGst && (
                         <div className="grid gap-2">
@@ -135,7 +141,7 @@ export default function AddPurchasePage() {
                             </Select>
                         </div>
                         )}
-                        <div className="grid gap-2">
+                        <div className="grid gap-2 md:col-span-2">
                             <Label htmlFor="date">Date</Label>
                             <Input id="date" name="date" type="date" value={newPurchase.date} onChange={handleInputChange} />
                         </div>
