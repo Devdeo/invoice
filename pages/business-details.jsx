@@ -6,11 +6,13 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Upload } from 'lucide-react';
 
 export default function BusinessDetailsPage() {
   const [hasGst, setHasGst] = useState('no');
   const [businessName, setBusinessName] = useState('');
   const [address, setAddress] = useState('');
+  const [hasLogo, setHasLogo] = useState('no');
   const [hasWebsite, setHasWebsite] = useState('no');
   const [hasInsta, setHasInsta] = useState('no');
   const [hasFacebook, setHasFacebook] = useState('no');
@@ -112,6 +114,26 @@ export default function BusinessDetailsPage() {
             </div>
 
             <div className="border-t pt-6 grid gap-6">
+                <div className="grid gap-2">
+                    <Label>Do you have a logo for your business?</Label>
+                    <RadioGroup value={hasLogo} onValueChange={setHasLogo} className="flex items-center space-x-4">
+                        <div className="flex items-center space-x-2"><RadioGroupItem value="yes" id="logo-yes" /><Label htmlFor="logo-yes">Yes</Label></div>
+                        <div className="flex items-center space-x-2"><RadioGroupItem value="no" id="logo-no" /><Label htmlFor="logo-no">No</Label></div>
+                    </RadioGroup>
+                </div>
+                {hasLogo === 'yes' && (
+                  <div className="grid gap-2 animate-fade-in">
+                      <Label htmlFor="logo-upload">Upload Logo</Label>
+                      <Button variant="outline" asChild>
+                        <label htmlFor="logo-upload-input" className="cursor-pointer flex items-center">
+                          <Upload className="mr-2 h-4 w-4" />
+                          Select file
+                          <input id="logo-upload-input" type="file" className="sr-only" />
+                        </label>
+                      </Button>
+                  </div>
+                )}
+
                  <div className="grid gap-2">
                     <Label>Do you have a website?</Label>
                     <RadioGroup value={hasWebsite} onValueChange={setHasWebsite} className="flex items-center space-x-4">
