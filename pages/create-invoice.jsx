@@ -18,6 +18,7 @@ export default function CreateInvoicePage() {
       ]);
     const [paymentStatus, setPaymentStatus] = useState('Pending');
     const [partialAmount, setPartialAmount] = useState('');
+    const [discount, setDiscount] = useState('');
     const [recentInvoices, setRecentInvoices] = useState([]);
     const [customers] = useState([
         { id: "1", name: 'Sample Customer 1'},
@@ -28,6 +29,30 @@ export default function CreateInvoicePage() {
         { name: 'Sample Product B', salePrice: '250.00' },
         { name: 'Service C', salePrice: '500.00' },
     ]);
+    const [showGst, setShowGst] = useState(false);
+    const [subtotal, setSubtotal] = useState(0);
+    const [total, setTotal] = useState(0);
+
+    useEffect(() => {
+        const gstStatus = localStorage.getItem('hasGst');
+        setShowGst(gstStatus === 'yes');
+    }, []);
+
+    useEffect(() => {
+        const newSubtotal = items.reduce((acc, item) => {
+            const price = parseFloat(item.price) || 0;
+            const quantity = parseInt(item.quantity, 10) || 0;
+            return acc + (price * quantity);
+        }, 0);
+        setSubtotal(newSubtotal);
+    }, [items]);
+
+    useEffect(() => {
+        const discountAmount = parseFloat(discount) || 0;
+        const gstAmount = showGst ? (subtotal - discountAmount) * 0.18 : 0;
+        const newTotal = subtotal - discountAmount + gstAmount;
+        setTotal(newTotal < 0 ? 0 : newTotal);
+    }, [subtotal, discount, showGst]);
 
 
     useEffect(() => {
@@ -74,7 +99,7 @@ export default function CreateInvoicePage() {
         const newInvoice = {
             id: `INV-${String(recentInvoices.length + 2).padStart(3, '0')}`,
             customerName: 'New Customer', // This would come from form state
-            amount: items.reduce((total, item) => total + (item.quantity * item.price), 0),
+            amount: total,
             date: new Date().toISOString().split('T')[0],
             status: paymentStatus === 'Partially Paid' ? `Partially Paid (${partialAmount})` : paymentStatus
         };
@@ -82,6 +107,7 @@ export default function CreateInvoicePage() {
         setItems([{ itemName: '', quantity: 1, price: '' }]); // Reset items
         setPaymentStatus('Pending'); // Reset status
         setPartialAmount('');
+        setDiscount('');
       };
       
       const handleViewInvoice = () => {
@@ -180,6 +206,39 @@ export default function CreateInvoicePage() {
                         </Button>
                     </div>
 
+                    <div className="flex justify-end pt-4">
+                        <div className="w-full max-w-sm space-y-4">
+                            <div className="flex justify-between items-center">
+                                <Label htmlFor="discount">Discount (₹)</Label>
+                                <Input 
+                                  id="discount" 
+                                  type="number" 
+                                  value={discount} 
+                                  onChange={(e) => setDiscount(e.target.value)} 
+                                  placeholder="0.00" 
+                                  className="max-w-[150px]"
+                                />
+                            </div>
+                            <div className="border-t border-dashed pt-4 space-y-2">
+                                <div className="flex justify-between font-medium">
+                                    <span>Subtotal</span>
+                                    <span className="font-mono">₹{subtotal.toFixed(2)}</span>
+                                </div>
+                                {showGst && (
+                                    <div className="flex justify-between text-muted-foreground">
+                                        <span>GST (18%)</span>
+                                        <span className="font-mono">₹{((subtotal - (parseFloat(discount) || 0)) * 0.18).toFixed(2)}</span>
+                                    </div>
+                                )}
+                                <div className="border-t my-2"></div>
+                                <div className="flex justify-between font-bold text-lg">
+                                    <span>Total</span>
+                                    <span className="font-mono text-primary">₹{total.toFixed(2)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     </CardContent>
                     <CardFooter className="flex justify-end">
                     <Button size="lg" onClick={handleSaveInvoice}>Save Invoice</Button>
@@ -227,3 +286,5 @@ export default function CreateInvoicePage() {
     </div>
   );
 }
+
+    
