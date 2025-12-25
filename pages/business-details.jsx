@@ -11,6 +11,10 @@ export default function BusinessDetailsPage() {
   const [hasGst, setHasGst] = useState('no');
   const [businessName, setBusinessName] = useState('');
   const [address, setAddress] = useState('');
+  const [hasWebsite, setHasWebsite] = useState('no');
+  const [hasInsta, setHasInsta] = useState('no');
+  const [hasFacebook, setHasFacebook] = useState('no');
+  const [hasX, setHasX] = useState('no');
   const router = useRouter();
 
   useEffect(() => {
@@ -43,6 +47,10 @@ export default function BusinessDetailsPage() {
       ownerName: e.target['owner-name'].value,
       panNumber: e.target['pan-number'].value,
       email: e.target['email'].value,
+      website: e.target['website-url']?.value || '',
+      instagram: e.target['insta-url']?.value || '',
+      facebook: e.target['facebook-url']?.value || '',
+      x: e.target['x-url']?.value || '',
     };
     const updatedBusinesses = [...businesses, newBusiness];
     localStorage.setItem('businesses', JSON.stringify(updatedBusinesses));
@@ -60,11 +68,12 @@ export default function BusinessDetailsPage() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit} className="grid gap-4">
+          <form onSubmit={handleSubmit} className="grid gap-6">
             <div className="grid gap-2">
               <Label htmlFor="business-name">Name of Business</Label>
               <Input id="business-name" placeholder="Enter your business name" value={businessName} onChange={(e) => setBusinessName(e.target.value)} required />
             </div>
+            
             <div className="grid gap-2">
               <Label>Do you have a GST number?</Label>
               <RadioGroup value={hasGst} onValueChange={handleGstChange} className="flex items-center space-x-4">
@@ -84,11 +93,12 @@ export default function BusinessDetailsPage() {
                 <Input id="gst-number" placeholder="Enter your GSTIN" />
               </div>
             )}
+
             <div className="grid gap-2">
               <Label htmlFor="address">Address</Label>
               <Input id="address" placeholder="Enter your business address" value={address} onChange={(e) => setAddress(e.target.value)} required />
             </div>
-             <div className="grid gap-2">
+            <div className="grid gap-2">
               <Label htmlFor="owner-name">Owner Name</Label>
               <Input id="owner-name" placeholder="Enter owner's name" required />
             </div>
@@ -100,6 +110,65 @@ export default function BusinessDetailsPage() {
               <Label htmlFor="email">Email <span className="text-muted-foreground">(Optional)</span></Label>
               <Input id="email" type="email" placeholder="Enter your email" />
             </div>
+
+            <div className="border-t pt-6 grid gap-6">
+                 <div className="grid gap-2">
+                    <Label>Do you have a website?</Label>
+                    <RadioGroup value={hasWebsite} onValueChange={setHasWebsite} className="flex items-center space-x-4">
+                        <div className="flex items-center space-x-2"><RadioGroupItem value="yes" id="website-yes" /><Label htmlFor="website-yes">Yes</Label></div>
+                        <div className="flex items-center space-x-2"><RadioGroupItem value="no" id="website-no" /><Label htmlFor="website-no">No</Label></div>
+                    </RadioGroup>
+                </div>
+                {hasWebsite === 'yes' && (
+                <div className="grid gap-2 animate-fade-in">
+                    <Label htmlFor="website-url">Website URL</Label>
+                    <Input id="website-url" placeholder="https://example.com" />
+                </div>
+                )}
+
+                <div className="grid gap-2">
+                    <Label>Do you have an Instagram page?</Label>
+                    <RadioGroup value={hasInsta} onValueChange={setHasInsta} className="flex items-center space-x-4">
+                         <div className="flex items-center space-x-2"><RadioGroupItem value="yes" id="insta-yes" /><Label htmlFor="insta-yes">Yes</Label></div>
+                         <div className="flex items-center space-x-2"><RadioGroupItem value="no" id="insta-no" /><Label htmlFor="insta-no">No</Label></div>
+                    </RadioGroup>
+                </div>
+                {hasInsta === 'yes' && (
+                <div className="grid gap-2 animate-fade-in">
+                    <Label htmlFor="insta-url">Instagram Page URL</Label>
+                    <Input id="insta-url" placeholder="https://instagram.com/yourpage" />
+                </div>
+                )}
+
+                <div className="grid gap-2">
+                    <Label>Do you have a Facebook page?</Label>
+                    <RadioGroup value={hasFacebook} onValueChange={setHasFacebook} className="flex items-center space-x-4">
+                         <div className="flex items-center space-x-2"><RadioGroupItem value="yes" id="fb-yes" /><Label htmlFor="fb-yes">Yes</Label></div>
+                         <div className="flex items-center space-x-2"><RadioGroupItem value="no" id="fb-no" /><Label htmlFor="fb-no">No</Label></div>
+                    </RadioGroup>
+                </div>
+                {hasFacebook === 'yes' && (
+                <div className="grid gap-2 animate-fade-in">
+                    <Label htmlFor="facebook-url">Facebook Page URL</Label>
+                    <Input id="facebook-url" placeholder="https://facebook.com/yourpage" />
+                </div>
+                )}
+
+                 <div className="grid gap-2">
+                    <Label>Do you have an X (Twitter) page?</Label>
+                    <RadioGroup value={hasX} onValueChange={setHasX} className="flex items-center space-x-4">
+                         <div className="flex items-center space-x-2"><RadioGroupItem value="yes" id="x-yes" /><Label htmlFor="x-yes">Yes</Label></div>
+                         <div className="flex items-center space-x-2"><RadioGroupItem value="no" id="x-no" /><Label htmlFor="x-no">No</Label></div>
+                    </RadioGroup>
+                </div>
+                {hasX === 'yes' && (
+                <div className="grid gap-2 animate-fade-in">
+                    <Label htmlFor="x-url">X Page URL</Label>
+                    <Input id="x-url" placeholder="https://x.com/yourhandle" />
+                </div>
+                )}
+            </div>
+
             <Button type="submit" size="lg" className="w-full shadow-lg mt-4">
               Next
             </Button>
