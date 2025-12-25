@@ -7,6 +7,8 @@ import { ArrowLeft } from 'lucide-react';
 import { useRouter } from 'next/router';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+
 
 const analyticsData = {
   today: {
@@ -50,13 +52,22 @@ const analyticsData = {
       { name: 'Customer Q', spend: 12500 },
     ],
     paymentModes: { cash: 50000, upi: 40500.75, bank: 20000 },
+  },
+  custom: { // Add dummy data for custom range, in real app this would be fetched
+    totalSales: 0,
+    invoiceCount: 0,
+    paidInvoices: 0,
+    unpaidInvoices: 0,
+    topProducts: [],
+    topCustomers: [],
+    paymentModes: { cash: 0, upi: 0, bank: 0 },
   }
 };
 
 export default function AnalyticsPage() {
   const router = useRouter();
   const [timeframe, setTimeframe] = useState('today');
-  const data = analyticsData[timeframe];
+  const data = analyticsData[timeframe] || analyticsData.today;
 
   return (
     <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
@@ -71,8 +82,8 @@ export default function AnalyticsPage() {
       
       <div className="w-full max-w-4xl grid gap-8">
         <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
-            <CardContent className="p-4 flex items-center justify-center">
-                 <RadioGroup value={timeframe} onValueChange={setTimeframe} className="grid grid-cols-2 gap-2 bg-muted p-1 rounded-lg">
+            <CardContent className="p-4 flex flex-col items-center justify-center gap-4">
+                 <RadioGroup value={timeframe} onValueChange={setTimeframe} className="grid grid-cols-3 gap-2 bg-muted p-1 rounded-lg">
                     <div>
                         <RadioGroupItem value="today" id="today" className="sr-only" />
                         <Label
@@ -95,7 +106,25 @@ export default function AnalyticsPage() {
                             This Month
                         </Label>
                     </div>
+                    <div>
+                        <RadioGroupItem value="custom" id="custom" className="sr-only" />
+                        <Label
+                            htmlFor="custom"
+                            className={`block w-full px-6 py-2 rounded-md cursor-pointer text-center text-sm font-semibold transition-colors ${
+                                timeframe === 'custom' ? 'bg-primary text-primary-foreground shadow' : 'hover:bg-accent'
+                            }`}
+                        >
+                            Custom
+                        </Label>
+                    </div>
                 </RadioGroup>
+                {timeframe === 'custom' && (
+                    <div className="flex items-center gap-4 animate-fade-in w-full max-w-md">
+                        <Input type="date" placeholder="From Date" />
+                        <Input type="date" placeholder="To Date" />
+                        <Button>Go</Button>
+                    </div>
+                )}
             </CardContent>
         </Card>
         
@@ -140,9 +169,13 @@ export default function AnalyticsPage() {
               <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Top 5 Products</CardTitle>
             </CardHeader>
             <CardContent>
-              <ol className="list-decimal list-inside space-y-2">
-                {data.topProducts.map(p => <li key={p.name}>{p.name} - <span className="font-semibold">₹{p.sales.toLocaleString()}</span></li>)}
-              </ol>
+              {data.topProducts.length > 0 ? (
+                <ol className="list-decimal list-inside space-y-2">
+                  {data.topProducts.map(p => <li key={p.name}>{p.name} - <span className="font-semibold">₹{p.sales.toLocaleString()}</span></li>)}
+                </ol>
+              ) : (
+                <p className="text-muted-foreground text-center py-4">No data for this period.</p>
+              )}
             </CardContent>
           </Card>
           <Card className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
@@ -150,9 +183,13 @@ export default function AnalyticsPage() {
               <CardTitle className="text-xl text-purple-800 dark:text-purple-300">Top 5 Customers</CardTitle>
             </CardHeader>
             <CardContent>
-               <ol className="list-decimal list-inside space-y-2">
-                {data.topCustomers.map(c => <li key={c.name}>{c.name} - <span className="font-semibold">₹{c.spend.toLocaleString()}</span></li>)}
-              </ol>
+               {data.topCustomers.length > 0 ? (
+                <ol className="list-decimal list-inside space-y-2">
+                  {data.topCustomers.map(c => <li key={c.name}>{c.name} - <span className="font-semibold">₹{c.spend.toLocaleString()}</span></li>)}
+                </ol>
+              ) : (
+                <p className="text-muted-foreground text-center py-4">No data for this period.</p>
+              )}
             </CardContent>
           </Card>
         </div>
