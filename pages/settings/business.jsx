@@ -57,6 +57,28 @@ export default function BusinessSettingsPage() {
                                 Upload Logo
                             </Button>
                         </div>
+                        <div className="border-t pt-6 grid gap-6">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div className="grid gap-2">
+                                    <Label htmlFor="website-url">Website URL</Label>
+                                    <Input id="website-url" placeholder="https://example.com" />
+                                </div>
+                                <div className="grid gap-2">
+                                    <Label htmlFor="insta-url">Instagram Page URL</Label>
+                                    <Input id="insta-url" placeholder="https://instagram.com/yourpage" />
+                                </div>
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div className="grid gap-2">
+                                    <Label htmlFor="facebook-url">Facebook Page URL</Label>
+                                    <Input id="facebook-url" placeholder="https://facebook.com/yourpage" />
+                                </div>
+                                <div className="grid gap-2">
+                                    <Label htmlFor="x-url">X Page URL</Label>
+                                    <Input id="x-url" placeholder="https://x.com/yourhandle" />
+                                </div>
+                            </div>
+                        </div>
                         <Button className="w-full sm:w-auto self-end">Save Business Settings</Button>
                     </CardContent>
                 </Card>
