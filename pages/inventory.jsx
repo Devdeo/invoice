@@ -46,7 +46,7 @@ export default function InventoryPage() {
         <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
             <Card className="w-full max-w-4xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
                 <CardHeader>
-                    <div className="flex items-center">
+                    <div className="flex items-center justify-between">
                         <Button variant="ghost" size="icon" className="mr-4" onClick={() => router.back()}>
                             <ArrowLeft className="h-6 w-6" />
                         </Button>
@@ -59,7 +59,7 @@ export default function InventoryPage() {
                 <CardContent className="grid gap-8">
                     <div className="animate-fade-in-down">
                         <h3 className="text-lg font-semibold mb-4 text-purple-800 dark:text-purple-300">Add New Product</h3>
-                        <div className="p-6 rounded-lg border bg-background/70">
+                        <div className="p-6 rounded-lg border bg-white/30 dark:bg-zinc-800/30">
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="grid gap-2 md:col-span-2">
                                 <Label htmlFor="product-name">Product Name</Label>
@@ -118,7 +118,7 @@ export default function InventoryPage() {
                                 </Button>
                             </div>
                         </div>
-                        <div className="border rounded-lg overflow-hidden bg-background/70">
+                        <div className="border rounded-lg overflow-hidden bg-white/30 dark:bg-zinc-800/30">
                             <Table>
                                 <TableHeader>
                                     <TableRow>
