@@ -12,9 +12,9 @@ import { useRouter } from 'next/router';
 export default function InventoryPage() {
     const router = useRouter();
     const [products, setProducts] = useState([
-        { name: 'Sample Product', unit: 'pcs', price: '10.00', hsnCode: '9988' },
+        { name: 'Sample Product', unit: 'pcs', purchasePrice: '8.00', salePrice: '10.00', hsnCode: '9988' },
     ]);
-    const [newProduct, setNewProduct] = useState({ name: '', unit: '', price: '', hsnCode: '' });
+    const [newProduct, setNewProduct] = useState({ name: '', unit: '', purchasePrice: '', salePrice: '', hsnCode: '' });
     const [showGst, setShowGst] = useState(false);
 
     useEffect(() => {
@@ -23,9 +23,9 @@ export default function InventoryPage() {
     }, []);
 
     const handleAddProduct = () => {
-        if (newProduct.name && newProduct.unit && newProduct.price) {
+        if (newProduct.name && newProduct.unit && newProduct.purchasePrice && newProduct.salePrice) {
             setProducts([...products, newProduct]);
-            setNewProduct({ name: '', unit: '', price: '', hsnCode: '' });
+            setNewProduct({ name: '', unit: '', purchasePrice: '', salePrice: '', hsnCode: '' });
         }
     };
 
@@ -69,8 +69,12 @@ export default function InventoryPage() {
                                 <Input id="unit" name="unit" value={newProduct.unit} onChange={handleNewProductChange} placeholder="e.g., pcs, kg" />
                             </div>
                             <div className="grid gap-2">
-                                <Label htmlFor="price">Price/Unit</Label>
-                                <Input id="price" name="price" type="number" value={newProduct.price} onChange={handleNewProductChange} placeholder="0.00" />
+                                <Label htmlFor="purchasePrice">Purchase Price</Label>
+                                <Input id="purchasePrice" name="purchasePrice" type="number" value={newProduct.purchasePrice} onChange={handleNewProductChange} placeholder="0.00" />
+                            </div>
+                            <div className="grid gap-2">
+                                <Label htmlFor="salePrice">Sale Price</Label>
+                                <Input id="salePrice" name="salePrice" type="number" value={newProduct.salePrice} onChange={handleNewProductChange} placeholder="0.00" />
                             </div>
                              {showGst && (
                              <div className="grid gap-2 md:col-span-2">
@@ -120,7 +124,8 @@ export default function InventoryPage() {
                                         <TableHead>Product Name</TableHead>
                                         <TableHead>Unit</TableHead>
                                         {showGst && <TableHead>HSN Code</TableHead>}
-                                        <TableHead>Price</TableHead>
+                                        <TableHead>Purchase Price</TableHead>
+                                        <TableHead>Sale Price</TableHead>
                                         <TableHead className="text-right">Actions</TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -130,7 +135,8 @@ export default function InventoryPage() {
                                             <TableCell className="font-medium">{product.name}</TableCell>
                                             <TableCell>{product.unit}</TableCell>
                                             {showGst && <TableCell>{product.hsnCode}</TableCell>}
-                                            <TableCell>₹{product.price}</TableCell>
+                                            <TableCell>₹{product.purchasePrice}</TableCell>
+                                            <TableCell>₹{product.salePrice}</TableCell>
                                             <TableCell className="text-right">
                                                 <Button variant="ghost" size="icon" className="text-blue-500 hover:bg-blue-100 dark:hover:bg-blue-900/50">
                                                     <Pencil className="h-4 w-4" />
@@ -143,7 +149,7 @@ export default function InventoryPage() {
                                     ))}
                                     {products.length === 0 && (
                                       <TableRow>
-                                          <TableCell colSpan={showGst ? 5 : 4} className="p-8 text-center text-muted-foreground">
+                                          <TableCell colSpan={showGst ? 6 : 5} className="p-8 text-center text-muted-foreground">
                                               No products in inventory. Add your first product to see it here.
                                           </TableCell>
                                       </TableRow>

@@ -24,9 +24,9 @@ export default function CreateInvoicePage() {
         { id: "2", name: 'Sample Customer 2'},
     ]);
      const [inventoryProducts] = useState([
-        { name: 'Sample Product A', price: '150.00' },
-        { name: 'Sample Product B', price: '250.00' },
-        { name: 'Service C', price: '500.00' },
+        { name: 'Sample Product A', salePrice: '150.00' },
+        { name: 'Sample Product B', salePrice: '250.00' },
+        { name: 'Service C', salePrice: '500.00' },
     ]);
 
 
@@ -63,7 +63,7 @@ export default function CreateInvoicePage() {
         const newItems = [...items];
         newItems[index].itemName = value;
         if (selectedProduct) {
-             newItems[index].price = selectedProduct.price;
+             newItems[index].price = selectedProduct.salePrice;
         }
         setItems(newItems);
       }
