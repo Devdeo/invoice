@@ -83,6 +83,10 @@ export default function CreateInvoicePage() {
         setPaymentStatus('Pending'); // Reset status
         setPartialAmount('');
       };
+      
+      const handleViewInvoice = () => {
+        router.push('/invoice-template');
+      };
 
 
   return (
@@ -196,7 +200,7 @@ export default function CreateInvoicePage() {
                                     </TableHeader>
                                     <TableBody>
                                         {recentInvoices.map(invoice => (
-                                            <TableRow key={invoice.id}>
+                                            <TableRow key={invoice.id} onClick={handleViewInvoice} className="cursor-pointer">
                                                 <TableCell>{invoice.id}</TableCell>
                                                 <TableCell>{invoice.customerName}</TableCell>
                                                 <TableCell>₹{invoice.amount.toFixed(2)}</TableCell>
