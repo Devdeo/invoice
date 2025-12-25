@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { UserPlus, List, ShoppingCart, History, FileText } from 'lucide-react';
+import { UserPlus, List, ShoppingCart, History, FileText, ArrowLeft } from 'lucide-react';
 import { useRouter } from 'next/router';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
@@ -42,9 +42,14 @@ export default function PurchasePage() {
        <div className="w-full max-w-4xl grid gap-8">
         <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
           <CardHeader>
-            <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
-              Purchase & Supplier
-            </CardTitle>
+            <div className="relative flex items-center justify-center">
+                <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
+                    <ArrowLeft className="h-6 w-6" />
+                </Button>
+                <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
+                    Purchase & Supplier
+                </CardTitle>
+            </div>
           </CardHeader>
           <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {purchaseActions.map((action, index) => (

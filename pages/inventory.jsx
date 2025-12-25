@@ -5,10 +5,12 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/componen
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { PlusCircle, Pencil, Trash2, FileUp, Search, FileSpreadsheet } from 'lucide-react';
+import { PlusCircle, Pencil, Trash2, FileUp, Search, FileSpreadsheet, ArrowLeft } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useRouter } from 'next/router';
 
 export default function InventoryPage() {
+    const router = useRouter();
     const [products, setProducts] = useState([
         { name: 'Sample Product', unit: 'pcs', price: '10.00', hsnCode: '9988' },
     ]);
@@ -44,9 +46,14 @@ export default function InventoryPage() {
         <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
             <Card className="w-full max-w-4xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg">
                 <CardHeader>
-                    <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
-                        Inventory Management
-                    </CardTitle>
+                    <div className="relative flex items-center justify-center">
+                        <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
+                            <ArrowLeft className="h-6 w-6" />
+                        </Button>
+                        <CardTitle className="text-3xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
+                            Inventory Management
+                        </CardTitle>
+                    </div>
                 </CardHeader>
                 <CardContent className="grid gap-8">
                     <div className="animate-fade-in-down">

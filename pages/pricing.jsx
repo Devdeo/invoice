@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Check } from 'lucide-react';
+import { Check, ArrowLeft } from 'lucide-react';
 import { useRouter } from 'next/router';
 
 const pricingPlans = [
@@ -70,6 +70,11 @@ export default function PricingPage() {
   
   return (
     <div className="flex flex-col min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
+      <div className="absolute top-4 left-4 sm:top-6 sm:left-6 md:top-8 md:left-8">
+        <Button variant="ghost" size="icon" onClick={() => router.back()}>
+            <ArrowLeft className="h-6 w-6" />
+        </Button>
+      </div>
       <div className="flex-grow flex flex-col items-center justify-center">
         <header className="mb-12 text-center animate-fade-in-down">
           <h1 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">

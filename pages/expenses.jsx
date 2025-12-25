@@ -7,11 +7,13 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { PlusCircle, Trash2, Search, FileSpreadsheet } from 'lucide-react';
+import { PlusCircle, Trash2, Search, FileSpreadsheet, ArrowLeft } from 'lucide-react';
+import { useRouter } from 'next/router';
 
 const expenseTypes = ['Rent', 'Light bill', 'Tea', 'Petrol'];
 
 export default function ExpensesPage() {
+    const router = useRouter();
     const [expenses, setExpenses] = useState([]);
     const [newExpense, setNewExpense] = useState({
         name: '',
@@ -49,9 +51,14 @@ export default function ExpensesPage() {
         <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 animate-fade-in">
             <div className="w-full max-w-2xl mx-auto">
                  <header className="py-4 mb-8">
-                    <h1 className="text-4xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
-                        Manage Expenses
-                    </h1>
+                    <div className="relative flex items-center justify-center">
+                        <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
+                            <ArrowLeft className="h-6 w-6" />
+                        </Button>
+                        <h1 className="text-4xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-800 tracking-tight">
+                            Manage Expenses
+                        </h1>
+                    </div>
                 </header>
 
                 <Card className="w-full bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-xl shadow-lg mb-8 animate-fade-in-down">
